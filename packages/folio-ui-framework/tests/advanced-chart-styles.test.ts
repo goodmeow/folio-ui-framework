@@ -60,8 +60,18 @@ describe('advanced chart styles', () => {
     expect(declarationsFor(chartsCss, '.folio-scroll-line-path')).toMatch(
       /stroke:\s*var\(--violet\)/,
     )
-    expect(declarationsFor(chartsCss, '.folio-scroll-line-path')).toMatch(
-      /stroke-dash/,
+    const scrollPath = declarationsFor(chartsCss, '.folio-scroll-line-path')
+    expect(scrollPath).toMatch(/stroke-dasharray:\s*1;/)
+    expect(scrollPath).toMatch(/stroke-dashoffset:\s*0;/)
+    const scrollKeyframes = chartsCss.match(
+      /@keyframes\s+folio-scroll-line-draw\s*\{([\s\S]*?)\n\}/,
+    )
+    expect(scrollKeyframes).not.toBeNull()
+    expect(scrollKeyframes?.[1] ?? '').toMatch(
+      /from\s*\{\s*stroke-dashoffset:\s*1;\s*\}/,
+    )
+    expect(scrollKeyframes?.[1] ?? '').toMatch(
+      /to\s*\{\s*stroke-dashoffset:\s*0;\s*\}/,
     )
     expect(declarationsFor(chartsCss, '.folio-milestone-btn')).toMatch(
       /border:\s*1px solid var\(--ink\)/,

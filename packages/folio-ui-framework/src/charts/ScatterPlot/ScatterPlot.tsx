@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -75,6 +76,10 @@ export function ScatterPlot({
   const rawId = useId()
   const cleanId = rawId.replace(/[^a-zA-Z0-9_-]/g, '')
   const clipId = `folio-scatter-clip-${cleanId}`
+
+  useEffect(() => {
+    setTrendOn(showTrend)
+  }, [showTrend])
 
   const finitePoints = points.filter(
     (point) => Number.isFinite(point.x) && Number.isFinite(point.y),

@@ -24,6 +24,7 @@ export interface ScrollLineChartProps {
 const WIDTH = 640
 const HEIGHT = 200
 const PAD = 14
+const MILESTONE_INSET = 8
 
 function finite(value: number): number {
   return Number.isFinite(value) ? value : 0
@@ -56,6 +57,11 @@ export function ScrollLineChart({
     if (!Number.isFinite(value)) return 0.5
     if (!(max > min)) return 0.5
     return clamp((value - min) / (max - min), 0, 1)
+  }
+
+  const positionFor = (ratio: number): number => {
+    const safeRatio = clamp(Number.isFinite(ratio) ? ratio : 0, 0, 1)
+    return MILESTONE_INSET + safeRatio * (100 - MILESTONE_INSET * 2)
   }
 
   const activate = (index: number) => {
@@ -121,8 +127,17 @@ export function ScrollLineChart({
         <polyline
           className="folio-scroll-line-path"
           points={pointsAttr}
+          pathLength={1}
           fill="none"
         />
+        {finitePoints.length === 1 ? (
+          <circle
+            className="folio-scroll-line-point"
+            cx={PAD}
+            cy={HEIGHT / 2}
+            r={4}
+          />
+        ) : null}
         {accentY !== null && Number.isFinite(accentY) ? (
           <path
             className="folio-scroll-line-accent"
@@ -155,7 +170,7 @@ export function ScrollLineChart({
                   tabIndex={active ? 0 : -1}
                   data-milestone-id={milestone.id}
                   style={{
-                    left: `${(Number.isFinite(ratio) ? ratio : 0) * 100}%`,
+                    left: `${positionFor(ratio)}%`,
                   }}
                   onClick={() => activate(index)}
                   onKeyDown={(event) => handleKeyDown(event, index)}

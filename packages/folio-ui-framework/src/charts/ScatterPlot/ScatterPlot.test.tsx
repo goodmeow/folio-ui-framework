@@ -175,8 +175,28 @@ describe('ScatterPlot', () => {
     expectNoNonFinite(container)
   })
 
-  it('starts with the trend hidden when showTrend is false', () => {
-    const { container } = render(
+  it('starts with the trend hidden when showTrend is false and syncs prop changes', () => {
+    const { container, rerender } = render(
+      <ScatterPlot
+        points={points}
+        categories={categories}
+        showTrend={false}
+      />,
+    )
+    expect(container.querySelector('.folio-scatter-trend')).toBeNull()
+    expect(
+      screen.getByRole('button', { name: /trend/i }),
+    ).toHaveAttribute('aria-pressed', 'false')
+
+    rerender(
+      <ScatterPlot points={points} categories={categories} showTrend />,
+    )
+    expect(container.querySelector('.folio-scatter-trend')).not.toBeNull()
+    expect(
+      screen.getByRole('button', { name: /trend/i }),
+    ).toHaveAttribute('aria-pressed', 'true')
+
+    rerender(
       <ScatterPlot
         points={points}
         categories={categories}

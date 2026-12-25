@@ -598,7 +598,7 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1200;
+  stroke-dasharray: 1;
   stroke-dashoffset: 0;
   animation: folio-scroll-line-draw var(--d-5) var(--ease-out) both;
 }
@@ -611,11 +611,15 @@
 
 @keyframes folio-scroll-line-draw {
   from {
-    stroke-dashoffset: 1200;
+    stroke-dashoffset: 1;
   }
   to {
     stroke-dashoffset: 0;
   }
+}
+
+.folio-scroll-line-point {
+  fill: var(--violet);
 }
 
 .folio-milestone-list {

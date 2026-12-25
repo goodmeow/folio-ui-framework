@@ -74,6 +74,7 @@ describe('ScrollLineChart', () => {
       'polyline.folio-scroll-line-path',
     )
     expect(path).not.toBeNull()
+    expect(path).toHaveAttribute('pathLength', '1')
     const coordinates = (path?.getAttribute('points') ?? '')
       .trim()
       .split(/\s+/)
@@ -105,9 +106,13 @@ describe('ScrollLineChart', () => {
     const ratios = buttons.map((button) =>
       Number.parseFloat(button.style.left),
     )
-    expect(ratios[0]).toBeCloseTo(0)
-    expect(ratios[1]).toBeCloseTo(40)
-    expect(ratios[2]).toBeCloseTo(100)
+    expect(ratios[0]).toBeCloseTo(8)
+    expect(ratios[1]).toBeCloseTo(41.6)
+    expect(ratios[2]).toBeCloseTo(92)
+    for (const ratio of ratios) {
+      expect(ratio).toBeGreaterThanOrEqual(8)
+      expect(ratio).toBeLessThanOrEqual(92)
+    }
 
     const detail = container.querySelector('.folio-milestone-detail')
     expect(detail).toHaveTextContent('Launch detail')
@@ -190,7 +195,20 @@ describe('ScrollLineChart', () => {
     )
     const [button] = milestoneButtons(container)
     expect(Number.isFinite(Number.parseFloat(button.style.left))).toBe(true)
+    expect(Number.parseFloat(button.style.left)).toBeCloseTo(50)
     expect(button).toHaveAttribute('aria-pressed', 'true')
+    expectNoNonFinite(container)
+  })
+
+  it('renders a point marker for a single finite point without NaN', () => {
+    const { container } = render(
+      <ScrollLineChart points={[{ label: 'Only', value: 42 }]} />,
+    )
+    const marker = container.querySelector('.folio-scroll-line-point')
+    expect(marker).not.toBeNull()
+    expect(Number.isFinite(Number(marker?.getAttribute('cx')))).toBe(true)
+    expect(Number.isFinite(Number(marker?.getAttribute('cy')))).toBe(true)
+    expect(container.querySelector('svg.folio-scroll-line')).not.toBeNull()
     expectNoNonFinite(container)
   })
 })
