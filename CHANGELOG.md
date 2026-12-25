@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to `folio-ui-framework` are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-25
+
+### Added
+
+- Design tokens and 7 WCAG 2.2 AA Folio themes with a contrast test matrix.
+- Document-level theme runtime: `ThemeProvider`, `useTheme`, `applyTheme`,
+  `resolveInitialTheme`, `getThemeInitScript`, zero-FOUC init script, and
+  400ms theme crossfade with reduced-motion clamp.
+- Editorial layout primitives: `Spread`, `Page`, `BodyColumns`, `Rule`.
+- Form, feedback, overlay, and shell components: `Button`, `Segmented`,
+  `TextInput`, `Badge`, `Tooltip`, `Dialog`, `Drawer`, `ThemePanel`,
+  `MastheadBand`, `KpiStrip`, `GridOverlay`, `useEditorialShortcuts`, and
+  `announce`.
+- Data display: `DataTable`, `DataIndexTable` with 120ms debounced search,
+  filter chips, sortable headers, inline bar meters, sparklines, empty reset,
+  and formula-safe CSV export utilities.
+- Charts: `ChartFigure`, chart math helpers, and 10 SVG/HTML archetypes
+  (`UnitMatrix`, `StackedBarChart`, `DumbbellChart`, `RotatedBarsStage`,
+  `Heatmap`, `WaffleLattice`, `LikertBars`, `ScrollLineChart`,
+  `ScrollyStackedColumns`, `ScatterPlot`) with responsive `useChartWidth`.
+- Vite library build (ESM + declarations + CSS exports), `verify:build`
+  checks, Vite docs/playground app, README, and third-party notices.
+- Repository hygiene: `.gitignore`, `scripts/sanitize.mjs`,
+  `scripts/check-version.mjs`, `scripts/bump-version.mjs`, `VERSION`,
+  `CHANGELOG.md`, and `AGENTS.md`.
