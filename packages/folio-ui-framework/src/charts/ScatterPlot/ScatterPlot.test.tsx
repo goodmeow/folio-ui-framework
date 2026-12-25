@@ -209,6 +209,71 @@ describe('ScatterPlot', () => {
     ).toHaveAttribute('aria-pressed', 'false')
   })
 
+  it('exposes a stable Trend line toggle name with pressed state', async () => {
+    const user = userEvent.setup()
+    render(<ScatterPlot points={points} categories={categories} />)
+    const toggle = screen.getByRole('button', { name: 'Trend line' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    expect(toggle).toHaveTextContent('Trend line')
+    expect(screen.queryByRole('button', { name: 'Show trend' })).toBeNull()
+
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    expect(toggle).toHaveAccessibleName('Trend line')
+  })
+
+  it('shows an empty state instead of empty axes when filters hide every point', async () => {
+    const user = userEvent.setup()
+    const solo = [
+      { id: 'only', x: 1, y: 5, category: 'Beta', label: 'Only' },
+    ]
+    const { container } = render(
+      <ScatterPlot points={solo} categories={['Alpha', 'Beta']} />,
+    )
+    expect(container.querySelector('svg.folio-scatter')).not.toBeNull()
+
+    const beta = screen.getByRole('button', { name: 'Beta' })
+    await user.click(beta)
+    expect(beta).toHaveAttribute('aria-pressed', 'false')
+    expect(container.querySelector('svg.folio-scatter')).toBeNull()
+    expect(container.querySelector('.folio-chart-empty')).not.toBeNull()
+    expect(screen.getByLabelText('Minimum Y')).toBeInTheDocument()
+
+    await user.click(beta)
+    expect(container.querySelector('.folio-chart-empty')).toBeNull()
+    expect(container.querySelector('svg.folio-scatter')).not.toBeNull()
+    expect(marks(container)).toHaveLength(1)
+    expectNoNonFinite(container)
+  })
+
+  it('resets the minimum Y filter when the dataset changes', () => {
+    const first = [
+      { id: 'a', x: 1, y: 2, category: 'Alpha' },
+      { id: 'b', x: 2, y: 4, category: 'Alpha' },
+      { id: 'c', x: 3, y: 8, category: 'Alpha' },
+    ]
+    const { container, rerender } = render(
+      <ScatterPlot points={first} categories={['Alpha']} />,
+    )
+    const slider = screen.getByLabelText('Minimum Y') as HTMLInputElement
+    fireEvent.change(slider, { target: { value: '3' } })
+    expect(slider).toHaveValue('3')
+    expect(marks(container)).toHaveLength(2)
+
+    const next = [
+      { id: 'n1', x: 1, y: 1, category: 'Alpha' },
+      { id: 'n2', x: 2, y: 2, category: 'Alpha' },
+      { id: 'n3', x: 3, y: 4, category: 'Alpha' },
+    ]
+    rerender(<ScatterPlot points={next} categories={['Alpha']} />)
+    const nextSlider = screen.getByLabelText('Minimum Y') as HTMLInputElement
+    expect(nextSlider).toHaveAttribute('min', '1')
+    expect(nextSlider).toHaveAttribute('max', '4')
+    expect(nextSlider).toHaveValue('1')
+    expect(marks(container)).toHaveLength(3)
+    expect(container.querySelector('.folio-chart-empty')).toBeNull()
+  })
+
   it('shows em dashes and hides the trend line when OLS is null', () => {
     const flat = [
       { id: 'a', x: 1, y: 5, category: 'Alpha' },

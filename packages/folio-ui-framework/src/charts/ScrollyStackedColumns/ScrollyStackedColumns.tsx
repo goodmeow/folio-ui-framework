@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Segmented, type SegmentedOption } from '../../components/Segmented/Segmented'
 import { announce } from '../../utils/announce'
 import { cx } from '../../utils/cx'
+import { useChartWidth } from '../useChartWidth'
 
 export interface ScrollyStackedSeries {
   key: string
@@ -38,7 +39,6 @@ const PAD_TOP = 16
 const PAD_BOTTOM = 32
 const PAD_LEFT = 36
 const PAD_RIGHT = 12
-const PLOT_WIDTH = WIDTH - PAD_LEFT - PAD_RIGHT
 const PLOT_HEIGHT = HEIGHT - PAD_TOP - PAD_BOTTOM
 
 function finiteCount(value: number): number {
@@ -63,6 +63,28 @@ export function ScrollyStackedColumns({
     () => new Set(),
   )
   const [mode, setMode] = useState<ScrollyMode>('absolute')
+  const { containerRef, width } = useChartWidth<HTMLDivElement>(WIDTH)
+  const viewWidth = Math.max(1, width)
+
+  useEffect(() => {
+    setHiddenSeries((current) => {
+      const validKeys = new Set(series.map((entry) => entry.key))
+      const next = new Set<string>()
+      for (const key of current) {
+        if (validKeys.has(key)) next.add(key)
+      }
+      if (
+        series.length > 0 &&
+        series.every((entry) => next.has(entry.key))
+      ) {
+        next.clear()
+      }
+      const unchanged =
+        next.size === current.size &&
+        [...next].every((key) => current.has(key))
+      return unchanged ? current : next
+    })
+  }, [series])
 
   const activeIndex =
     steps.length > 0
@@ -103,7 +125,7 @@ export function ScrollyStackedColumns({
 
   if (labels.length === 0 || series.length === 0) {
     return (
-      <div className="folio-scrolly">
+      <div className="folio-scrolly" ref={containerRef}>
         <p className="folio-chart-empty">No data</p>
       </div>
     )
@@ -136,15 +158,22 @@ export function ScrollyStackedColumns({
     (max, column) => Math.max(max, column.total),
     0,
   )
-  const slot = PLOT_WIDTH / labels.length
+  const plotWidth = Math.max(1, viewWidth - PAD_LEFT - PAD_RIGHT)
+  const slot = plotWidth / labels.length
   const barWidth = Number.isFinite(slot)
     ? Math.min(40, Math.max(4, slot * 0.6))
     : 0
-  const highlightKey = activeStep?.seriesKey ?? null
+  const requestedHighlight = activeStep?.seriesKey ?? null
+  const highlightKey =
+    requestedHighlight !== null &&
+    activeSeries.some((entry) => entry.key === requestedHighlight)
+      ? requestedHighlight
+      : null
 
   return (
     <div
       className="folio-scrolly"
+      ref={containerRef}
       role="group"
       aria-label={title ?? 'Scrollytelling stacked columns'}
     >
@@ -179,7 +208,7 @@ export function ScrollyStackedColumns({
       <div className="folio-scrolly-stage">
         <svg
           className="folio-scrolly-chart"
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          viewBox={`0 0 ${viewWidth} ${HEIGHT}`}
           role="img"
           aria-label={title ?? 'Scrollytelling stacked columns'}
         >
@@ -187,7 +216,7 @@ export function ScrollyStackedColumns({
             className="folio-scrolly-axis"
             x1={PAD_LEFT}
             y1={PAD_TOP + PLOT_HEIGHT}
-            x2={WIDTH - PAD_RIGHT}
+            x2={PAD_LEFT + plotWidth}
             y2={PAD_TOP + PLOT_HEIGHT}
           />
           {columns.map((column) => {

@@ -1,5 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import { announce } from '../../utils/announce'
+import { useChartWidth } from '../useChartWidth'
 
 export interface UnitMatrixItem {
   id: string
@@ -74,11 +75,17 @@ export function UnitMatrix({
 
   const columns = Math.max(1, Math.min(MAX_COLUMNS, visible.length))
   const rows = Math.max(1, Math.ceil(visible.length / columns))
-  const width = PAD * 2 + columns * CELL_WIDTH + (columns - 1) * GAP
+  const naturalWidth = PAD * 2 + columns * CELL_WIDTH + (columns - 1) * GAP
+  const { containerRef, width } = useChartWidth<HTMLDivElement>(naturalWidth)
+  const viewWidth = Math.max(1, width)
+  const cellWidth = Math.max(
+    1,
+    (viewWidth - PAD * 2 - (columns - 1) * GAP) / columns,
+  )
   const height = PAD * 2 + rows * CELL_HEIGHT + (rows - 1) * GAP
 
   return (
-    <div className="folio-unit-matrix-chart">
+    <div className="folio-unit-matrix-chart" ref={containerRef}>
       {groupList.length > 0 ? (
         <div
           className="folio-seg-group"
@@ -111,14 +118,14 @@ export function UnitMatrix({
       ) : (
         <svg
           className="folio-unit-matrix"
-          viewBox={`0 0 ${width} ${height}`}
+          viewBox={`0 0 ${viewWidth} ${height}`}
           role="group"
           aria-label={title ?? 'Unit matrix'}
         >
           {visible.map((item, index) => {
             const column = index % columns
             const row = Math.floor(index / columns)
-            const x = PAD + column * (CELL_WIDTH + GAP)
+            const x = PAD + column * (cellWidth + GAP)
             const y = PAD + row * (CELL_HEIGHT + GAP)
             return (
               <rect
@@ -126,7 +133,7 @@ export function UnitMatrix({
                 className="folio-unit-rect"
                 x={x}
                 y={y}
-                width={CELL_WIDTH}
+                width={cellWidth}
                 height={CELL_HEIGHT}
                 tabIndex={0}
                 role="button"

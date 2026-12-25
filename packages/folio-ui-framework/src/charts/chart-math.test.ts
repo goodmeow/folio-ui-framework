@@ -253,6 +253,36 @@ describe('olsRegression', () => {
     expect(fit?.r2).toBeCloseTo(1, 10)
   })
 
+  it('filters out non-finite points and returns null when fewer than two remain', () => {
+    expect(
+      olsRegression([
+        { x: Number.NaN, y: 1 },
+        { x: 1, y: 2 },
+        { x: 2, y: Number.POSITIVE_INFINITY },
+      ]),
+    ).toBeNull()
+    const fit = olsRegression([
+      { x: 0, y: 1 },
+      { x: Number.NaN, y: 2 },
+      { x: 1, y: 3 },
+      { x: 2, y: Number.NEGATIVE_INFINITY },
+      { x: 2, y: 5 },
+    ])
+    expect(fit).not.toBeNull()
+    expect(fit?.slope).toBeCloseTo(2, 10)
+    expect(fit?.intercept).toBeCloseTo(1, 10)
+    expect(fit?.r2).toBeCloseTo(1, 10)
+  })
+
+  it('returns null instead of non-finite coefficients when arithmetic overflows', () => {
+    const fit = olsRegression([
+      { x: Number.MAX_VALUE, y: Number.MAX_VALUE },
+      { x: -Number.MAX_VALUE, y: 1 },
+      { x: 1, y: 2 },
+    ])
+    expect(fit).toBeNull()
+  })
+
   it('fits a known noisy set', () => {
     const fit = olsRegression([
       { x: 1, y: 2 },

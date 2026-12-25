@@ -102,6 +102,9 @@ export type {
   ChartFigureProps,
 } from './charts/ChartFigure'
 
+export { useChartWidth } from './charts/useChartWidth'
+export type { UseChartWidthResult } from './charts/useChartWidth'
+
 export { UnitMatrix } from './charts/UnitMatrix/UnitMatrix'
 export type {
   UnitMatrixItem,

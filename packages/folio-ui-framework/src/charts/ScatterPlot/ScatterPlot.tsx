@@ -7,7 +7,8 @@ import {
 } from 'react'
 import { announce } from '../../utils/announce'
 import { cx } from '../../utils/cx'
-import { clamp, extent, olsRegression, scaleLinear } from '../chart-math'
+import { extent, olsRegression, scaleLinear } from '../chart-math'
+import { useChartWidth } from '../useChartWidth'
 
 export interface ScatterPoint {
   id: string
@@ -30,10 +31,9 @@ type ScatterShape = (typeof SHAPES)[number]
 const WIDTH = 480
 const HEIGHT = 320
 const PLOT_LEFT = 44
-const PLOT_RIGHT = 464
+const PLOT_RIGHT_INSET = 16
 const PLOT_TOP = 16
 const PLOT_BOTTOM = 280
-const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT
 const PLOT_HEIGHT = PLOT_BOTTOM - PLOT_TOP
 
 function finiteOr(value: number, fallback: number): number {
@@ -72,6 +72,8 @@ export function ScatterPlot({
   const [minY, setMinY] = useState<number | null>(null)
   const [trendOn, setTrendOn] = useState(showTrend)
   const [activePointId, setActivePointId] = useState<string | null>(null)
+  const { containerRef, width } = useChartWidth<HTMLDivElement>(WIDTH)
+  const viewWidth = Math.max(1, width)
   const markRefs = useRef(new Map<string, SVGElement>())
   const rawId = useId()
   const cleanId = rawId.replace(/[^a-zA-Z0-9_-]/g, '')
@@ -87,17 +89,27 @@ export function ScatterPlot({
   const [xMin, xMax] = extent(finitePoints.map((point) => point.x))
   const [yMin, yMax] = extent(finitePoints.map((point) => point.y))
 
+  useEffect(() => {
+    setMinY(null)
+  }, [points, yMin, yMax])
+
   const currentMinY =
-    minY === null
+    minY === null ||
+    !Number.isFinite(minY) ||
+    minY < yMin ||
+    minY > yMax
       ? yMin
-      : clamp(Number.isFinite(minY) ? minY : yMin, yMin, yMax)
+      : minY
 
   const visiblePoints = finitePoints.filter(
     (point) =>
       !hiddenCategories.has(point.category) && point.y >= currentMinY,
   )
 
-  const scaleX = scaleLinear(xMin, xMax, PLOT_LEFT, PLOT_RIGHT)
+  const plotLeft = PLOT_LEFT
+  const plotRight = Math.max(plotLeft + 1, viewWidth - PLOT_RIGHT_INSET)
+  const plotWidth = plotRight - plotLeft
+  const scaleX = scaleLinear(xMin, xMax, plotLeft, plotRight)
   const scaleY = scaleLinear(yMin, yMax, PLOT_BOTTOM, PLOT_TOP)
   const ols = olsRegression(
     visiblePoints.map((point) => ({ x: point.x, y: point.y })),
@@ -183,7 +195,7 @@ export function ScatterPlot({
 
   if (finitePoints.length === 0) {
     return (
-      <div className="folio-scatter-chart">
+      <div className="folio-scatter-chart" ref={containerRef}>
         <p className="folio-chart-empty">No data</p>
       </div>
     )
@@ -199,13 +211,13 @@ export function ScatterPlot({
     const y1 = scaleY(ols.slope * xMin + ols.intercept)
     const y2 = scaleY(ols.slope * xMax + ols.intercept)
     if (Number.isFinite(y1) && Number.isFinite(y2)) {
-      trendCoords = { x1: PLOT_LEFT, y1, x2: PLOT_RIGHT, y2 }
+      trendCoords = { x1: plotLeft, y1, x2: plotRight, y2 }
     }
   }
   const showTrendLine = trendOn && trendCoords !== null
 
   return (
-    <div className="folio-scatter-chart">
+    <div className="folio-scatter-chart" ref={containerRef}>
       <div className="folio-scatter-controls">
         <div className="folio-legend">
           {categories.map((category) => {
@@ -253,42 +265,47 @@ export function ScatterPlot({
             announce(trendOn ? 'Trend line hidden' : 'Trend line shown')
           }}
         >
-          Show trend
+          Trend line
         </button>
       </div>
+      {visiblePoints.length === 0 ? (
+        <p className="folio-chart-empty">
+          No points match the current filters
+        </p>
+      ) : (
       <svg
         className="folio-scatter"
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${viewWidth} ${HEIGHT}`}
         role="group"
         aria-label={title ?? 'Scatter plot'}
       >
         <defs>
           <clipPath id={clipId}>
             <rect
-              x={PLOT_LEFT}
+              x={plotLeft}
               y={PLOT_TOP}
-              width={PLOT_WIDTH}
+              width={plotWidth}
               height={PLOT_HEIGHT}
             />
           </clipPath>
         </defs>
         <line
           className="folio-scatter-axis"
-          x1={PLOT_LEFT}
+          x1={plotLeft}
           y1={PLOT_BOTTOM}
-          x2={PLOT_RIGHT}
+          x2={plotRight}
           y2={PLOT_BOTTOM}
         />
         <line
           className="folio-scatter-axis"
-          x1={PLOT_LEFT}
+          x1={plotLeft}
           y1={PLOT_TOP}
-          x2={PLOT_LEFT}
+          x2={plotLeft}
           y2={PLOT_BOTTOM}
         />
         <text
           className="folio-scatter-tick"
-          x={PLOT_LEFT}
+          x={plotLeft}
           y={HEIGHT - 10}
           textAnchor="start"
         >
@@ -296,7 +313,7 @@ export function ScatterPlot({
         </text>
         <text
           className="folio-scatter-tick"
-          x={PLOT_RIGHT}
+          x={plotRight}
           y={HEIGHT - 10}
           textAnchor="end"
         >
@@ -304,7 +321,7 @@ export function ScatterPlot({
         </text>
         <text
           className="folio-scatter-tick"
-          x={PLOT_LEFT - 8}
+          x={plotLeft - 8}
           y={PLOT_BOTTOM}
           textAnchor="end"
         >
@@ -312,7 +329,7 @@ export function ScatterPlot({
         </text>
         <text
           className="folio-scatter-tick"
-          x={PLOT_LEFT - 8}
+          x={plotLeft - 8}
           y={PLOT_TOP + 8}
           textAnchor="end"
         >
@@ -322,15 +339,15 @@ export function ScatterPlot({
           {showTrendLine && trendCoords ? (
             <line
               className="folio-scatter-trend"
-              x1={finiteOr(trendCoords.x1, PLOT_LEFT)}
+              x1={finiteOr(trendCoords.x1, plotLeft)}
               y1={finiteOr(trendCoords.y1, PLOT_BOTTOM)}
-              x2={finiteOr(trendCoords.x2, PLOT_RIGHT)}
+              x2={finiteOr(trendCoords.x2, plotRight)}
               y2={finiteOr(trendCoords.y2, PLOT_TOP)}
             />
           ) : null}
           {visiblePoints.map((point) => {
             const shape = shapeForCategory(point.category, categories)
-            const pointX = finiteOr(scaleX(point.x), PLOT_LEFT)
+            const pointX = finiteOr(scaleX(point.x), plotLeft)
             const pointY = finiteOr(scaleY(point.y), PLOT_BOTTOM)
             const name = pointName(point)
             const active = point.id === activeVisibleId
@@ -382,6 +399,7 @@ export function ScatterPlot({
           })}
         </g>
       </svg>
+      )}
       <div className="folio-scatter-stats" aria-live="polite">
         <span>Slope: {formatStat(ols?.slope)}</span>
         <span>Intercept: {formatStat(ols?.intercept)}</span>

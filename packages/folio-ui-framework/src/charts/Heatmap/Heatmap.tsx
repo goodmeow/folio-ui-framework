@@ -93,10 +93,13 @@ export function Heatmap({
     ? [...indexedRows].sort((a, b) => {
         const aValue = cellValueAt(values, a.index, sort.column)
         const bValue = cellValueAt(values, b.index, sort.column)
-        const aKey = aValue === null ? Number.NEGATIVE_INFINITY : aValue
-        const bKey = bValue === null ? Number.NEGATIVE_INFINITY : bValue
-        if (aKey === bKey) return a.index - b.index
-        return sort.direction === 'descending' ? bKey - aKey : aKey - bKey
+        if (aValue === null && bValue === null) return a.index - b.index
+        if (aValue === null) return 1
+        if (bValue === null) return -1
+        if (aValue === bValue) return a.index - b.index
+        return sort.direction === 'descending'
+          ? bValue - aValue
+          : aValue - bValue
       })
     : indexedRows
 

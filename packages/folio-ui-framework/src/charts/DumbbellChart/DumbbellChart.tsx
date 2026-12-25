@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { cx } from '../../utils/cx'
 import { extent, scaleLinear } from '../chart-math'
+import { useChartWidth } from '../useChartWidth'
 
 export interface DumbbellRow {
   id: string
@@ -27,8 +28,8 @@ const WIDTH = 400
 const ROW_HEIGHT = 32
 const PAD_Y = 8
 const PLOT_LEFT = 140
-const PLOT_RIGHT = 330
-const VALUE_X = 396
+const PLOT_RIGHT_INSET = 70
+const VALUE_INSET = 4
 
 function finite(value: number): number {
   return Number.isFinite(value) ? value : 0
@@ -36,6 +37,8 @@ function finite(value: number): number {
 
 export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
   const [sort, setSort] = useState<DumbbellSort>('latest')
+  const { containerRef, width } = useChartWidth<HTMLDivElement>(WIDTH)
+  const viewWidth = Math.max(1, width)
   const formatValue = (value: number) => (format ?? String)(value)
 
   const prepared = rows.map((row, index) => {
@@ -58,7 +61,7 @@ export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
 
   if (sorted.length === 0) {
     return (
-      <div className="folio-dumbbell-chart">
+      <div className="folio-dumbbell-chart" ref={containerRef}>
         <p className="folio-chart-empty">No data</p>
       </div>
     )
@@ -67,11 +70,14 @@ export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
   const [min, max] = extent(
     sorted.flatMap((entry) => [entry.baseline, entry.latest]),
   )
-  const scaleX = scaleLinear(min, max, PLOT_LEFT, PLOT_RIGHT)
+  const plotLeft = Math.min(PLOT_LEFT, Math.max(48, viewWidth * 0.35))
+  const plotRight = Math.max(plotLeft + 32, viewWidth - PLOT_RIGHT_INSET)
+  const valueX = viewWidth - VALUE_INSET
+  const scaleX = scaleLinear(min, max, plotLeft, plotRight)
   const height = PAD_Y * 2 + sorted.length * ROW_HEIGHT
 
   return (
-    <div className="folio-dumbbell-chart">
+    <div className="folio-dumbbell-chart" ref={containerRef}>
       <div className="folio-seg-group" role="group" aria-label="Sort dumbbell chart">
         {SORTS.map((option) => (
           <button
@@ -87,7 +93,7 @@ export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
       </div>
       <svg
         className="folio-dumbbell"
-        viewBox={`0 0 ${WIDTH} ${height}`}
+        viewBox={`0 0 ${viewWidth} ${height}`}
         role="img"
         aria-label={title ?? 'Dumbbell chart'}
       >
@@ -97,10 +103,10 @@ export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
           const rawLatestX = scaleX(entry.latest)
           const baselineX = Number.isFinite(rawBaselineX)
             ? rawBaselineX
-            : PLOT_LEFT
+            : plotLeft
           const latestX = Number.isFinite(rawLatestX)
             ? rawLatestX
-            : PLOT_RIGHT
+            : plotRight
           const up = entry.latest >= entry.baseline
           return (
             <g
@@ -145,7 +151,7 @@ export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
               </text>
               <text
                 className="folio-dumbbell-value"
-                x={VALUE_X}
+                x={valueX}
                 y={y}
                 textAnchor="end"
                 dominantBaseline="middle"

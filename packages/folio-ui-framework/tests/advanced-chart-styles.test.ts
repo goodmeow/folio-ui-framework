@@ -118,6 +118,32 @@ describe('advanced chart styles', () => {
     expect(chartsCss).toMatch(/@media\s*\(max-width:\s*767px\)/)
   })
 
+  it('gives scatter marks shape-level focus rings and a thicker ring focus', () => {
+    const focusShape = declarationsFor(
+      chartsCss,
+      '.folio-scatter-mark:focus-visible circle',
+    )
+    expect(focusShape).toMatch(/stroke:\s*var\(--violet-ink\)/)
+    expect(focusShape).toMatch(/stroke-width:\s*2/)
+    expect(
+      allSelectors(chartsCss).has(
+        '.folio-scatter-mark:focus-visible rect',
+      ),
+    ).toBe(true)
+    expect(
+      allSelectors(chartsCss).has(
+        '.folio-scatter-mark:focus-visible polygon',
+      ),
+    ).toBe(true)
+
+    const ringFocus = declarationsFor(
+      chartsCss,
+      '.folio-scatter-mark--ring:focus-visible circle',
+    )
+    expect(ringFocus).toMatch(/stroke:\s*var\(--violet-ink\)/)
+    expect(ringFocus).toMatch(/stroke-width:\s*4/)
+  })
+
   it('uses token colors only with no shadows or non-zero radii', () => {
     expect(chartsCss).not.toMatch(/#[0-9a-fA-F]{3,8}/)
     expect(chartsCss).not.toMatch(/box-shadow/i)

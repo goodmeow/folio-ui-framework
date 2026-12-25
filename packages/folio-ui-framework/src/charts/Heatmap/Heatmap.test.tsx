@@ -221,6 +221,34 @@ describe('Heatmap', () => {
     expect(mathHeader).not.toHaveAttribute('aria-sort')
   })
 
+  it('sorts missing cell values last for both ascending and descending order', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Heatmap
+        rows={['Alpha', 'Beta', 'Gamma', 'Delta']}
+        columns={['Math', 'Science']}
+        values={[[10, 50], [Number.NaN, 90], [30, 70], []]}
+      />,
+    )
+
+    const mathButton = screen.getByRole('button', { name: 'Math' })
+    await user.click(mathButton)
+    expect(rowHeaders(container)).toEqual([
+      'Gamma',
+      'Alpha',
+      'Beta',
+      'Delta',
+    ])
+
+    await user.click(mathButton)
+    expect(rowHeaders(container)).toEqual([
+      'Alpha',
+      'Gamma',
+      'Beta',
+      'Delta',
+    ])
+  })
+
   it('supports 2D arrow, Home, and End navigation with roving tabindex', () => {
     const { container } = render(
       <Heatmap rows={rows} columns={columns} values={values} />,

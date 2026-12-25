@@ -284,7 +284,19 @@
 }
 
 .folio-rot-clip .folio-rot-numeral {
-  color: var(--ink);
+  color: var(--on-violet);
+}
+
+.folio-rot-bar--a .folio-rot-clip .folio-rot-numeral {
+  color: var(--on-violet);
+}
+
+.folio-rot-bar--b .folio-rot-clip .folio-rot-numeral {
+  color: var(--on-vermilion);
+}
+
+.folio-rot-bar--c .folio-rot-clip .folio-rot-numeral {
+  color: var(--on-magenta);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -881,6 +893,19 @@
 .folio-scatter-mark:focus-visible {
   outline: 2px solid var(--violet-ink);
   outline-offset: 2px;
+}
+
+.folio-scatter-mark:focus-visible circle,
+.folio-scatter-mark:focus-visible rect,
+.folio-scatter-mark:focus-visible polygon {
+  stroke: var(--violet-ink);
+  stroke-width: 2;
+}
+
+.folio-scatter-mark--ring:focus-visible circle {
+  stroke: var(--violet-ink);
+  stroke-width: 4;
+  paint-order: stroke;
 }
 
 .folio-scatter-mark--circle {

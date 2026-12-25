@@ -1,5 +1,6 @@
 import { announce } from '../../utils/announce'
 import { cx } from '../../utils/cx'
+import { useChartWidth } from '../useChartWidth'
 
 export interface StackedBarSegment {
   key: string
@@ -25,6 +26,8 @@ export function StackedBarChart({
   title,
   format,
 }: StackedBarChartProps) {
+  const { containerRef, width } = useChartWidth<HTMLDivElement>(100)
+  const viewWidth = Math.max(1, width)
   const formatValue = (value: number) => (format ?? String)(value)
   const resolved = segments.map((segment) => ({
     ...segment,
@@ -35,7 +38,7 @@ export function StackedBarChart({
 
   if (resolved.length === 0 || !Number.isFinite(total) || total <= 0) {
     return (
-      <div className="folio-stacked-chart">
+      <div className="folio-stacked-chart" ref={containerRef}>
         <p className="folio-chart-empty">No data</p>
       </div>
     )
@@ -43,7 +46,7 @@ export function StackedBarChart({
 
   let offset = 0
   const bars = resolved.map((segment) => {
-    const raw = (segment.safeValue / total) * 100
+    const raw = (segment.safeValue / total) * viewWidth
     const width = Number.isFinite(raw) ? raw : 0
     const x = offset
     offset += width
@@ -51,10 +54,10 @@ export function StackedBarChart({
   })
 
   return (
-    <div className="folio-stacked-chart">
+    <div className="folio-stacked-chart" ref={containerRef}>
       <svg
         className="folio-stacked-bar"
-        viewBox={`0 0 100 ${BAR_HEIGHT}`}
+        viewBox={`0 0 ${viewWidth} ${BAR_HEIGHT}`}
         preserveAspectRatio="none"
         role="group"
         aria-label={title ?? 'Stacked bar chart'}

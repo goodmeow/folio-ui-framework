@@ -263,6 +263,71 @@ describe('ScrollyStackedColumns', () => {
     expectNoNonFinite(container)
   })
 
+  it('does not mute bars for an unknown or hidden step seriesKey', async () => {
+    const user = userEvent.setup()
+    const specialSteps: readonly ScrollyStackedStep[] = [
+      {
+        id: 'unknown',
+        title: 'Unknown',
+        body: <p>Unknown body</p>,
+        seriesKey: 'does-not-exist',
+      },
+      {
+        id: 'hidden',
+        title: 'Hidden',
+        body: <p>Hidden body</p>,
+        seriesKey: 'core',
+      },
+    ]
+    const { container } = render(
+      <ScrollyStackedColumns
+        labels={labels}
+        series={series}
+        steps={specialSteps}
+      />,
+    )
+
+    for (const bar of bars(container)) {
+      expect(bar).not.toHaveClass('is-muted')
+      expect(bar).not.toHaveClass('is-highlighted')
+    }
+
+    await user.click(screen.getByRole('button', { name: 'Core' }))
+    await user.click(screen.getByRole('button', { name: 'Hidden' }))
+    expect(bars(container)).toHaveLength(6)
+    for (const bar of bars(container)) {
+      expect(bar).not.toHaveClass('is-muted')
+      expect(bar).not.toHaveClass('is-highlighted')
+    }
+  })
+
+  it('prunes hidden series keys when the series prop changes', async () => {
+    const user = userEvent.setup()
+    const { container, rerender } = render(
+      <ScrollyStackedColumns labels={labels} series={series} steps={steps} />,
+    )
+    const coreChip = screen.getByRole('button', { name: 'Core' })
+    await user.click(coreChip)
+    expect(coreChip).toHaveAttribute('aria-pressed', 'false')
+
+    rerender(
+      <ScrollyStackedColumns
+        labels={labels}
+        series={series.filter((entry) => entry.key !== 'core')}
+        steps={steps}
+      />,
+    )
+    rerender(
+      <ScrollyStackedColumns labels={labels} series={[...series]} steps={steps} />,
+    )
+    expect(screen.getByRole('button', { name: 'Core' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(barIds(container, 'data-series-key')).toContain('core')
+    expect(bars(container)).toHaveLength(9)
+  })
+
   it('keeps controls responsive to fireEvent clicks', () => {
     const { container } = render(
       <ScrollyStackedColumns labels={labels} series={series} steps={steps} />,

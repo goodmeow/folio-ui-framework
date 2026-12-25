@@ -68,21 +68,24 @@ export function linePoints(
 export function olsRegression(
   points: readonly { x: number; y: number }[],
 ): { slope: number; intercept: number; r2: number } | null {
-  if (points.length < 2) return null
-  const first = points[0]
+  const finitePoints = points.filter(
+    (point) => Number.isFinite(point.x) && Number.isFinite(point.y),
+  )
+  if (finitePoints.length < 2) return null
+  const first = finitePoints[0]
   if (
-    points.every((point) => point.x === first.x) ||
-    points.every((point) => point.y === first.y)
+    finitePoints.every((point) => point.x === first.x) ||
+    finitePoints.every((point) => point.y === first.y)
   ) {
     return null
   }
 
-  const count = points.length
+  const count = finitePoints.length
   let sumX = 0
   let sumY = 0
   let scaleX = 0
   let scaleY = 0
-  for (const point of points) {
+  for (const point of finitePoints) {
     sumX += point.x
     sumY += point.y
     scaleX = Math.max(scaleX, Math.abs(point.x))
@@ -94,7 +97,7 @@ export function olsRegression(
   let sxx = 0
   let syy = 0
   let sxy = 0
-  for (const point of points) {
+  for (const point of finitePoints) {
     const dx = point.x - meanX
     const dy = point.y - meanY
     sxx += dx * dx
@@ -116,5 +119,12 @@ export function olsRegression(
   const intercept = meanY - slope * meanX
   const correlation = sxy / Math.sqrt(sxx * syy)
   const r2 = clamp(correlation * correlation, 0, 1)
+  if (
+    !Number.isFinite(slope) ||
+    !Number.isFinite(intercept) ||
+    !Number.isFinite(r2)
+  ) {
+    return null
+  }
   return { slope, intercept, r2 }
 }

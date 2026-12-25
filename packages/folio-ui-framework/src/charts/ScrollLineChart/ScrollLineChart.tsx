@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { announce } from '../../utils/announce'
 import { cx } from '../../utils/cx'
 import { clamp, extent, linePoints } from '../chart-math'
+import { useChartWidth } from '../useChartWidth'
 
 export interface ScrollLinePoint {
   label: string
@@ -41,6 +42,9 @@ export function ScrollLineChart({
 }: ScrollLineChartProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const { containerRef, width } = useChartWidth<HTMLDivElement>(WIDTH)
+  const viewWidth = Math.max(1, width)
+  const pad = Math.min(PAD, viewWidth / 2)
 
   const finitePoints = points.filter((point) => Number.isFinite(point.value))
   const values = finitePoints.map((point) => point.value)
@@ -103,13 +107,13 @@ export function ScrollLineChart({
 
   if (finitePoints.length === 0) {
     return (
-      <div className="folio-scroll-line-chart">
+      <div className="folio-scroll-line-chart" ref={containerRef}>
         <p className="folio-chart-empty">No data</p>
       </div>
     )
   }
 
-  const pointsAttr = linePoints(values, WIDTH, HEIGHT, PAD)
+  const pointsAttr = linePoints(values, viewWidth, HEIGHT, PAD)
   const accentY =
     activeMilestone !== null
       ? (HEIGHT - PAD) -
@@ -117,10 +121,10 @@ export function ScrollLineChart({
       : null
 
   return (
-    <div className="folio-scroll-line-chart">
+    <div className="folio-scroll-line-chart" ref={containerRef}>
       <svg
         className="folio-scroll-line"
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${viewWidth} ${HEIGHT}`}
         role="img"
         aria-label={title ?? 'Scroll line chart'}
       >
@@ -133,7 +137,7 @@ export function ScrollLineChart({
         {finitePoints.length === 1 ? (
           <circle
             className="folio-scroll-line-point"
-            cx={PAD}
+            cx={pad}
             cy={HEIGHT / 2}
             r={4}
           />
@@ -141,7 +145,7 @@ export function ScrollLineChart({
         {accentY !== null && Number.isFinite(accentY) ? (
           <path
             className="folio-scroll-line-accent"
-            d={`M ${PAD} ${finite(accentY)} L ${WIDTH - PAD} ${finite(accentY)}`}
+            d={`M ${pad} ${finite(accentY)} L ${viewWidth - pad} ${finite(accentY)}`}
           />
         ) : null}
       </svg>
