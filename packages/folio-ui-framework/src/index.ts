@@ -81,6 +81,16 @@ export type {
   DataTableSortDirection,
 } from './components/DataTable/DataTable'
 
+export { DataIndexTable } from './components/DataIndexTable/DataIndexTable'
+export type {
+  DataIndexColumn,
+  DataIndexFilter,
+  DataIndexTableProps,
+} from './components/DataIndexTable/DataIndexTable'
+
+export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
+export type { CsvColumn } from './utils/csv'
+
 export { useEditorialShortcuts } from './hooks/useEditorialShortcuts'
 export type { UseEditorialShortcutsOptions } from './hooks/useEditorialShortcuts'
 
