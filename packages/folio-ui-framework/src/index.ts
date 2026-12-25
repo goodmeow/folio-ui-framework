@@ -73,6 +73,14 @@ export type { KpiItem, KpiStripProps } from './components/KpiStrip/KpiStrip'
 export { GridOverlay } from './components/GridOverlay/GridOverlay'
 export type { GridOverlayProps } from './components/GridOverlay/GridOverlay'
 
+export { DataTable } from './components/DataTable/DataTable'
+export type {
+  DataTableColumn,
+  DataTableProps,
+  DataTableSort,
+  DataTableSortDirection,
+} from './components/DataTable/DataTable'
+
 export { useEditorialShortcuts } from './hooks/useEditorialShortcuts'
 export type { UseEditorialShortcutsOptions } from './hooks/useEditorialShortcuts'
 
