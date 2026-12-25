@@ -177,3 +177,33 @@
     --t-kpi: 34px;
   }
 }
+
+/* Theme crossfade — 400ms color transitions, clamped under reduced motion */
+:root.theme-fading,
+:root.theme-fading *,
+:root.theme-fading *::before,
+:root.theme-fading *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 400ms;
+  transition-timing-function: var(--ease-std);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: var(--ease-std);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-fading,
+  :root.theme-fading *,
+  :root.theme-fading *::before,
+  :root.theme-fading *::after {
+    transition-duration: 120ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms !important;
+  }
+}

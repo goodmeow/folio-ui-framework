@@ -91,6 +91,15 @@ describe('useCountUp', () => {
     expect(frames).toHaveLength(0)
   })
 
+  it('returns the target immediately for a zero duration', () => {
+    const { result } = renderHook(() =>
+      useCountUp(1000, { duration: 0, enabled: true }),
+    )
+
+    expect(result.current).toBe(1000)
+    expect(frames).toHaveLength(0)
+  })
+
   it('returns the target when disabled', () => {
     const { result } = renderHook(() =>
       useCountUp(1000, { enabled: false }),

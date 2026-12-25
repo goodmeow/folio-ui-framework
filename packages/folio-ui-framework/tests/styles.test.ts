@@ -29,6 +29,12 @@ describe('components.css', () => {
     expect(componentsCss).not.toMatch(/border-radius/i)
   })
 
+  it('lets clicks pass through the center spine', () => {
+    expect(componentsCss).toMatch(
+      /\.folio-spread--spined \.folio-spread-grid::before\s*\{[^}]*pointer-events:\s*none/,
+    )
+  })
+
   it('uses design tokens', () => {
     expect(componentsCss).toContain('var(--gutter)')
     expect(componentsCss).toContain('var(--outer-margin)')
@@ -48,7 +54,9 @@ describe('base.css', () => {
   })
 
   it('clamps transition-duration to 120ms inside the reduced-motion rule', () => {
-    const reduced = baseCss.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)\}\s*$/)
+    const reduced = baseCss.match(
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}/,
+    )
     expect(reduced).not.toBeNull()
     const block = reduced?.[1] ?? ''
     expect(block).toMatch(/transition-duration:\s*120ms/i)

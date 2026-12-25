@@ -17,7 +17,7 @@ export function useCountUp(
   target: number,
   { duration = 900, enabled = true }: UseCountUpOptions = {},
 ): number {
-  const shouldAnimate = enabled && !prefersReducedMotion()
+  const shouldAnimate = enabled && duration > 0 && !prefersReducedMotion()
   const [value, setValue] = useState(() => (shouldAnimate ? 0 : target))
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export function useCountUp(
     const step = (timestamp: number) => {
       if (start === null) start = timestamp
       const elapsed = timestamp - start
-      const progress = duration > 0 ? Math.min(1, elapsed / duration) : 1
+      const progress = Math.min(1, elapsed / duration)
 
       if (progress >= 1) {
         setValue(target)

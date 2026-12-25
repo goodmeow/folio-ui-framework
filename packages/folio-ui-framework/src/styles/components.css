@@ -58,6 +58,7 @@
     bottom: 0;
     left: 50%;
     border-left: 1px solid var(--rule);
+    pointer-events: none;
   }
 
   .folio-page--left {
