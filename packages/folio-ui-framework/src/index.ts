@@ -41,6 +41,15 @@ export type {
 export { TextInput } from './components/TextInput/TextInput'
 export type { TextInputProps } from './components/TextInput/TextInput'
 
+export { Badge } from './components/Badge/Badge'
+export type { BadgeProps, BadgeVariant } from './components/Badge/Badge'
+
+export { Tooltip } from './components/Tooltip/Tooltip'
+export type {
+  TooltipPlacement,
+  TooltipProps,
+} from './components/Tooltip/Tooltip'
+
 export { useReveal } from './hooks/useReveal'
 export type { RevealState, UseRevealOptions } from './hooks/useReveal'
 

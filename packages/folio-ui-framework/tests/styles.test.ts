@@ -26,7 +26,9 @@ describe('components.css', () => {
 
   it('uses sharp editorial corners and no box shadows', () => {
     expect(componentsCss).not.toMatch(/box-shadow/i)
-    expect(componentsCss).not.toMatch(/border-radius/i)
+    for (const match of componentsCss.matchAll(/border-radius\s*:\s*([^;]+);/gi)) {
+      expect(match[1].trim()).toMatch(/^(0|0px)$/)
+    }
   })
 
   it('lets clicks pass through the center spine', () => {
