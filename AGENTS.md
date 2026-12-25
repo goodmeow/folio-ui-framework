@@ -24,7 +24,6 @@ folio/
 ├── apps/docs/                     # Vite docs/playground (26 component pages)
 ├── scripts/                       # repo hygiene: sanitize, version check/bump
 ├── docs/superpowers/{specs,plans} # design specs and implementation plans
-├── .opencode/commands/            # Superpowers slash commands (project-local)
 ├── CHANGELOG.md                   # Keep a Changelog format
 ├── VERSION                        # Synchronized semver source of truth
 ├── README.md

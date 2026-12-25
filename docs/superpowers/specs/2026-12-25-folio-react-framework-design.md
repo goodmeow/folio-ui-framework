@@ -116,10 +116,8 @@ Chosen: **B**.
 
 ```text
 
-├── opencode.jsonc
 ├── package.json                  # private workspace root; scripts
 ├── tsconfig.base.json
-├── .opencode/commands/           # superpowers slash commands
 ├── packages/folio-ui-framework/
 │   ├── package.json              # name: folio-ui-framework, ESM, exports map
 │   ├── vite.config.ts            # library mode

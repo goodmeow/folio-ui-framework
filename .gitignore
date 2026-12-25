@@ -10,8 +10,13 @@ coverage/
 .vitepress/cache/
 .vitepress/dist/
 
-# Local tooling / scratch (plans, SDD workspaces, worktrees)
+# Local tooling / scratch (OpenCode, Superpowers, plans, worktrees)
+.opencode/
+opencode/
+opencode.json
+opencode.jsonc
 .superpowers/
+superpowers/
 .worktrees/
 worktrees/
 

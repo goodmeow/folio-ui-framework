@@ -30,7 +30,7 @@ describe('repository hygiene and versioning', () => {
 
   it('ignores build output, dependencies, env files, and local scratch', () => {
     const ignore = read('.gitignore')
-    for (const pattern of ['node_modules/', 'dist/', 'coverage/', '.superpowers/', '.env', '*.log', '*.tgz']) {
+    for (const pattern of ['node_modules/', 'dist/', 'coverage/', '.opencode/', 'opencode.jsonc', '.superpowers/', '.env', '*.log', '*.tgz']) {
       expect(ignore).toContain(pattern)
     }
   })
