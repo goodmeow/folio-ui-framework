@@ -88,6 +88,20 @@ export type {
   DataIndexTableProps,
 } from './components/DataIndexTable/DataIndexTable'
 
+export {
+  clamp,
+  extent,
+  linePoints,
+  olsRegression,
+  scaleLinear,
+} from './charts/chart-math'
+
+export { ChartFigure } from './charts/ChartFigure'
+export type {
+  ChartFigureColumn,
+  ChartFigureProps,
+} from './charts/ChartFigure'
+
 export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
 export type { CsvColumn } from './utils/csv'
 
