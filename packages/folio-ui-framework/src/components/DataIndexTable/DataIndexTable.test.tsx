@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -753,6 +754,185 @@ describe('DataIndexTable', () => {
       expect(stub.revokeObjectURL).toHaveBeenCalledTimes(2)
     } finally {
       stub.restore()
+    }
+  })
+
+  it('spreads native table attributes, merges className, and forwards ref', async () => {
+    const user = userEvent.setup()
+    const ref = createRef<HTMLTableElement>()
+    const onClick = vi.fn()
+    render(
+      <DataIndexTable
+        ref={ref}
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        id="regional-index"
+        aria-label="Regional index table"
+        data-density="compact"
+        className="custom-index"
+        onClick={onClick}
+      />,
+    )
+
+    const table = screen.getByRole('table', { name: 'Regional index table' })
+    expect(ref.current).toBe(table)
+    expect(ref.current).toBeInstanceOf(HTMLTableElement)
+    expect(table).toHaveClass('folio-index-table', 'custom-index')
+    expect(table).toHaveAttribute('id', 'regional-index')
+    expect(table).toHaveAttribute('data-density', 'compact')
+    await user.click(table)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('resets a stale active filter when filters change and treats empty ids as All', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <DataIndexTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        filters={filters}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    expect(screen.getByRole('button', { name: 'Open' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(bodyFirstCells(screen.getByRole('table'))).toEqual([
+      'North',
+      'East',
+    ])
+
+    rerender(
+      <DataIndexTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        filters={[filters[1]]}
+      />,
+    )
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByRole('button', { name: 'Closed' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    expect(bodyFirstCells(screen.getByRole('table'))).toEqual([
+      'North',
+      'South',
+      'East',
+      'West',
+    ])
+
+    rerender(
+      <DataIndexTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        filters={filters}
+      />,
+    )
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByRole('button', { name: 'Open' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    expect(bodyFirstCells(screen.getByRole('table'))).toEqual([
+      'North',
+      'South',
+      'East',
+      'West',
+    ])
+
+    rerender(
+      <DataIndexTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        filters={[
+          { id: '', label: 'Any', test: () => false },
+          filters[0],
+        ]}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Any' }))
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByRole('button', { name: 'Any' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    expect(bodyFirstCells(screen.getByRole('table'))).toEqual([
+      'North',
+      'South',
+      'East',
+      'West',
+    ])
+  })
+
+  it('keeps non-finite meter and sparkline values safe', () => {
+    interface EdgeRow {
+      id: string
+      share?: number
+      trend?: readonly number[]
+    }
+    const hugeNonFinite = Array.from({ length: 150_000 }, () => Number.NaN)
+    const edgeRows: EdgeRow[] = [
+      { id: 'nan', share: Number.NaN, trend: [1, Number.NaN, 3] },
+      {
+        id: 'inf',
+        share: Number.POSITIVE_INFINITY,
+        trend: [1, Number.POSITIVE_INFINITY, 3],
+      },
+      {
+        id: 'ninf',
+        share: Number.NEGATIVE_INFINITY,
+        trend: [Number.NEGATIVE_INFINITY, 1],
+      },
+      { id: 'huge', share: 50, trend: hugeNonFinite },
+    ]
+    const edgeColumns: readonly DataIndexColumn<EdgeRow>[] = [
+      { key: 'share', header: 'Share', barValue: (row) => row.share },
+      { key: 'trend', header: 'Trend', sparklineValues: (row) => row.trend },
+    ]
+
+    render(
+      <DataIndexTable
+        columns={edgeColumns}
+        rows={edgeRows}
+        rowKey={(row) => row.id}
+      />,
+    )
+    const table = screen.getByRole('table')
+    const tableRows = Array.from(
+      table.querySelectorAll<HTMLTableRowElement>('tbody tr'),
+    )
+
+    for (const row of tableRows.slice(0, 3)) {
+      const meter = within(row).getByRole('img')
+      expect(meter).toHaveAttribute('aria-label', '0%')
+      expect(
+        meter.querySelector('.folio-table-meter-fill'),
+      ).toHaveStyle({ width: '0%' })
+    }
+    const finiteMeter = within(tableRows[3]).getByRole('img')
+    expect(finiteMeter).toHaveAttribute('aria-label', '50%')
+    expect(
+      finiteMeter.querySelector('.folio-table-meter-fill'),
+    ).toHaveStyle({ width: '50%' })
+
+    for (const polyline of table.querySelectorAll('polyline')) {
+      expect(polyline).toHaveAttribute('points', '')
     }
   })
 })

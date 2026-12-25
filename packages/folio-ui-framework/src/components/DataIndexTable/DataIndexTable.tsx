@@ -1,4 +1,13 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import {
+  forwardRef,
+  useEffect,
+  useState,
+  type ForwardedRef,
+  type ReactElement,
+  type ReactNode,
+  type RefAttributes,
+  type TableHTMLAttributes,
+} from 'react'
 import { cx } from '../../utils/cx'
 import { downloadCsv, type CsvColumn } from '../../utils/csv'
 
@@ -19,7 +28,8 @@ export interface DataIndexFilter<T> {
   test: (row: T) => boolean
 }
 
-export interface DataIndexTableProps<T> {
+export interface DataIndexTableProps<T>
+  extends Omit<TableHTMLAttributes<HTMLTableElement>, 'children'> {
   columns: readonly DataIndexColumn<T>[]
   rows: readonly T[]
   rowKey: (row: T, index: number) => string | number
@@ -87,9 +97,15 @@ function sortRows<T>(
 
 function sparklinePoints(values: readonly number[] | undefined): string {
   if (!values || values.length < 2) return ''
-  const min = Math.min(...values)
-  const max = Math.max(...values)
+  let min = Number.POSITIVE_INFINITY
+  let max = Number.NEGATIVE_INFINITY
+  for (const value of values) {
+    if (!Number.isFinite(value)) return ''
+    if (value < min) min = value
+    if (value > max) max = value
+  }
   const range = max - min
+  if (!Number.isFinite(range)) return ''
   const lastIndex = values.length - 1
   const round = (value: number) => Number(value.toFixed(2))
   return values
@@ -106,12 +122,10 @@ function renderCell<T>(column: DataIndexColumn<T>, row: T): ReactNode {
   if (column.barValue) {
     const pct = column.barValue(row)
     if (pct === undefined) return null
-    const clamped = Math.min(
-      100,
-      Math.max(0, Number.isFinite(pct) ? pct : 0),
-    )
+    const value = Number.isFinite(pct) ? pct : 0
+    const clamped = Math.min(100, Math.max(0, value))
     return (
-      <span className="folio-table-meter" role="img" aria-label={`${pct}%`}>
+      <span className="folio-table-meter" role="img" aria-label={`${value}%`}>
         <span
           className="folio-table-meter-fill"
           style={{ width: `${clamped}%` }}
@@ -142,17 +156,21 @@ function renderCell<T>(column: DataIndexColumn<T>, row: T): ReactNode {
   return (row as Record<string, ReactNode>)[column.key]
 }
 
-export function DataIndexTable<T>({
-  columns,
-  rows,
-  rowKey,
-  caption,
-  searchPlaceholder,
-  filters,
-  csvFilename,
-  emptyMessage,
-  className,
-}: DataIndexTableProps<T>) {
+function DataIndexTableComponent<T>(
+  {
+    columns,
+    rows,
+    rowKey,
+    caption,
+    searchPlaceholder,
+    filters,
+    csvFilename,
+    emptyMessage,
+    className,
+    ...rest
+  }: DataIndexTableProps<T>,
+  ref: ForwardedRef<HTMLTableElement>,
+) {
   const [query, setQuery] = useState('')
   const [activeQuery, setActiveQuery] = useState('')
   const [activeFilterId, setActiveFilterId] = useState<string | null>(null)
@@ -167,6 +185,14 @@ export function DataIndexTable<T>({
   const activeFilter = activeFilterId
     ? filters?.find((filter) => filter.id === activeFilterId)
     : undefined
+  const effectiveFilterId = activeFilter?.id ?? null
+
+  useEffect(() => {
+    if (activeFilterId !== null && activeFilter?.id !== activeFilterId) {
+      setActiveFilterId(null)
+    }
+  }, [activeFilterId, activeFilter])
+
   const searchTerm = activeQuery.trim().toLowerCase()
 
   let visibleRows = activeFilter ? rows.filter(activeFilter.test) : rows
@@ -214,7 +240,7 @@ export function DataIndexTable<T>({
   }
 
   const hasActiveFilterOrQuery =
-    activeFilterId !== null || activeQuery !== '' || query !== ''
+    effectiveFilterId !== null || activeQuery !== '' || query !== ''
 
   return (
     <div className="folio-index">
@@ -232,7 +258,7 @@ export function DataIndexTable<T>({
             <button
               type="button"
               className="folio-seg-btn"
-              aria-pressed={activeFilterId === null}
+              aria-pressed={effectiveFilterId === null}
               onClick={() => setActiveFilterId(null)}
             >
               All
@@ -242,7 +268,7 @@ export function DataIndexTable<T>({
                 key={filter.id}
                 type="button"
                 className="folio-seg-btn"
-                aria-pressed={activeFilterId === filter.id}
+                aria-pressed={effectiveFilterId === filter.id}
                 onClick={() =>
                   setActiveFilterId((current) =>
                     current === filter.id ? null : filter.id,
@@ -263,7 +289,11 @@ export function DataIndexTable<T>({
         </button>
       </div>
       <div className="folio-index-table-wrap">
-        <table className={cx('folio-index-table', className)}>
+        <table
+          ref={ref}
+          {...rest}
+          className={cx('folio-index-table', className)}
+        >
           {caption ? <caption>{caption}</caption> : null}
           <thead>
             <tr>
@@ -339,3 +369,16 @@ export function DataIndexTable<T>({
     </div>
   )
 }
+
+const DataIndexTableRoot = forwardRef(DataIndexTableComponent)
+DataIndexTableRoot.displayName = 'FolioDataIndexTable'
+
+type DataIndexTableComponentType = {
+  <T>(
+    props: DataIndexTableProps<T> & RefAttributes<HTMLTableElement>,
+  ): ReactElement | null
+  displayName?: string
+}
+
+export const DataIndexTable =
+  DataIndexTableRoot as DataIndexTableComponentType

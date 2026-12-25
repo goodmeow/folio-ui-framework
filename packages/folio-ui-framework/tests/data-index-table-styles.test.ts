@@ -41,7 +41,9 @@ describe('data index table styles', () => {
   it('pins sticky headers, wrapping toolbar, block sparklines, and meter tokens', () => {
     const head = declarationsFor(indexCss, '.folio-index-table thead th')
     expect(head).toMatch(/position:\s*sticky/)
-    expect(head).toMatch(/top:\s*0/)
+    expect(head).toMatch(
+      /top:\s*var\(--folio-table-sticky-top,\s*40px\)/,
+    )
     expect(head).toMatch(/background:\s*var\(--paper-raised\)/)
     expect(head).toMatch(/z-index:\s*1/)
 

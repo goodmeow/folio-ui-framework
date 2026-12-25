@@ -1276,7 +1276,8 @@
 
 .folio-index-table thead th {
   position: sticky;
-  top: 0;
+  /* Clears the fixed 40px MastheadBand; override the token on pages without it. */
+  top: var(--folio-table-sticky-top, 40px);
   z-index: 1;
   padding: var(--s-2) var(--s-3);
   border-top: 1px solid var(--ink);

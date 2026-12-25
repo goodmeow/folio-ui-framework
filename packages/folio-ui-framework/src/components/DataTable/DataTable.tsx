@@ -5,6 +5,7 @@ import {
   type ReactElement,
   type ReactNode,
   type RefAttributes,
+  type TableHTMLAttributes,
 } from 'react'
 import { cx } from '../../utils/cx'
 
@@ -24,7 +25,8 @@ export interface DataTableColumn<T> {
   align?: 'start' | 'num'
 }
 
-export interface DataTableProps<T> {
+export interface DataTableProps<T>
+  extends Omit<TableHTMLAttributes<HTMLTableElement>, 'children'> {
   columns: readonly DataTableColumn<T>[]
   rows: readonly T[]
   rowKey: (row: T, index: number) => string | number
@@ -95,6 +97,7 @@ function DataTableComponent<T>(
     defaultSort,
     onSortChange,
     className,
+    ...rest
   }: DataTableProps<T>,
   ref: ForwardedRef<HTMLTableElement>,
 ) {
@@ -119,7 +122,11 @@ function DataTableComponent<T>(
 
   return (
     <div className="folio-data-table-wrap">
-      <table ref={ref} className={cx('folio-data-table', className)}>
+      <table
+        ref={ref}
+        {...rest}
+        className={cx('folio-data-table', className)}
+      >
         {caption ? <caption>{caption}</caption> : null}
         <thead>
           <tr>

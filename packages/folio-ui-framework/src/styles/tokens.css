@@ -41,6 +41,8 @@
   --gutter: 24px;
   --outer-margin: clamp(20px, 4vw, 64px);
   --container-max: 1440px;
+  /* Clears the fixed 40px MastheadBand; set to 0 on pages without a band. */
+  --folio-table-sticky-top: 40px;
 
   /* Easing & duration */
   --ease-out: cubic-bezier(0.2, 0, 0, 1);

@@ -446,4 +446,27 @@ describe('DataTable', () => {
     expect(table).toHaveClass('folio-data-table', 'custom-table')
     expect(table.parentElement).toHaveClass('folio-data-table-wrap')
   })
+
+  it('spreads native table attributes and event handlers onto the table', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    render(
+      <DataTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.id}
+        id="regional-table"
+        aria-label="Regional metrics"
+        data-density="compact"
+        onClick={onClick}
+      />,
+    )
+
+    const table = screen.getByRole('table', { name: 'Regional metrics' })
+    expect(table).toHaveAttribute('id', 'regional-table')
+    expect(table).toHaveAttribute('data-density', 'compact')
+    expect(table).not.toHaveAttribute('rowkey')
+    await user.click(table)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
 })
