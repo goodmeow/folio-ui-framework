@@ -23,7 +23,6 @@ folio/
 │   └── scripts/                   # build-css.mjs, verify-build.mjs
 ├── apps/docs/                     # Vite docs/playground (26 component pages)
 ├── scripts/                       # repo hygiene: sanitize, version check/bump
-├── docs/superpowers/{specs,plans} # design specs and implementation plans
 ├── CHANGELOG.md                   # Keep a Changelog format
 ├── VERSION                        # Synchronized semver source of truth
 ├── README.md
@@ -120,8 +119,8 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
 
 ## Workflow
 
-- Non-trivial changes: brainstorm → spec in `docs/superpowers/specs/` →
-  implementation plan in `docs/superpowers/plans/` → TDD execution → review.
+- Non-trivial changes: brainstorm → local spec/plan (ignored scratch) → TDD
+  execution → review.
 - Keep changes scoped; update spec/plan/docs when behavior or public API
   changes. Commit by explicit paths with imperative messages.
 - Definition of done: tests, typecheck, build, verify:build, docs:build, and
