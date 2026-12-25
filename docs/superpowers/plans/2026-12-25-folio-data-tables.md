@@ -6,15 +6,15 @@
 
 **Architecture:** Typed React 18 generic table components using semantic `<table>` markup, token-only CSS appended to `components.css`, and pure CSV utilities in `src/utils/csv.ts`. Sorting/filtering logic stays inside components; CSV export is a separate tested utility consumed by `DataIndexTable`.
 
-**Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), plain CSS custom properties from `Design.md`.
+**Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), plain CSS custom properties from Folio design system.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** [`Design.md`](../../../Design.md)
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
 
 Builds on Plans 1–2 in the repository root.
 
 ## Global Constraints
 
-- `Design.md` is the sole visual authority; exact tokens, `0px` radius, `1px` hairlines, no shadows/glassmorphism, WCAG 2.2 AA 7 themes, tabular lining numerals, responsive sticky-first-column rules.
+- Folio design system is the sole visual authority; exact tokens, `0px` radius, `1px` hairlines, no shadows/glassmorphism, WCAG 2.2 AA 7 themes, tabular lining numerals, responsive sticky-first-column rules.
 - Stack: React 18.3+ peer, TypeScript strict, Vitest + jsdom + Testing Library + user-event. No runtime UI dependencies, no CSV library.
 - CSS class prefix `folio-`; all CSS uses tokens (`var(--...)`), never hardcoded hex. No `box-shadow`, no non-zero `border-radius`.
 - No `dangerouslySetInnerHTML`; all UI copy/tests/comments English.

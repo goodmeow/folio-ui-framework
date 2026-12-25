@@ -6,15 +6,15 @@
 
 **Architecture:** React 18 + TypeScript components in the existing `folio-ui-framework` package, native HTML elements (`button`, `input`, `<dialog>`), sharp-corner `.folio-` CSS, token-only colors. Shared modal and announcer utilities avoid duplicated dialog logic.
 
-**Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), plain CSS custom properties from `Design.md`.
+**Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), plain CSS custom properties from Folio design system.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** [`Design.md`](../../../Design.md)
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
 
 Builds on Plan 1 (Foundation) in the repository root.
 
 ## Global Constraints
 
-- `Design.md` is the sole visual authority; exact token values, radius `0px`, `1px` hairlines, no shadows/glassmorphism, 7 WCAG 2.2 AA themes, Geist typography, 44px coarse-pointer targets, reduced-motion rules.
+- Folio design system is the sole visual authority; exact token values, radius `0px`, `1px` hairlines, no shadows/glassmorphism, 7 WCAG 2.2 AA themes, Geist typography, 44px coarse-pointer targets, reduced-motion rules.
 - Stack: React 18.3+ peer (`>=18.3.0 <20`), TypeScript strict, Vitest + jsdom + @testing-library/react + user-event. No runtime UI dependencies.
 - CSS class prefix `folio-`; public CSS custom properties stay unprefixed. All component CSS uses tokens (`var(--...)`), never hardcoded hex.
 - No `dangerouslySetInnerHTML`; theme ids allowlisted; `localStorage` guarded; theme is document-level only.

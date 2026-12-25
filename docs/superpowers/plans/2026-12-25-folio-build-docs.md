@@ -8,13 +8,13 @@
 
 **Tech Stack:** Vite 7, React 18, TypeScript strict, Node 24, npm workspaces; existing Vitest suite.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** [`Design.md`](../../../Design.md)
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
 
 Builds on Plans 1–4 in the repository root.
 
 ## Global Constraints
 
-- `Design.md` sole visual authority; exact tokens/themes/typography/motion; 7 WCAG AA themes; zero-FOUC; reduced motion; sharp corners; no shadows/glass.
+- Folio design system sole visual authority; exact tokens/themes/typography/motion; 7 WCAG AA themes; zero-FOUC; reduced motion; sharp corners; no shadows/glass.
 - ESM-only package `folio-ui-framework`; exports map `.`, `./styles.css`, `./tokens.css`, `./base.css`; `peerDependencies` react/react-dom `>=18.3.0 <20`; no runtime deps.
 - CSS class prefix `folio-`; `.folio-` classes scoped; `base.css` opt-in global page styles; `styles.css` = tokens + components + charts (never base global page styling).
 - No `dangerouslySetInnerHTML` in library components; docs `index.html` zero-FOUC script reads `localStorage['folio-theme']` and is strictly allowlisted.

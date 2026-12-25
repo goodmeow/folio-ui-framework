@@ -2,13 +2,13 @@
 
 **Date:** 2026-12-25
 **Status:** Proposed (awaiting approval)
-**Design authority:** [`Design.md`](../../../Design.md) (Folio — Editorial Data & Dashboard Design System)
+**Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
 
 ---
 
 ## 1. Intent & Why
 
-Turn `Design.md` into a standalone, reusable React component framework for
+Turn Folio design system into a standalone, reusable React component framework for
 Vite applications, with the ergonomics and finish expected from a library
 like Ant Design or HeroUI: typed components, a documented public API, a
 live docs/playground, and a publishable package.
@@ -24,14 +24,14 @@ priority over speed.
 
 - Ship a TypeScript React component library built with Vite library mode,
   usable from any Vite + React + TypeScript app.
-- Implement `Design.md` faithfully: 7 WCAG 2.2 AA themes, typography scale,
+- Implement Folio design system faithfully: 7 WCAG 2.2 AA themes, typography scale,
   8pt spacing, editorial layout primitives, sharp `0px` corners, `1px`
   hairlines (no shadows/glassmorphism), motion tokens, reduced-motion rules,
   and accessible focus rings.
 - Provide runtime theming: `ThemeProvider`, `useTheme`, theme persistence,
   `prefers-color-scheme: dark` fallback, zero-FOUC init helper, and `400ms`
   theme crossfade clamped for reduced motion.
-- Ship the expanded v0.1 component set matching Design.md:
+- Ship the expanded v0.1 component set matching Folio design system:
   - Layout primitives: `Spread`, `Page`, `BodyColumns`, `Rule`.
   - Chrome & overlays: `MastheadBand`, `ThemePanel`, `Dialog`, `Drawer`,
     `GridOverlay`, `useEditorialShortcuts`.
@@ -39,7 +39,7 @@ priority over speed.
   - Data: `DataTable`, `DataIndexTable` (debounced search, filter chips,
     sortable headers, bar meters, `96×24` sparklines, empty reset,
     formula-safe CSV export), `KpiStrip`.
-  - Charts: `ChartFigure` plus all 10 Design.md archetypes —
+  - Charts: `ChartFigure` plus all 10 Folio design system archetypes —
     `UnitMatrix`, `StackedBarChart`, `DumbbellChart`, `RotatedBarsStage`,
     `ScrollLineChart`, `ScrollyStackedColumns`, `Heatmap`, `WaffleLattice`,
     `LikertBars`, `ScatterPlot` (live OLS `slope`/`intercept`/`R²`).
@@ -55,7 +55,7 @@ priority over speed.
 
 - **Not an application framework:** no router, state manager, SSR/SSG,
   CLI, or code generator. Vite SPA is the only target in v0.1.
-- **Not full AntD breadth in v0.1:** only Design.md's documented patterns.
+- **Not full AntD breadth in v0.1:** only Folio design system's documented patterns.
   Future components (Select, Checkbox, Tabs, Toast, Pagination) follow the
   same contract in later specs.
 - **No runtime UI dependencies:** no `antd`, `@ant-design/*`, Headless UI,
@@ -68,30 +68,30 @@ priority over speed.
 - **Anti-goals:** rounded corners (except the 20px pager dot and half-moon
   theme glyph), drop shadows, frosted glass, inline style overrides for
   colors, raw HTML injection (`dangerouslySetInnerHTML`), unvalidated theme
-  ids, or breaking Design.md tokens.
+  ids, or breaking Folio design system tokens.
 
 ## 4. Constraints
 
-- `Design.md` is the sole visual authority; exact token values and type
+- Folio design system is the sole visual authority; exact token values and type
   scale come from it verbatim.
 - Stack: Node 24, npm workspaces, Vite 7, React 18.3+ (peer `>=18.3.0 <20`),
   TypeScript strict, Vitest, jsdom, @testing-library/react, user-event,
   @testing-library/jest-dom, axe-core.
 - ESM-only output for Vite consumers; declarations via `tsc`.
 - CSS class prefix `folio-`; public CSS custom properties stay unprefixed
-  exactly as in Design.md.
-- Theme ids are strictly allowlisted to the 7 Design.md themes; invalid
+  exactly as in the Folio design system.
+- Theme ids are strictly allowlisted to the 7 Folio design system themes; invalid
   values fall back to `lavender-press`.
 - No `dangerouslySetInnerHTML` in library components; `localStorage` access
   is try/catch guarded.
 - All UI copy, docs, logs, tests, and comments are English.
 - Working package name: `folio-ui-framework` (single package; available on
   npm at design time).
-- Provenance: `Design.md` is an adaptation of the Google AI Studio
+- Provenance: Folio design system is an adaptation of the Google AI Studio
   "Interactive Data Dashboard" bundled template. Ship a
   `THIRD_PARTY_NOTICES.md` crediting Google AI Studio.
 - Theme scope is document-level only (`document.documentElement`), matching
-  Design.md's `:root[data-theme]` selectors; no subtree `target` option in
+  Folio design system's `:root[data-theme]` selectors; no subtree `target` option in
   v0.1 (portals render under `body`, outside any subtree).
 - `styles.css` contains tokens + component/chart CSS with `.folio-` prefixed
   classes and does not restyle consumer `body`/headings. Global page
@@ -116,7 +116,6 @@ Chosen: **B**.
 
 ```text
 
-├── Design.md
 ├── opencode.jsonc
 ├── package.json                  # private workspace root; scripts
 ├── tsconfig.base.json
@@ -130,7 +129,7 @@ Chosen: **B**.
 │   ├── src/
 │   │   ├── index.ts              # public exports
 │   │   ├── styles/
-│   │   │   ├── tokens.css        # Design.md tokens + 7 themes
+│   │   │   ├── tokens.css        # Folio design system tokens + 7 themes
 │   │   │   ├── base.css          # typography, focus ring, reduced motion
 │   │   │   ├── components.css    # component classes
 │   │   │   └── charts.css        # chart classes
@@ -228,7 +227,7 @@ Chosen: **B**.
 - All components accept `className`, forward refs where a native element
   exists, spread appropriate native HTML attributes, and type props strictly.
 - **Layout:** `Spread` (`spined`, `id`), `Page` (`side: 'left' | 'right'`),
-  `BodyColumns`, and `Rule` (`strong` default, `light`) export Design.md's
+  `BodyColumns`, and `Rule` (`strong` default, `light`) export Folio design system's
   spread/spine/prose/rule layout as tested React components.
 - **Button:** `variant: 'solid' | 'outline' | 'ghost'`, `size: 'sm' | 'md' | 'lg'`,
   `fullWidth`, `loading`; 44px coarse-pointer target rule.
@@ -237,7 +236,7 @@ Chosen: **B**.
 - **TextInput:** `label`, `hint`, `error`, `invalid`, native input props,
   wired `id`/`aria-describedby`/`aria-invalid`.
 - **Badge:** editorial badge variants (`gift`, `sub`, `follow`, `share`,
-  `join`, `band`) using Design.md contrast pairs (`--on-vermilion` on
+  `join`, `band`) using Folio design system contrast pairs (`--on-vermilion` on
   `--vermilion`, `--on-violet` on `--violet`, etc.).
 - **Tooltip:** hover + focus trigger, Escape dismiss, placement
   `top|right|bottom|left`, portal to body, sharp `#tt` styling, wired
@@ -263,7 +262,7 @@ Chosen: **B**.
   active filtered/sorted rows.
 - **Charts:** custom accessible SVG with token palette order; shared
   `ChartFigure` renders caption + live-synced "Show data table" toggle
-  (accessible table fallback). Implement the 10 Design.md archetypes with
+  (accessible table fallback). Implement the 10 Folio design system archetypes with
   their specified mechanics: `UnitMatrix`, `StackedBarChart`,
   `DumbbellChart`, `RotatedBarsStage` (dual-layer clip inversion),
   `ScrollLineChart` + milestones, `ScrollyStackedColumns`,
@@ -331,6 +330,6 @@ Each milestone yields working, tested software on its own.
 - Exact file contents, helper internals, and test assertions are locked by
   the implementation plan, not this design.
 - Docs page copy and example datasets.
-- Visual fine-tuning within Design.md token values (spacing within the 8pt
+- Visual fine-tuning within Folio design system token values (spacing within the 8pt
   scale, exact chart geometry) as long as layout, contrast, radius, hairline,
   and reduced-motion rules hold.

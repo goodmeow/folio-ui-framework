@@ -2,23 +2,23 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Establish the `folio-ui-framework` npm workspace, exact Design.md tokens, 7-theme runtime (provider/hooks/zero-FOUC), contrast gate, editorial layout primitives, and reveal/count-up/scroll hooks.
+**Goal:** Establish the `folio-ui-framework` npm workspace, exact Folio design system tokens, 7-theme runtime (provider/hooks/zero-FOUC), contrast gate, editorial layout primitives, and reveal/count-up/scroll hooks.
 
-**Architecture:** Single ESM library package in an npm workspace, TypeScript strict, React 18 peer dependency, Vitest + jsdom + Testing Library. Plain CSS custom properties from `Design.md` with `.folio-` component classes; theme state is document-level only (`document.documentElement`).
+**Architecture:** Single ESM library package in an npm workspace, TypeScript strict, React 18 peer dependency, Vitest + jsdom + Testing Library. Plain CSS custom properties from the Folio design system with `.folio-` component classes; theme state is document-level only (`document.documentElement`).
 
 **Tech Stack:** Node 24, npm workspaces, Vite 7, React 18.3+, TypeScript strict, Vitest 4, jsdom, @testing-library/react, user-event, jest-dom.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) (Design authority: [`Design.md`](../../../Design.md))
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) 
 
 This is **Plan 1 of 7** covering Milestone 1 (Foundation) of the spec. Later plans cover primitives, overlays/shell, data tables, core charts, advanced charts, and docs/packaging.
 
 ## Global Constraints
 
-- `Design.md` is the sole visual authority; exact token values, theme CSS, type scale, spacing, motion tokens come from it verbatim.
+- Folio design system is the sole visual authority; exact token values, theme CSS, type scale, spacing, motion tokens come from it verbatim.
 - Stack: Node 24, npm workspaces, Vite 7, React 18.3+ (peer `>=18.3.0 <20`), TypeScript strict, Vitest, jsdom, @testing-library/react, user-event, @testing-library/jest-dom.
 - ESM-only; declarations via `tsc` (build/export verification comes in Plan 7).
-- CSS class prefix `folio-`; public CSS custom properties stay unprefixed exactly as in `Design.md`.
-- Theme ids strictly allowlisted to the 7 Design.md themes; invalid values fall back to `lavender-press`. Storage key default `folio-theme`.
+- CSS class prefix `folio-`; public CSS custom properties stay unprefixed exactly as in the Folio design system.
+- Theme ids strictly allowlisted to the 7 Folio design system themes; invalid values fall back to `lavender-press`. Storage key default `folio-theme`.
 - No `dangerouslySetInnerHTML` in library components; `localStorage` access is try/catch guarded.
 - Theme is document-level only (`document.documentElement`); no subtree `target` API.
 - `styles.css` = tokens + `.folio-` scoped components (no global page restyling); `base.css` = opt-in global typography/focus/reduced-motion.
@@ -55,7 +55,7 @@ This is **Plan 1 of 7** covering Milestone 1 (Foundation) of the spec. Later pla
 **Interfaces:**
 - Produces: workspace scripts `npm test -w folio-ui-framework`, `npm run typecheck -w folio-ui-framework`.
 - Produces: `hexToRgb(hex: string): [number, number, number]`, `relativeLuminance(hex: string): number`, `contrastRatio(fgHex: string, bgHex: string): number` in `src/utils/contrast.ts`.
-- Produces: `src/styles/tokens.css` with all Design.md tokens and 7 theme blocks.
+- Produces: `src/styles/tokens.css` with all Folio design system tokens and 7 theme blocks.
 
 - [ ] **Step 1: Initialize repo baseline if needed and scaffold workspace files**
 
@@ -269,12 +269,12 @@ describe('tokens.css', () => {
 Run: `npm test -w folio-ui-framework -- tests/tokens-contrast.test.ts`
 Expected: FAIL — `src/styles/tokens.css` missing.
 
-- [ ] **Step 6: Create `src/styles/tokens.css` from Design.md**
+- [ ] **Step 6: Create `src/styles/tokens.css` from Folio design system**
 
-Copy all 7 theme blocks and the derived root tokens (`--band-hairline`, `--band-rule`, `--band-progress`, `--grid-line`, `--scrim`, `color-scheme`) verbatim from `Design.md` Section 2 (lines 39–152), including the `night-edition` scrim override. Add root non-color tokens from Design.md:
+Copy all 7 theme blocks and the derived root tokens (`--band-hairline`, `--band-rule`, `--band-progress`, `--grid-line`, `--scrim`, `color-scheme`) verbatim from the Folio design system Section 2 (lines 39–152), including the `night-edition` scrim override. Add root non-color tokens from the Folio design system:
 - `--font-sans: "Geist", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;`
 - `--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;`
-- Type scale `--t-numeral`, `--t-display`, `--t-h2`, `--t-kpi`, `--t-h3`, `--t-lede`, `--t-body: 15px`, `--t-label: 13px`, `--t-micro: 11px` with the exact clamp values from Design.md Section 3.
+- Type scale `--t-numeral`, `--t-display`, `--t-h2`, `--t-kpi`, `--t-h3`, `--t-lede`, `--t-body: 15px`, `--t-label: 13px`, `--t-micro: 11px` with the exact clamp values from the Folio design system Section 3.
 - Spacing `--s-1` through `--s-10` from Section 4.
 - Layout tokens `--gutter: 24px; --outer-margin: clamp(20px, 4vw, 64px); --container-max: 1440px;`
 - Easing/duration tokens from Section 6 (`--ease-out`, `--ease-in-out`, `--ease-std`, `--d-1`..`--d-5`).
@@ -316,16 +316,16 @@ git commit -m "chore(foundation): scaffold workspace, contrast math, and Folio t
 - [ ] **Step 1: Write failing themes registry test**
 
 Create `src/theme/themes.test.ts` asserting:
-- `FOLIO_THEMES.map(t => t.id)` equals the exact 7 ids in Design.md order.
+- `FOLIO_THEMES.map(t => t.id)` equals the exact 7 ids in Folio design system order.
 - Every theme has non-empty `label` and `note`, boolean `dark` true only for `night-edition`, 5 valid `#RRGGBB` swatches.
-- Metadata matches Design.md: `lavender-press` label `Lavender Press`, note `Violet masthead, lilac stock, vermilion signal`, swatches `['#E8E6EF', '#6C50F6', '#7C63FF', '#E2492C', '#C04BD9']`; `riso-pastel` label `Riso Pastel`, dark false.
+- Metadata matches Folio design system: `lavender-press` label `Lavender Press`, note `Violet masthead, lilac stock, vermilion signal`, swatches `['#E8E6EF', '#6C50F6', '#7C63FF', '#E2492C', '#C04BD9']`; `riso-pastel` label `Riso Pastel`, dark false.
 - `FOLIO_THEME_STORAGE_KEY === 'folio-theme'`; `isFolioThemeId('newsprint')` true; `isFolioThemeId('solarized')` false; `isFolioThemeId(null)` false.
 
 Run: `npm test -w folio-ui-framework -- src/theme/themes.test.ts` → FAIL module missing.
 
 - [ ] **Step 2: Implement `src/theme/themes.ts`**
 
-Define the constant ids as `as const`; derive `FolioThemeId`; export metadata for all 7 themes (labels/notes/swatches from `keymanager/ui/src/theme.js` reference in the gateway repo, values listed in Design.md theme comments); implement `isFolioThemeId` with a `Set` lookup.
+Define the constant ids as `as const`; derive `FolioThemeId`; export metadata for all 7 themes (labels/notes/swatches from `keymanager/ui/src/theme.js` reference in the gateway repo, values listed in Folio design system theme comments); implement `isFolioThemeId` with a `Set` lookup.
 
 Run test → PASS.
 
@@ -512,7 +512,7 @@ Use `forwardRef` for all four components; set `displayName` (`'FolioSpread'`, et
 
 - [ ] **Step 3: Implement `components.css` and `base.css`**
 
-`components.css` rules using Design.md tokens:
+`components.css` rules using Folio design system tokens:
 - `.folio-spread { min-height: 100svh; padding: var(--s-8) 0 var(--s-7); border-bottom: 1px solid var(--rule); box-sizing: border-box; }`
 - `.folio-spread-container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--outer-margin); }`
 - `.folio-spread-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }`

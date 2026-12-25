@@ -40,7 +40,7 @@ describe('data table styles', () => {
     }
   })
 
-  it('pins table borders, surfaces, and hover to Design.md values', () => {
+  it('pins table borders, surfaces, and hover to Folio design system values', () => {
     const table = declarationsFor(dataTableCss, '.folio-data-table')
     expect(table).toMatch(/border-collapse:\s*collapse/)
     expect(table).toMatch(/background:\s*var\(--paper\)/)

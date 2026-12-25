@@ -41,7 +41,7 @@ describe('feedback primitives styles', () => {
     }
   })
 
-  it('maps badge variants to Design.md contrast pairs', () => {
+  it('maps badge variants to Folio design system contrast pairs', () => {
     const gift = declarationsFor(feedbackCss, '.folio-badge--gift')
     expect(gift).toMatch(/background:\s*var\(--vermilion\)/)
     expect(gift).toMatch(/color:\s*var\(--on-vermilion\)/)

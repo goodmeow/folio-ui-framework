@@ -6,7 +6,7 @@ import {
 } from './themes'
 
 describe('theme registry', () => {
-  it('lists the seven themes in Design.md order', () => {
+  it('lists the seven themes in Folio design system order', () => {
     expect(FOLIO_THEMES.map((theme) => theme.id)).toEqual([
       'lavender-press',
       'newsprint',
@@ -31,7 +31,7 @@ describe('theme registry', () => {
     }
   })
 
-  it('matches Design.md metadata for lavender-press and riso-pastel', () => {
+  it('matches Folio design system metadata for lavender-press and riso-pastel', () => {
     const lavender = FOLIO_THEMES.find((theme) => theme.id === 'lavender-press')
     expect(lavender).toMatchObject({
       label: 'Lavender Press',

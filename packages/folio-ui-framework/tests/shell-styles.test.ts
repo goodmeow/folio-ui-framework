@@ -50,7 +50,7 @@ describe('shell styles', () => {
     }
   })
 
-  it('pins the masthead band and progress bar to Design.md values', () => {
+  it('pins the masthead band and progress bar to Folio design system values', () => {
     const band = declarationsFor(shellCss, '.folio-band')
     expect(band).toMatch(/position:\s*fixed/)
     expect(band).toMatch(/height:\s*40px/)

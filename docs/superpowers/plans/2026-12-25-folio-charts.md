@@ -2,19 +2,19 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship `chart-math`, `ChartFigure`, and all 10 Design.md accessible SVG/HTML chart archetypes with keyboard navigation, live-synced data tables, reduced-motion safe rendering, and token-only styles.
+**Goal:** Ship `chart-math`, `ChartFigure`, and all 10 Folio design system accessible SVG/HTML chart archetypes with keyboard navigation, live-synced data tables, reduced-motion safe rendering, and token-only styles.
 
 **Architecture:** Pure math helpers in `src/charts/chart-math.ts`; shared `ChartFigure` caption/data-table wrapper; each chart is an independent React component under `src/charts/<Name>/` using custom SVG/HTML with tokens, `announce`, and `ResizeObserver`-driven responsive `viewBox` where SVG is used. New CSS lives in `src/styles/charts.css`.
 
 **Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), no charting library.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** [`Design.md`](../../../Design.md)
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
 
 Builds on Plans 1–3 in the repository root.
 
 ## Global Constraints
 
-- `Design.md` is the sole visual authority: palette order Series A `--violet`, B `--vermilion`, C `--magenta`, Anchor `--ink`, Neutral `--neutral-data`; 6-step heatmap `--violet-100..600`; sharp corners; no shadows/glass; 7 WCAG themes; motion tokens + reduced-motion final states.
+- Folio design system is the sole visual authority: palette order Series A `--violet`, B `--vermilion`, C `--magenta`, Anchor `--ink`, Neutral `--neutral-data`; 6-step heatmap `--violet-100..600`; sharp corners; no shadows/glass; 7 WCAG themes; motion tokens + reduced-motion final states.
 - Stack: React 18.3+ peer, TypeScript strict, Vitest + jsdom + Testing Library + user-event. No runtime dependencies, no charting libraries, no `dangerouslySetInnerHTML`.
 - CSS class prefix `folio-`; token-only colors (no hardcoded hex); no non-zero `border-radius`; no `box-shadow`.
 - Every visual figure pairs with a `ChartFigure` caption + "Show data table" toggle; charts expose SVG/ARIA labels and keyboard interaction where interactive.
@@ -161,7 +161,7 @@ git commit -m "feat(charts): add scroll, scrollytelling, and scatter OLS charts"
 
 ## Self-Review
 
-- **Spec coverage:** Milestones 5–6: chart math, ChartFigure, all 10 Design.md archetypes (UnitMatrix, StackedBarChart, DumbbellChart, RotatedBarsStage, Heatmap, WaffleLattice, LikertBars, ScrollLineChart, ScrollyStackedColumns, ScatterPlot/OLS), accessible data tables, keyboard navigation, reduced-motion final states, CSS charts.css.
+- **Spec coverage:** Milestones 5–6: chart math, ChartFigure, all 10 Folio design system archetypes (UnitMatrix, StackedBarChart, DumbbellChart, RotatedBarsStage, Heatmap, WaffleLattice, LikertBars, ScrollLineChart, ScrollyStackedColumns, ScatterPlot/OLS), accessible data tables, keyboard navigation, reduced-motion final states, CSS charts.css.
 - **Step scan:** each task lists exact files, interfaces, test assertions, run commands, and commit. No TBD.
 - **Type consistency:** shared `chart-math` functions consumed across Tasks 2–4; `announce` from Plan 2; `ChartFigure` independent of specific chart internals; series class naming consistent `folio-series-a/b/c`.
 - **Review Focus:** all 5 lines are covered by named tests in Tasks 1–4.

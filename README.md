@@ -1,7 +1,7 @@
 # Folio UI Framework
 
-An editorial data & dashboard React component framework built from the Folio
-design system (`Design.md`). It ships 7 WCAG 2.2 AA themes, sharp `0px` corners,
+An editorial data & dashboard React component framework built on the Folio
+design system. It ships 7 WCAG 2.2 AA themes, sharp `0px` corners,
 `1px` hairlines (no shadows or glass), accessible SVG chart archetypes, and a
 zero-FOUC runtime theme switcher. The package is ESM-only, has no runtime
 dependencies, and uses React/ReactDOM as peers.

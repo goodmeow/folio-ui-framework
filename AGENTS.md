@@ -5,14 +5,12 @@ Guidance for AI agents working in the Folio UI Framework repository.
 ## What this is
 
 `folio-ui-framework` is a standalone, reusable React 18 + Vite + TypeScript
-component framework implementing the **Folio** editorial design system
-(`Design.md`). It ships 7 WCAG 2.2 AA themes, layout primitives, overlays,
+component framework implementing the **Folio** editorial design system. It ships 7 WCAG 2.2 AA themes, layout primitives, overlays,
 data tables, 10 accessible SVG/HTML chart archetypes, a docs/playground app,
 and a publish-ready ESM package.
 
 ```
 folio/
-├── Design.md                      # Sole visual authority
 ├── packages/folio-ui-framework/   # Library package (name: folio-ui-framework)
 │   ├── src/
 │   │   ├── theme/                 # tokens runtime, ThemeProvider, zero-FOUC init
@@ -55,7 +53,8 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
 
 ## Conventions
 
-- **Design authority:** `Design.md` is binding. Exact token hex values, type
+- **Design authority:** the Folio design tokens in
+  `packages/folio-ui-framework/src/styles/tokens.css` are binding. Exact token hex values, type
   scale, spacing, easing/duration tokens, 7 theme ids, `0px` corners, `1px`
   hairlines, no shadows/glassmorphism. Only exceptions: active pager dot and
   half-moon glyph (`50%` circle).
@@ -128,4 +127,4 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   changes. Commit by explicit paths with imperative messages.
 - Definition of done: tests, typecheck, build, verify:build, docs:build, and
   sanitize pass; docs/props updated for public API changes; no new runtime
-  dependencies; no visual/a11y regressions against `Design.md`.
+  dependencies; no visual/a11y regressions against the Folio design tokens.

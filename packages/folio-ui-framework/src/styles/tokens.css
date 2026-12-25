@@ -1,4 +1,4 @@
-/* Folio design tokens — source of truth: Design.md */
+/* Folio design tokens — source of truth */
 
 :root {
   --band-hairline: color-mix(in srgb, var(--white) 45%, transparent);
