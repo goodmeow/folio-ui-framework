@@ -71,20 +71,22 @@ describe('ThemePanel', () => {
     }
   })
 
-  it('updates the live theme and checked radio when another theme is selected', async () => {
+  it('updates the live theme and checked radio for every theme id', async () => {
     const user = userEvent.setup()
     renderPanel()
-    const newsprint = screen.getByRole('radio', { name: /Newsprint/ })
-    expect(newsprint).not.toBeChecked()
+    for (const theme of FOLIO_THEMES) {
+      const radio = screen.getByRole('radio', {
+        name: new RegExp(theme.label),
+      }) as HTMLInputElement
+      if (!radio.checked) await user.click(radio)
 
-    await user.click(newsprint)
-
-    expect(document.documentElement.dataset.theme).toBe('newsprint')
-    expect(newsprint).toBeChecked()
-    expect(
-      screen.getByRole('radio', { name: /Lavender Press/ }),
-    ).not.toBeChecked()
-    expect(localStorage.getItem('folio-theme')).toBe('newsprint')
+      expect(radio).toBeChecked()
+      expect(document.documentElement.dataset.theme).toBe(theme.id)
+      expect(localStorage.getItem('folio-theme')).toBe(theme.id)
+      for (const other of screen.getAllByRole('radio') as HTMLInputElement[]) {
+        expect(other.checked).toBe(other.value === theme.id)
+      }
+    }
   })
 
   it('renders a miniature swatch preview from theme swatch tokens for all 7 themes', () => {

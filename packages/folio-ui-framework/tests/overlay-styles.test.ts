@@ -6,12 +6,13 @@ const componentsCss = readFileSync(
   resolve(process.cwd(), 'src/styles/components.css'),
   'utf-8',
 )
-const overlayCss = componentsCss
-  .slice(
-    componentsCss.indexOf('.folio-dialog'),
-    componentsCss.indexOf('/* Shell */'),
-  )
-  .replace(/\/\*[\s\S]*?\*\//g, '')
+const overlayCss = ((css) => {
+  const start = css.indexOf('.folio-dialog')
+  if (start === -1) throw new Error('Missing start marker: .folio-dialog')
+  const end = css.indexOf('/* Shell */', start)
+  if (end === -1) throw new Error('Missing end marker: /* Shell */')
+  return css.slice(start, end)
+})(componentsCss).replace(/\/\*[\s\S]*?\*\//g, '')
 
 function declarationsFor(css: string, selector: string): string {
   const blocks: string[] = []

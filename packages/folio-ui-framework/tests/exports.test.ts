@@ -19,6 +19,20 @@ const expectedExports = [
   'useScrollProgress',
   'cx',
   'contrastRatio',
+  'Button',
+  'Segmented',
+  'TextInput',
+  'Badge',
+  'Tooltip',
+  'Dialog',
+  'Drawer',
+  'ThemePanel',
+  'MastheadBand',
+  'KpiStrip',
+  'GridOverlay',
+  'useEditorialShortcuts',
+  'useModalDialog',
+  'announce',
 ]
 
 describe('public exports', () => {

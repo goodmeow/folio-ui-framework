@@ -39,6 +39,16 @@ describe('useEditorialShortcuts', () => {
     expect(onNavigate).toHaveBeenCalledWith(0)
   })
 
+  it('navigates with uppercase J and K too', () => {
+    const onNavigate = vi.fn()
+    render(<Shortcuts sectionCount={5} onNavigate={onNavigate} />)
+
+    keydown(window, 'J')
+    keydown(window, 'J')
+    keydown(window, 'K')
+    expect(onNavigate.mock.calls).toEqual([[1], [2], [1]])
+  })
+
   it('clamps navigation to the new range when sectionCount shrinks', () => {
     const onNavigate = vi.fn()
     const { rerender } = render(
@@ -132,7 +142,7 @@ describe('useEditorialShortcuts', () => {
       </>,
     )
 
-    for (const key of ['j', 'k', '1', 'g', 'G', 'Escape']) {
+    for (const key of ['j', 'J', 'k', 'K', '1', 'g', 'G', 'Escape']) {
       keydown(screen.getByLabelText('Name'), key)
       keydown(screen.getByLabelText('Notes'), key)
       keydown(screen.getByLabelText('Section'), key)

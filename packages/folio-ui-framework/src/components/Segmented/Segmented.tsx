@@ -43,12 +43,18 @@ function SegmentedComponent<T extends string = string>(
   const isControlled = value !== undefined
   const firstEnabled = options.find((option) => !option.disabled)?.value
   const [internalValue, setInternalValue] = useState<T | undefined>(
-    () => defaultValue ?? firstEnabled,
+    () => defaultValue,
   )
-  const activeValue = isControlled ? value : internalValue
+  const activeValue = isControlled ? value : (internalValue ?? firstEnabled)
+  const tabStop = options.some(
+    (option) => !option.disabled && option.value === activeValue,
+  )
+    ? activeValue
+    : firstEnabled
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const select = (nextValue: T) => {
+    if (nextValue === activeValue) return
     if (!isControlled) setInternalValue(nextValue)
     onChange?.(nextValue)
   }
@@ -110,7 +116,7 @@ function SegmentedComponent<T extends string = string>(
             className="folio-seg-btn"
             aria-pressed={active}
             disabled={option.disabled}
-            tabIndex={active ? 0 : -1}
+            tabIndex={option.value === tabStop ? 0 : -1}
             onClick={() => {
               if (option.disabled) return
               select(option.value)

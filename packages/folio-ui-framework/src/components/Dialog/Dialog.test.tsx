@@ -82,18 +82,30 @@ describe('Dialog', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('calls onClose for a native close event while open', () => {
+  it('calls onClose for a native close event after the dialog closes', () => {
     const onClose = vi.fn()
     render(
       <Dialog open onClose={onClose} title="Draft">
         Body
       </Dialog>,
     )
-    fireEvent(
-      screen.getByRole('dialog'),
-      new Event('close', { bubbles: true }),
-    )
+    const dialog = screen.getByRole('dialog') as HTMLDialogElement
+    dialog.open = false
+    fireEvent(dialog, new Event('close', { bubbles: true }))
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores a close event while the dialog is still open', () => {
+    const onClose = vi.fn()
+    render(
+      <Dialog open onClose={onClose} title="Draft">
+        Body
+      </Dialog>,
+    )
+    const dialog = screen.getByRole('dialog') as HTMLDialogElement
+    expect(dialog.open).toBe(true)
+    fireEvent(dialog, new Event('close', { bubbles: true }))
+    expect(onClose).not.toHaveBeenCalled()
   })
 
   it('renders the header title, labelled dialog, children, and optional footer', () => {

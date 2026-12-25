@@ -151,6 +151,7 @@ describe('MastheadBand', () => {
     )
     expect(toggle).not.toBeNull()
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).not.toHaveAttribute('aria-controls')
     expect(container.querySelector('.folio-band-pager-dropdown')).toBeNull()
 
     fireEvent.click(toggle as HTMLButtonElement)
@@ -162,6 +163,7 @@ describe('MastheadBand', () => {
     expect(dropdown).not.toBeNull()
     expect(dropdown?.tagName).toBe('UL')
     expect(toggle).toHaveAttribute('aria-controls', dropdown?.id ?? '')
+    expect(dropdown).toHaveAttribute('id', toggle?.getAttribute('aria-controls') ?? '')
 
     const items = within(dropdown as HTMLElement).getAllByRole('button')
     expect(items).toHaveLength(3)
@@ -169,15 +171,25 @@ describe('MastheadBand', () => {
     expect(items[0]).toHaveTextContent('01')
     expect(items[0]).toHaveTextContent('Opening')
 
+    items[1].focus()
     fireEvent.click(items[1])
     expect(onNavigate).toHaveBeenCalledWith(1)
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).not.toHaveAttribute('aria-controls')
+    expect(toggle).toHaveFocus()
     expect(container.querySelector('.folio-band-pager-dropdown')).toBeNull()
 
     fireEvent.click(toggle as HTMLButtonElement)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     fireEvent.keyDown(toggle as HTMLButtonElement, { key: 'Escape' })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveFocus()
+
+    fireEvent.click(toggle as HTMLButtonElement)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(toggle as HTMLButtonElement)
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveFocus()
   })
 
   it('clamps previewProgress and falls back to useScrollProgress', () => {

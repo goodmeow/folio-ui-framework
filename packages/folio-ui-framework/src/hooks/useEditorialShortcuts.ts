@@ -48,11 +48,13 @@ export function useEditorialShortcuts({
 
       switch (event.key) {
         case 'j':
+        case 'J':
           if (!hasSections) return
           currentIndex.current = Math.min(baseIndex + 1, count - 1)
           onNavigate?.(currentIndex.current)
           return
         case 'k':
+        case 'K':
           if (!hasSections) return
           currentIndex.current = Math.max(baseIndex - 1, 0)
           onNavigate?.(currentIndex.current)

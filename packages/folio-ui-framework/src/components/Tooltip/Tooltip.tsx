@@ -1,5 +1,6 @@
 import {
   cloneElement,
+  useCallback,
   useEffect,
   useId,
   useLayoutEffect,
@@ -23,7 +24,14 @@ export interface TooltipProps
 
 interface TooltipChildProps {
   'aria-describedby'?: string
+  ref?: ChildRef
 }
+
+type ChildRef =
+  | { current: unknown }
+  | ((node: Element | null) => void)
+  | null
+  | undefined
 
 interface TooltipPosition {
   top: number
@@ -38,6 +46,19 @@ function mergeDescribedBy(existing: string | undefined, id: string): string {
   const ids = existing?.trim().split(/\s+/).filter(Boolean) ?? []
   if (!ids.includes(id)) ids.push(id)
   return ids.join(' ')
+}
+
+function getChildRef(child: ReactElement): ChildRef {
+  const record = child as ReactElement & { ref?: ChildRef }
+  if (record.ref !== undefined) return record.ref
+  return (child.props as { ref?: ChildRef }).ref
+}
+
+function assignRef(ref: ChildRef, node: Element | null): void {
+  if (typeof ref === 'function') ref(node)
+  else if (ref && typeof ref === 'object') {
+    ;(ref as { current: Element | null }).current = node
+  }
 }
 
 function getPosition(
@@ -80,13 +101,27 @@ export function Tooltip({
   placement = 'top',
   children,
   className,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
   ...rest
 }: TooltipProps) {
   const [open, setOpen] = useState(false)
   const [position, setPosition] = useState<TooltipPosition | null>(null)
   const tooltipId = useId()
   const wrapperRef = useRef<HTMLSpanElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
   const tooltipRef = useRef<HTMLDivElement>(null)
+
+  const childRef = getChildRef(children)
+  const setTriggerRef = useCallback(
+    (node: HTMLElement | null) => {
+      triggerRef.current = node
+      assignRef(childRef, node)
+    },
+    [childRef],
+  )
 
   useEffect(() => {
     if (!open) return
@@ -99,36 +134,65 @@ export function Tooltip({
 
   useIsomorphicLayoutEffect(() => {
     if (!open) return
-    const wrapper = wrapperRef.current
-    const tooltip = tooltipRef.current
-    if (!wrapper || !tooltip) return
-    setPosition(
-      getPosition(placement, wrapper.getBoundingClientRect(), {
-        width: tooltip.offsetWidth,
-        height: tooltip.offsetHeight,
-      }),
-    )
-  }, [open, placement])
+    const updatePosition = () => {
+      const trigger = triggerRef.current ?? wrapperRef.current
+      const tooltip = tooltipRef.current
+      if (!trigger || !tooltip) return
+      setPosition(
+        getPosition(placement, trigger.getBoundingClientRect(), {
+          width: tooltip.offsetWidth,
+          height: tooltip.offsetHeight,
+        }),
+      )
+    }
+    updatePosition()
+    window.addEventListener('scroll', updatePosition, true)
+    window.addEventListener('resize', updatePosition)
+    return () => {
+      window.removeEventListener('scroll', updatePosition, true)
+      window.removeEventListener('resize', updatePosition)
+    }
+  }, [open, placement, content])
 
   const childProps = children.props as TooltipChildProps
   const trigger = cloneElement(children, {
     'aria-describedby': open
       ? mergeDescribedBy(childProps['aria-describedby'], tooltipId)
       : childProps['aria-describedby'],
+    ref: setTriggerRef,
   } as Partial<TooltipChildProps>)
+
+  const portalTarget =
+    open && typeof document !== 'undefined'
+      ? (wrapperRef.current?.closest<HTMLElement>('dialog[open]') ??
+        document.body)
+      : null
 
   return (
     <span
       {...rest}
       ref={wrapperRef}
       className={cx('folio-tooltip-trigger', className)}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onMouseEnter={(event) => {
+        onMouseEnter?.(event)
+        setOpen(true)
+      }}
+      onMouseLeave={(event) => {
+        onMouseLeave?.(event)
+        setOpen(false)
+      }}
+      onFocus={(event) => {
+        onFocus?.(event)
+        setOpen(true)
+      }}
+      onBlur={(event) => {
+        onBlur?.(event)
+        setOpen(false)
+      }}
     >
       {trigger}
       {open &&
+        portalTarget &&
         createPortal(
           <div
             ref={tooltipRef}
@@ -139,7 +203,7 @@ export function Tooltip({
           >
             {content}
           </div>,
-          document.body,
+          portalTarget,
         )}
     </span>
   )

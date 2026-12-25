@@ -60,6 +60,7 @@ export function useModalDialog(
       programmaticCloseRef.current = false
       return
     }
+    if (dialogRef.current?.open) return
     if (openRef.current) onCloseRef.current()
   }, [])
 

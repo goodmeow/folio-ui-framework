@@ -1,10 +1,12 @@
+import { createRef } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Dialog } from '../Dialog/Dialog'
 import { Tooltip } from './Tooltip'
 
-function mockTriggerRect(element: Element, rect: Partial<DOMRect>) {
-  return vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({
+function asRect(rect: Partial<DOMRect>): DOMRect {
+  return {
     x: rect.left ?? 0,
     y: rect.top ?? 0,
     top: 0,
@@ -15,12 +17,18 @@ function mockTriggerRect(element: Element, rect: Partial<DOMRect>) {
     height: 0,
     ...rect,
     toJSON: () => ({}),
-  } as DOMRect)
+  } as DOMRect
+}
+
+function mockTriggerRect(element: Element, rect: Partial<DOMRect>) {
+  return vi.spyOn(element, 'getBoundingClientRect').mockReturnValue(asRect(rect))
 }
 
 describe('Tooltip', () => {
   afterEach(() => {
     vi.restoreAllMocks()
+    delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement>).showModal
+    delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement>).close
   })
 
   it('renders no tooltip or aria-describedby while closed', () => {
@@ -177,7 +185,7 @@ describe('Tooltip', () => {
         </Tooltip>,
       )
       const trigger = screen.getByRole('button', { name: 'Info' })
-      mockTriggerRect(trigger.parentElement!, {
+      mockTriggerRect(trigger, {
         top: 100,
         left: 50,
         width: 40,
@@ -204,7 +212,7 @@ describe('Tooltip', () => {
       </Tooltip>,
     )
     const trigger = screen.getByRole('button', { name: 'Info' })
-    mockTriggerRect(trigger.parentElement!, {
+    mockTriggerRect(trigger, {
       top: 740,
       left: 1000,
       width: 40,
@@ -230,7 +238,7 @@ describe('Tooltip', () => {
       </Tooltip>,
     )
     const trigger = screen.getByRole('button', { name: 'Info' })
-    mockTriggerRect(trigger.parentElement!, {
+    mockTriggerRect(trigger, {
       top: 5,
       left: 5,
       width: 20,
@@ -261,5 +269,181 @@ describe('Tooltip', () => {
     expect(wrapper.tagName).toBe('SPAN')
     expect(wrapper).toHaveClass('folio-tooltip-trigger', 'custom-trigger')
     expect(wrapper).toHaveAttribute('aria-label', 'More info')
+  })
+
+  it('portals into the nearest open dialog ancestor', async () => {
+    const user = userEvent.setup()
+    HTMLDialogElement.prototype.showModal = vi.fn(function (
+      this: HTMLDialogElement,
+    ) {
+      this.open = true
+    }) as unknown as HTMLDialogElement['showModal']
+    HTMLDialogElement.prototype.close = vi.fn(function (
+      this: HTMLDialogElement,
+    ) {
+      this.open = false
+    }) as unknown as HTMLDialogElement['close']
+
+    render(
+      <Dialog open onClose={vi.fn()} title="Settings">
+        <Tooltip content="Tip content">
+          <button type="button">Info</button>
+        </Tooltip>
+      </Dialog>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Info' })
+    await user.hover(trigger)
+
+    const tooltip = screen.getByRole('tooltip')
+    const dialog = screen.getByRole('dialog', { name: 'Settings' })
+    expect(tooltip.parentElement).toBe(dialog)
+    expect(tooltip.parentElement).not.toBe(document.body)
+  })
+
+  it('composes caller hover and focus handlers on the wrapper', async () => {
+    const user = userEvent.setup()
+    const onMouseEnter = vi.fn()
+    const onMouseLeave = vi.fn()
+    const onFocus = vi.fn()
+    const onBlur = vi.fn()
+    render(
+      <>
+        <Tooltip
+          content="Tip content"
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+          onFocus={onFocus}
+          onBlur={onBlur}
+        >
+          <button type="button">Info</button>
+        </Tooltip>
+        <button type="button">Next</button>
+      </>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Info' })
+
+    await user.hover(trigger)
+    expect(onMouseEnter).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+    await user.unhover(trigger)
+    expect(onMouseLeave).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+
+    await user.tab()
+    expect(trigger).toHaveFocus()
+    expect(onFocus).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('tooltip')).toBeInTheDocument()
+
+    await user.tab()
+    expect(onBlur).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+  })
+
+  it('anchors to the child trigger element instead of the wrapper span', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(120)
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40)
+    render(
+      <Tooltip content="Tip content" placement="bottom">
+        <button type="button">Info</button>
+      </Tooltip>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Info' })
+    mockTriggerRect(trigger.parentElement!, {
+      top: 0,
+      left: 0,
+      width: 200,
+      height: 200,
+      right: 200,
+      bottom: 200,
+    })
+    mockTriggerRect(trigger, {
+      top: 100,
+      left: 50,
+      width: 40,
+      height: 20,
+      right: 90,
+      bottom: 120,
+    })
+
+    await user.hover(trigger)
+    expect(screen.getByRole('tooltip')).toHaveStyle({
+      top: '128px',
+      left: '10px',
+    })
+  })
+
+  it('preserves the child trigger ref', () => {
+    const ref = createRef<HTMLButtonElement>()
+    render(
+      <Tooltip content="Tip content">
+        <button ref={ref} type="button">
+          Info
+        </button>
+      </Tooltip>,
+    )
+    expect(ref.current).toBe(screen.getByRole('button', { name: 'Info' }))
+  })
+
+  it('recomputes position on scroll, resize, and content changes while open', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(120)
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40)
+    const { rerender } = render(
+      <div data-testid="scroller">
+        <Tooltip content="Tip content" placement="bottom">
+          <button type="button">Info</button>
+        </Tooltip>
+      </div>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Info' })
+    const rectSpy = mockTriggerRect(trigger, {
+      top: 100,
+      left: 50,
+      width: 40,
+      height: 20,
+      right: 90,
+      bottom: 120,
+    })
+
+    await user.hover(trigger)
+    expect(screen.getByRole('tooltip')).toHaveStyle({
+      top: '128px',
+      left: '10px',
+    })
+
+    rectSpy.mockReturnValue(
+      asRect({ top: 200, left: 50, width: 40, height: 20, right: 90, bottom: 220 }),
+    )
+    fireEvent.scroll(screen.getByTestId('scroller'))
+    expect(screen.getByRole('tooltip')).toHaveStyle({
+      top: '228px',
+      left: '10px',
+    })
+
+    rectSpy.mockReturnValue(
+      asRect({ top: 300, left: 50, width: 40, height: 20, right: 90, bottom: 320 }),
+    )
+    fireEvent(window, new Event('resize'))
+    expect(screen.getByRole('tooltip')).toHaveStyle({
+      top: '328px',
+      left: '10px',
+    })
+
+    rectSpy.mockReturnValue(
+      asRect({ top: 400, left: 50, width: 40, height: 20, right: 90, bottom: 420 }),
+    )
+    rerender(
+      <div data-testid="scroller">
+        <Tooltip content="Updated tip content" placement="bottom">
+          <button type="button">Info</button>
+        </Tooltip>
+      </div>,
+    )
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Updated tip content')
+    expect(screen.getByRole('tooltip')).toHaveStyle({
+      top: '428px',
+      left: '10px',
+    })
   })
 })

@@ -2,7 +2,7 @@ import { createRef } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { Segmented } from './Segmented'
+import { Segmented, type SegmentedOption } from './Segmented'
 
 const options = [
   { value: 'day', label: 'Day' },
@@ -173,5 +173,89 @@ describe('Segmented', () => {
     expect(group).toHaveAttribute('id', 'seg-1')
     expect(ref.current).toBe(group)
     expect(ref.current).toBeInstanceOf(HTMLDivElement)
+  })
+
+  it('gives the first enabled option the pressed state and tab stop when options arrive after mount', () => {
+    const optionsFirstDisabled = [
+      { value: 'day', label: 'Day', disabled: true },
+      { value: 'week', label: 'Week' },
+      { value: 'month', label: 'Month' },
+    ] as const
+    const { rerender } = render(<Segmented options={[]} ariaLabel="View" />)
+    expect(screen.queryAllByRole('button')).toHaveLength(0)
+
+    rerender(<Segmented options={optionsFirstDisabled} ariaLabel="View" />)
+    const day = screen.getByRole('button', { name: 'Day' })
+    const week = screen.getByRole('button', { name: 'Week' })
+    const month = screen.getByRole('button', { name: 'Month' })
+    expect(day).toHaveAttribute('aria-pressed', 'false')
+    expect(day).toHaveAttribute('tabindex', '-1')
+    expect(week).toHaveAttribute('aria-pressed', 'true')
+    expect(week).toHaveAttribute('tabindex', '0')
+    expect(month).toHaveAttribute('aria-pressed', 'false')
+    expect(month).toHaveAttribute('tabindex', '-1')
+  })
+
+  it('falls back to the first enabled tab stop when a controlled value is disabled or off-list', () => {
+    const stringOptions: readonly SegmentedOption[] = optionsWithDisabled
+    const { rerender } = render(
+      <Segmented options={stringOptions} value="week" ariaLabel="View" />,
+    )
+    const day = screen.getByRole('button', { name: 'Day' })
+    const week = screen.getByRole('button', { name: 'Week' })
+    expect(week).toHaveAttribute('aria-pressed', 'true')
+    expect(week).toHaveAttribute('tabindex', '-1')
+    expect(day).toHaveAttribute('tabindex', '0')
+
+    rerender(
+      <Segmented options={stringOptions} value="year" ariaLabel="View" />,
+    )
+    expect(day).toHaveAttribute('aria-pressed', 'false')
+    expect(day).toHaveAttribute('tabindex', '0')
+    expect(week).toHaveAttribute('aria-pressed', 'false')
+    expect(week).toHaveAttribute('tabindex', '-1')
+  })
+
+  it('has no enabled tab stop when every option is disabled', () => {
+    render(
+      <Segmented
+        options={[
+          { value: 'day', label: 'Day', disabled: true },
+          { value: 'week', label: 'Week', disabled: true },
+        ]}
+        ariaLabel="View"
+      />,
+    )
+    for (const button of screen.getAllByRole('button')) {
+      expect(button).toBeDisabled()
+      expect(button).toHaveAttribute('aria-pressed', 'false')
+      expect(button).toHaveAttribute('tabindex', '-1')
+    }
+  })
+
+  it('does not re-fire onChange when clicking or arrowing onto the already-active value', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(
+      <Segmented
+        options={options}
+        defaultValue="day"
+        onChange={onChange}
+        ariaLabel="View"
+      />,
+    )
+    const day = screen.getByRole('button', { name: 'Day' })
+    await user.click(day)
+    expect(onChange).not.toHaveBeenCalled()
+
+    day.focus()
+    await user.keyboard('{Home}')
+    expect(onChange).not.toHaveBeenCalled()
+
+    await user.keyboard('{ArrowRight}')
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange).toHaveBeenLastCalledWith('week')
+    await user.click(screen.getByRole('button', { name: 'Week' }))
+    expect(onChange).toHaveBeenCalledTimes(1)
   })
 })

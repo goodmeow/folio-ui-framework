@@ -6,10 +6,20 @@ const componentsCss = readFileSync(
   resolve(process.cwd(), 'src/styles/components.css'),
   'utf-8',
 )
-const primitivesCss = componentsCss.slice(
-  componentsCss.indexOf('.folio-btn'),
-  componentsCss.indexOf('/* Shell */'),
-)
+
+function sliceSection(
+  css: string,
+  startMarker: string,
+  endMarker: string,
+): string {
+  const start = css.indexOf(startMarker)
+  if (start === -1) throw new Error(`Missing start marker: ${startMarker}`)
+  const end = css.indexOf(endMarker, start)
+  if (end === -1) throw new Error(`Missing end marker: ${endMarker}`)
+  return css.slice(start, end)
+}
+
+const primitivesCss = sliceSection(componentsCss, '.folio-btn', '/* Shell */')
 
 describe('form primitives styles', () => {
   it('defines all form primitive classes', () => {
@@ -55,10 +65,25 @@ describe('form primitives styles', () => {
 
   it('stops the spinner animation under reduced motion', () => {
     const reduced = primitivesCss.match(
-      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)\}/,
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{((?:[^{}]*|\{[^{}]*\})*)\}/,
     )
     expect(reduced).not.toBeNull()
     expect(reduced?.[1] ?? '').toMatch(/\.folio-btn-spinner\s*\{[^}]*animation:\s*none/)
+  })
+
+  it('uses token label sizing and keeps the loading cursor over the disabled cursor', () => {
+    expect(primitivesCss).toMatch(
+      /\.folio-field-label\s*\{[^}]*font-size:\s*var\(--t-label\)/,
+    )
+    const disabledIndex = primitivesCss.indexOf('.folio-btn:disabled')
+    const loadingDisabledIndex = primitivesCss.indexOf(
+      '.folio-btn--loading:disabled',
+    )
+    expect(disabledIndex).toBeGreaterThanOrEqual(0)
+    expect(loadingDisabledIndex).toBeGreaterThan(disabledIndex)
+    expect(primitivesCss).toMatch(
+      /\.folio-btn--loading:disabled\s*\{[^}]*cursor:\s*progress/,
+    )
   })
 
   it('uses tokens instead of hardcoded hex colors', () => {

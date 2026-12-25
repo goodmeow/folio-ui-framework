@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useId,
+  useRef,
   useState,
   type HTMLAttributes,
   type KeyboardEvent,
@@ -59,17 +60,23 @@ export const MastheadBand = forwardRef<HTMLElement, MastheadBandProps>(
     const progress = clampProgress(previewProgress ?? scrollProgress)
     const [pagerOpen, setPagerOpen] = useState(false)
     const dropdownId = useId()
+    const toggleRef = useRef<HTMLButtonElement>(null)
     const hasSections = sections.length > 0
     const activeIndex = hasSections
       ? Math.min(Math.max(activeSection, 0), sections.length - 1)
       : 0
+
+    const closePager = () => {
+      setPagerOpen(false)
+      toggleRef.current?.focus()
+    }
 
     const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
       onKeyDown?.(event)
       if (event.defaultPrevented) return
       if (event.key === 'Escape' && pagerOpen) {
         event.preventDefault()
-        setPagerOpen(false)
+        closePager()
       }
     }
 
@@ -127,11 +134,15 @@ export const MastheadBand = forwardRef<HTMLElement, MastheadBandProps>(
               </nav>
 
               <button
+                ref={toggleRef}
                 type="button"
                 className="folio-band-pager-toggle"
                 aria-expanded={pagerOpen}
-                aria-controls={dropdownId}
-                onClick={() => setPagerOpen((open) => !open)}
+                aria-controls={pagerOpen ? dropdownId : undefined}
+                onClick={() => {
+                  if (pagerOpen) closePager()
+                  else setPagerOpen(true)
+                }}
               >
                 <span aria-hidden="true">←</span>
                 <span>{`Section ${formatNumber(activeIndex + 1)} / ${formatNumber(sections.length)}`}</span>
@@ -149,7 +160,7 @@ export const MastheadBand = forwardRef<HTMLElement, MastheadBandProps>(
                           className="folio-band-pager-dropdown-item"
                           aria-current={active ? 'page' : undefined}
                           onClick={() => {
-                            setPagerOpen(false)
+                            closePager()
                             onNavigate?.(index)
                           }}
                         >
