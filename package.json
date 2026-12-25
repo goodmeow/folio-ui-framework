@@ -5,6 +5,8 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "test": "npm run test -w folio-ui-framework",
-    "typecheck": "npm run typecheck -w folio-ui-framework"
+    "typecheck": "npm run typecheck -w folio-ui-framework",
+    "build": "npm run build -w folio-ui-framework",
+    "verify:build": "npm run verify:build -w folio-ui-framework"
   }
 }
