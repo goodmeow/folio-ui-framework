@@ -9,7 +9,9 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -21,6 +23,9 @@
     "./base.css": "./dist/base.css"
   },
   "scripts": {
+    "build": "vite build && node scripts/build-css.mjs && tsc -p tsconfig.build.json",
+    "verify:build": "node scripts/verify-build.mjs",
+    "prepack": "npm run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json"
