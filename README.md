@@ -140,10 +140,8 @@ stay in sync, and each release gets a `## [<version>]` entry in
 [`CHANGELOG.md`](./CHANGELOG.md). Use `npm run version:bump -- <semver>`,
 update the changelog, then run `npm run version:check`.
 
-## Attribution & license
+## Attribution
 
 Folio's design system and visual language are adapted from the Google AI
-Studio "Interactive Data Dashboard" template and Brunno Orpinelli's
-MIT-licensed `folio-editorial-dashboard` skill. See
-[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for the attribution and
-MIT license notice.
+Studio "Interactive Data Dashboard" template. See
+[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for the attribution.

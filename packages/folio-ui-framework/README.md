@@ -130,10 +130,8 @@ npm run verify:build # exports map, CSS contents, runtime import, package files
 The workspace docs/playground builds from the repository root with
 `npm run docs:build`.
 
-## Attribution & license
+## Attribution
 
 Folio's design system and visual language are adapted from the Google AI
-Studio "Interactive Data Dashboard" template and Brunno Orpinelli's
-MIT-licensed `folio-editorial-dashboard` skill. See
-[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for the attribution and
-MIT license notice.
+Studio "Interactive Data Dashboard" template. See
+[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for the attribution.

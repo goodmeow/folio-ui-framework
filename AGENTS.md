@@ -104,8 +104,8 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   npm run verify:build && npm run docs:build && npm run sanitize &&
   npm run version:check`, then `npm pack --dry-run -w folio-ui-framework`.
 - Package `files` must include `dist`, `README.md`, and
-  `THIRD_PARTY_NOTICES.md` (MIT attribution for Google AI Studio template and
-  Brunno Orpinelli's Folio skill).
+  `THIRD_PARTY_NOTICES.md` (attribution for the Google AI Studio "Interactive
+  Data Dashboard" template).
 
 ## Security & Repo Hygiene
 

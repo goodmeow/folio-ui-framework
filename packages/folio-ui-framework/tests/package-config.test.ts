@@ -82,9 +82,7 @@ describe('package configuration', () => {
       'utf-8',
     )
     expect(notices).toContain('Google AI Studio')
-    expect(notices).toContain('Brunno Orpinelli')
-    expect(notices).toContain('MIT License')
-    expect(notices).toContain('Copyright (c) 2026 Brunno Orpinelli')
+    expect(notices).toContain('Interactive Data Dashboard')
   })
 
   it('has no runtime dependencies and declares React peers', () => {

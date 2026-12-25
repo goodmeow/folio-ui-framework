@@ -88,9 +88,8 @@ priority over speed.
 - Working package name: `folio-ui-framework` (single package; available on
   npm at design time).
 - Provenance: `Design.md` is an adaptation of the Google AI Studio
-  "Interactive Data Dashboard" bundled template, matching the Folio skill by
-  Brunno Orpinelli (`brunnoorpinelli/folio-editorial-dashboard`, MIT). Ship a
-  `THIRD_PARTY_NOTICES.md` crediting both sources.
+  "Interactive Data Dashboard" bundled template. Ship a
+  `THIRD_PARTY_NOTICES.md` crediting Google AI Studio.
 - Theme scope is document-level only (`document.documentElement`), matching
   Design.md's `:root[data-theme]` selectors; no subtree `target` option in
   v0.1 (portals render under `body`, outside any subtree).

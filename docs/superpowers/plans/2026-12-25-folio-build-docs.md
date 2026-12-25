@@ -19,7 +19,7 @@ Builds on Plans 1–4 in the repository root.
 - CSS class prefix `folio-`; `.folio-` classes scoped; `base.css` opt-in global page styles; `styles.css` = tokens + components + charts (never base global page styling).
 - No `dangerouslySetInnerHTML` in library components; docs `index.html` zero-FOUC script reads `localStorage['folio-theme']` and is strictly allowlisted.
 - All UI copy/docs/tests/comments English.
-- Attribution: `THIRD_PARTY_NOTICES.md` credits Google AI Studio "Interactive Data Dashboard" template and Brunno Orpinelli's MIT-licensed `folio-editorial-dashboard` skill.
+- Attribution: `THIRD_PARTY_NOTICES.md` credits the Google AI Studio "Interactive Data Dashboard" template.
 - Commit after every task by explicit paths on the plan branch; never main; never touch landing's existing uncommitted deploy files.
 
 ## Review Focus
@@ -54,7 +54,7 @@ Builds on Plans 1–4 in the repository root.
 - Root scripts add `"build": "npm run build -w folio-ui-framework"`, `"verify:build": "npm run verify:build -w folio-ui-framework"`.
 
 - [ ] **Step 1: Write failing config test** `tests/package-config.test.ts` reading package.json/root package.json asserting scripts include `build`, `verify:build`, `prepack`, exports keys `.`/`./styles.css`/`./tokens.css`/`./base.css` point under `./dist/`, no runtime `dependencies` field (or empty), peerDependencies react/react-dom ranges `>=18.3.0 <20`. Run → FAIL (scripts missing).
-- [ ] **Step 2: Add configs/scripts/package scripts, README.md, THIRD_PARTY_NOTICES.md.** README covers: what Folio UI Framework is, install/requirements (React 18.3+, Vite), quickstart imports (`folio-ui-framework`, `folio-ui-framework/styles.css`, optional `base.css`), `ThemeProvider` + `getThemeInitScript` zero-FOUC snippet, 7 themes, component catalog by group, local dev commands (`npm test`, `npm run typecheck`, `npm run build`, `npm run verify:build`, `npm run docs:build`), attribution/MIT note. THIRD_PARTY_NOTICES.md includes Google AI Studio Interactive Data Dashboard template credit + Brunno Orpinelli `brunnoorpinelli/folio-editorial-dashboard` MIT copyright notice (Copyright (c) 2026 Brunno Orpinelli) and MIT license text or link.
+- [ ] **Step 2: Add configs/scripts/package scripts, README.md, THIRD_PARTY_NOTICES.md.** README covers: what Folio UI Framework is, install/requirements (React 18.3+, Vite), quickstart imports (`folio-ui-framework`, `folio-ui-framework/styles.css`, optional `base.css`), `ThemeProvider` + `getThemeInitScript` zero-FOUC snippet, 7 themes, component catalog by group, local dev commands (`npm test`, `npm run typecheck`, `npm run build`, `npm run verify:build`, `npm run docs:build`), attribution note. THIRD_PARTY_NOTICES.md credits the Google AI Studio "Interactive Data Dashboard" template.
 - [ ] **Step 3: Run build + verify + tests/typecheck.** Run `npm run build`, `npm run verify:build`, `npm test`, `npm run typecheck` → all PASS. If declaration emit includes test files, fix `tsconfig.build.json` excludes. `verify-build.mjs` must pass from package dir (`process.cwd()` is package dir when run via `npm run -w`). Fix export gaps by exporting missing symbols from `src/index.ts` only if genuinely public per spec.
 - [ ] **Step 4: Commit**
 
