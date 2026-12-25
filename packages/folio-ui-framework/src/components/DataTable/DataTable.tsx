@@ -62,8 +62,9 @@ function sortRows<T>(
   const entries = rows.map((row, index) => ({
     row,
     index,
-    value:
-      column.sortValue?.(row) ?? (row as Record<string, unknown>)[column.key],
+    value: column.sortValue
+      ? column.sortValue(row)
+      : (row as Record<string, unknown>)[column.key],
   }))
 
   entries.sort((a, b) => {
@@ -81,12 +82,6 @@ function sortRows<T>(
   })
 
   return entries.map((entry) => entry.row)
-}
-
-function headerLabel(header: ReactNode, fallback: string): string {
-  return typeof header === 'string' || typeof header === 'number'
-    ? String(header)
-    : fallback
 }
 
 function DataTableComponent<T>(
@@ -146,9 +141,9 @@ function DataTableComponent<T>(
                     <button
                       type="button"
                       className="folio-table-sort-btn"
-                      aria-label={`Sort by ${headerLabel(column.header, column.key)}`}
                       onClick={() => handleSort(column)}
                     >
+                      <span className="folio-sr-only">Sort by </span>
                       {column.header}
                       <span className="folio-sort-glyph" aria-hidden="true" />
                     </button>

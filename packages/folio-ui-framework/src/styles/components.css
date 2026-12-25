@@ -1142,7 +1142,7 @@
 }
 
 .folio-table-sort-btn:hover {
-  background: var(--paper-raised);
+  background: var(--paper);
 }
 
 .folio-table-sort-btn:focus-visible {
@@ -1175,7 +1175,7 @@
   opacity: 1;
 }
 
-.folio-table-empty {
+.folio-data-table tbody td.folio-table-empty {
   padding: var(--s-4) var(--s-3);
   border-bottom: 1px solid var(--rule);
   color: var(--ink-2);
@@ -1202,6 +1202,28 @@
 @media (pointer: coarse) {
   .folio-table-sort-btn {
     min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  .folio-data-table thead th:first-child,
+  .folio-data-table tbody td:first-child:not(.folio-table-empty) {
+    position: sticky;
+    left: 0;
+  }
+
+  .folio-data-table thead th:first-child {
+    z-index: 2;
+    background: var(--paper-raised);
+  }
+
+  .folio-data-table tbody td:first-child:not(.folio-table-empty) {
+    z-index: 1;
+    background: var(--paper);
+  }
+
+  .folio-data-table tbody tr:hover td:first-child:not(.folio-table-empty) {
+    background: var(--paper-raised);
   }
 }
 

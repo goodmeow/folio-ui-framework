@@ -31,6 +31,7 @@ describe('data table styles', () => {
       '.folio-table-sort-btn',
       '.folio-sort-glyph',
       '.folio-table-empty',
+      '.folio-data-table tbody td.folio-table-empty',
       '.folio-table-meter',
       '.folio-table-meter-fill',
       '.folio-data-table .folio-num',
@@ -67,7 +68,8 @@ describe('data table styles', () => {
     expect(sortButton).toMatch(/cursor:\s*pointer/)
 
     const sortHover = declarationsFor(dataTableCss, '.folio-table-sort-btn:hover')
-    expect(sortHover).toMatch(/background:\s*var\(--paper-raised\)/)
+    expect(sortHover).toMatch(/background:\s*var\(--paper\)/)
+    expect(sortHover).not.toMatch(/var\(--paper-raised\)/)
 
     const sortFocus = declarationsFor(
       dataTableCss,
@@ -75,7 +77,11 @@ describe('data table styles', () => {
     )
     expect(sortFocus).toMatch(/outline:\s*2px solid var\(--violet-ink\)/)
 
-    const emptyCell = declarationsFor(dataTableCss, '.folio-table-empty')
+    const emptyCell = declarationsFor(
+      dataTableCss,
+      '.folio-data-table tbody td.folio-table-empty',
+    )
+    expect(emptyCell).toMatch(/padding:\s*var\(--s-4\) var\(--s-3\)/)
     expect(emptyCell).toMatch(/color:\s*var\(--ink-2\)/)
 
     const meter = declarationsFor(dataTableCss, '.folio-table-meter')
@@ -93,6 +99,41 @@ describe('data table styles', () => {
 
     const globalNumeric = declarationsFor(componentsCss, '.folio-num')
     expect(globalNumeric).toMatch(/font-variant-numeric:\s*lining-nums tabular-nums/)
+  })
+
+  it('sticks the first column below 768px and excludes the empty cell', () => {
+    const mobile = dataTableCss.match(
+      /@media\s*\(max-width:\s*767px\)\s*\{([\s\S]*?)\n\}/,
+    )
+    expect(mobile).not.toBeNull()
+    const block = mobile?.[1] ?? ''
+    expect(block).toContain('.folio-data-table thead th:first-child')
+    expect(block).toContain(':not(.folio-table-empty)')
+    expect(block).not.toMatch(/td:first-child(?!:not)/)
+
+    const headCell = declarationsFor(
+      dataTableCss,
+      '.folio-data-table thead th:first-child',
+    )
+    expect(headCell).toMatch(/position:\s*sticky/)
+    expect(headCell).toMatch(/left:\s*0/)
+    expect(headCell).toMatch(/background:\s*var\(--paper-raised\)/)
+    expect(headCell).toMatch(/z-index:\s*2/)
+
+    const bodyCell = declarationsFor(
+      dataTableCss,
+      '.folio-data-table tbody td:first-child:not(.folio-table-empty)',
+    )
+    expect(bodyCell).toMatch(/position:\s*sticky/)
+    expect(bodyCell).toMatch(/left:\s*0/)
+    expect(bodyCell).toMatch(/background:\s*var\(--paper\)/)
+    expect(bodyCell).toMatch(/z-index:\s*1/)
+
+    const bodyHover = declarationsFor(
+      dataTableCss,
+      '.folio-data-table tbody tr:hover td:first-child:not(.folio-table-empty)',
+    )
+    expect(bodyHover).toMatch(/background:\s*var\(--paper-raised\)/)
   })
 
   it('uses no shadows, hex colors, or non-zero radii', () => {

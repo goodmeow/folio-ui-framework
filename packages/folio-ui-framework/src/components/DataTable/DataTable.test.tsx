@@ -64,8 +64,8 @@ describe('DataTable', () => {
 
     const headers = screen.getAllByRole('columnheader')
     expect(headers.map((header) => header.textContent)).toEqual([
-      'Region',
-      'Revenue',
+      'Sort by Region',
+      'Sort by Revenue',
       'Status',
     ])
     for (const header of headers) {
@@ -77,6 +77,9 @@ describe('DataTable', () => {
     })
     expect(regionButton).toHaveAttribute('type', 'button')
     expect(regionButton).toHaveClass('folio-table-sort-btn')
+    expect(regionButton.querySelector('.folio-sr-only')).toHaveTextContent(
+      'Sort by',
+    )
     expect(
       regionButton.querySelector('.folio-sort-glyph'),
     ).toHaveAttribute('aria-hidden', 'true')
@@ -339,6 +342,90 @@ describe('DataTable', () => {
       'null',
       'missing',
     ])
+  })
+
+  it('keeps explicit null, undefined, and NaN sortValue results last', async () => {
+    interface CallbackRow {
+      id: string
+      name: string
+      score: number
+      sortValue: number | null | undefined
+    }
+    const callbackRows: CallbackRow[] = [
+      { id: 'null', name: 'Null', score: 1, sortValue: null },
+      { id: 'three', name: 'Three', score: 30, sortValue: 30 },
+      { id: 'undefined', name: 'Undefined', score: 2, sortValue: undefined },
+      { id: 'one', name: 'One', score: 10, sortValue: 10 },
+      { id: 'nan', name: 'NaN', score: 3, sortValue: Number.NaN },
+    ]
+    const callbackColumns: readonly DataTableColumn<CallbackRow>[] = [
+      { key: 'name', header: 'Name' },
+      {
+        key: 'score',
+        header: 'Score',
+        align: 'num',
+        sortable: true,
+        sortValue: (row) => row.sortValue,
+      },
+    ]
+    const user = userEvent.setup()
+    render(
+      <DataTable
+        columns={callbackColumns}
+        rows={callbackRows}
+        rowKey={(row) => row.id}
+      />,
+    )
+
+    const table = screen.getByRole('table')
+    const scoreButton = screen.getByRole('button', { name: 'Sort by Score' })
+
+    await user.click(scoreButton)
+    expect(bodyFirstCells(table)).toEqual([
+      'One',
+      'Three',
+      'Null',
+      'Undefined',
+      'NaN',
+    ])
+
+    await user.click(scoreButton)
+    expect(bodyFirstCells(table)).toEqual([
+      'Three',
+      'One',
+      'Null',
+      'Undefined',
+      'NaN',
+    ])
+  })
+
+  it('keeps JSX header content in the sortable button name', () => {
+    interface ScoreRow {
+      id: string
+      score: number
+    }
+    const jsxColumns: readonly DataTableColumn<ScoreRow>[] = [
+      {
+        key: 'score',
+        header: <span>Priority score</span>,
+        sortable: true,
+      },
+    ]
+    render(
+      <DataTable
+        columns={jsxColumns}
+        rows={[{ id: 'a', score: 1 }]}
+        rowKey={(row) => row.id}
+      />,
+    )
+
+    const button = screen.getByRole('button', {
+      name: 'Sort by Priority score',
+    })
+    expect(button).toHaveTextContent('Priority score')
+    expect(button).toHaveAttribute('type', 'button')
+    expect(button).toHaveClass('folio-table-sort-btn')
+    expect(screen.getByRole('columnheader')).toBeInTheDocument()
   })
 
   it('forwards ref to the table and merges className onto it', () => {
