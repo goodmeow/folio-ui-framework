@@ -1,8 +1,14 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { URL, fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { getThemeInitScript } from '../src/index'
 
-const repoRoot = resolve(process.cwd(), '../..')
+function fromTestDir(relativePath: string): string {
+  return fileURLToPath(new URL(relativePath, import.meta.url))
+}
+
+const repoRoot = fromTestDir('../../..')
 const docsRoot = resolve(repoRoot, 'apps/docs')
 
 const THEME_IDS = [
@@ -58,7 +64,7 @@ function sourceFiles(directory: string): string[] {
 }
 
 describe('docs app configuration', () => {
-  it('index.html sets theme-color, Geist fonts, and a zero-FOUC inline theme script', () => {
+  it('index.html sets theme-color, Geist fonts, and the zero-FOUC theme script', () => {
     const html = read('apps/docs/index.html')
 
     expect(html).toMatch(/<meta\s+name="theme-color"\s+content="#6C50F6"\s*\/?>/)
@@ -91,19 +97,49 @@ describe('docs app configuration', () => {
     expect(script).toContain('try')
     expect(script).toContain('catch')
     expect(script).toContain('dataset.theme')
+    expect(script.trim()).toBe(getThemeInitScript())
 
     expect(html.indexOf('localStorage')).toBeLessThan(html.indexOf('<div id="root"'))
     expect(html).toContain('<script type="module" src="/src/main.tsx">')
   })
 
-  it('page registry contains every page id', () => {
+  it('page registry and demos cover every page id', () => {
     const source = read('apps/docs/src/pages.tsx')
+    const propsSource = read('apps/docs/src/page-props.ts')
+    const demosSource = read('apps/docs/src/demos.tsx')
 
     for (const pageId of PAGE_IDS) {
       expect(source, `missing page id: ${pageId}`).toMatch(
         new RegExp(`['"]${pageId}['"]`),
       )
+      const escaped = pageId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      expect(propsSource, `missing props metadata: ${pageId}`).toMatch(
+        new RegExp(`(?:['"]${escaped}['"]|\\b${escaped})\\s*:\\s*\\[`),
+      )
     }
+
+    expect(source).toContain('export type PageId = (typeof PAGE_LIST)[number][\'id\']')
+    expect(demosSource).toContain('satisfies Record<PageId, ComponentType>')
+
+    const entriesMatch =
+      /const DEMO_ENTRIES = \{([\s\S]*?)\}\s*satisfies Record<PageId, ComponentType>/.exec(
+        demosSource,
+      )
+    expect(entriesMatch, 'DEMO_ENTRIES block').not.toBeNull()
+    const demoKeys = [
+      ...(entriesMatch?.[1] ?? '').matchAll(
+        /^\s{2}(?:'([^']+)'|"([^"]+)"|([A-Za-z_$][\w$]*)):/gm,
+      ),
+    ].map((match) => match[1] ?? match[2] ?? match[3])
+    expect(demoKeys.sort()).toEqual([...PAGE_IDS].sort())
+  })
+
+  it('docs app renders a semantic props summary table for every page', () => {
+    const app = read('apps/docs/src/App.tsx')
+    expect(app).toContain('page.props.map')
+    expect(app).toContain('<table')
+    expect(app).toContain('<caption>')
+    expect(app).toContain('scope="col"')
   })
 
   it('docs package declares name, scripts, and dependencies', () => {
@@ -151,11 +187,12 @@ describe('docs app configuration', () => {
     )
   })
 
-  it('docs source does not import antd or HeroUI', () => {
+  it('docs source does not import antd, Ant Design, or HeroUI', () => {
     const files = sourceFiles(resolve(docsRoot, 'src'))
     expect(files.length).toBeGreaterThan(0)
 
-    const forbiddenImport = /(?:from\s+|import\s*\(?\s*|require\s*\(\s*)['"](?:antd|@antd|@heroui)/
+    const forbiddenImport =
+      /(?:\bfrom\s+|\bimport\s*\(?\s*|\brequire\s*\(\s*|\bimport\s+)['"](?:antd|@antd|@heroui|@ant-design)(?:\/[^'"]*)?['"]/
     for (const file of files) {
       expect(readFileSync(file, 'utf-8'), file).not.toMatch(forbiddenImport)
     }
@@ -166,7 +203,7 @@ describe('docs app configuration', () => {
     }
     for (const section of [pkg.dependencies, pkg.devDependencies]) {
       for (const dependency of Object.keys(section ?? {})) {
-        expect(dependency).not.toMatch(/^(?:antd|@antd|@heroui)/)
+        expect(dependency).not.toMatch(/^(?:antd|@antd|@heroui|@ant-design)/)
       }
     }
   })

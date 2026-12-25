@@ -262,6 +262,28 @@
   line-height: 1.55;
 }
 
+.folio-docs-props {
+  min-width: 0;
+}
+
+.folio-docs-props .folio-data-table td {
+  vertical-align: top;
+}
+
+.folio-docs-props .folio-data-table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .folio-docs-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+
 @media (max-width: 900px) {
   .folio-docs-shell {
     grid-template-columns: 1fr;

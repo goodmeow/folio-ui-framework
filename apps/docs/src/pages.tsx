@@ -1,12 +1,22 @@
+import { PAGE_PROPS } from './page-props'
+
 export type PageGroupId = 'start' | 'primitives' | 'overlays' | 'data' | 'charts'
 
+export interface PageProp {
+  name: string
+  type: string
+  defaultValue?: string
+  description: string
+}
+
 export interface PageMeta {
-  id: string
+  id: PageId
   title: string
   group: PageGroupId
   description: string
   snippet: string
   accessibility: string
+  props: readonly PageProp[]
 }
 
 export interface PageGroup {
@@ -15,7 +25,7 @@ export interface PageGroup {
   pages: readonly PageMeta[]
 }
 
-const PAGE_LIST: readonly PageMeta[] = [
+const PAGE_LIST = [
   {
     id: 'overview',
     title: 'Overview',
@@ -568,43 +578,48 @@ const rows: readonly LikertRow[] = [
     accessibility:
       'Points and category chips are keyboard reachable with 2D navigation, and OLS statistics and point values are announced.',
   },
-]
+] as const
 
-export const PAGES: readonly PageMeta[] = PAGE_LIST
+export type PageId = (typeof PAGE_LIST)[number]['id']
+
+export const PAGES: readonly PageMeta[] = PAGE_LIST.map((page) => ({
+  ...page,
+  props: PAGE_PROPS[page.id],
+}))
 
 export const PAGE_GROUPS: readonly PageGroup[] = [
   {
     id: 'start',
     label: 'Start',
-    pages: PAGE_LIST.filter((page) => page.group === 'start'),
+    pages: PAGES.filter((page) => page.group === 'start'),
   },
   {
     id: 'primitives',
     label: 'Primitives',
-    pages: PAGE_LIST.filter((page) => page.group === 'primitives'),
+    pages: PAGES.filter((page) => page.group === 'primitives'),
   },
   {
     id: 'overlays',
     label: 'Overlays & shell',
-    pages: PAGE_LIST.filter((page) => page.group === 'overlays'),
+    pages: PAGES.filter((page) => page.group === 'overlays'),
   },
   {
     id: 'data',
     label: 'Data display',
-    pages: PAGE_LIST.filter((page) => page.group === 'data'),
+    pages: PAGES.filter((page) => page.group === 'data'),
   },
   {
     id: 'charts',
     label: 'Charts',
-    pages: PAGE_LIST.filter((page) => page.group === 'charts'),
+    pages: PAGES.filter((page) => page.group === 'charts'),
   },
 ]
 
 export function findPage(id: string): PageMeta | undefined {
-  return PAGE_LIST.find((page) => page.id === id)
+  return PAGES.find((page) => page.id === id)
 }
 
-export function pageIdFromHash(hash: string): string {
+export function pageIdFromHash(hash: string): PageId {
   const candidate = hash.replace(/^#\/?/, '')
   return findPage(candidate)?.id ?? PAGE_LIST[0].id
 }

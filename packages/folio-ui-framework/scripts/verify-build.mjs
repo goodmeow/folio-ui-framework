@@ -14,6 +14,27 @@ function collectTargets(value) {
   return []
 }
 
+function runtimeExportsFromSource(source) {
+  const names = new Set()
+  const cleaned = source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+  for (const match of cleaned.matchAll(/(?:^|\n)\s*export\s*\{([\s\S]*?)\}/g)) {
+    for (const raw of match[1].split(',')) {
+      const specifier = raw.trim()
+      if (!specifier || specifier.startsWith('type ')) continue
+      const parts = specifier.split(/\s+as\s+/)
+      names.add((parts[1] ?? parts[0]).trim())
+    }
+  }
+  for (const match of cleaned.matchAll(
+    /(?:^|\n)\s*export\s+(?:async\s+)?(?:function|class|const|let|var)\s+([A-Za-z_$][\w$]*)/g,
+  )) {
+    names.add(match[1])
+  }
+  return [...names].sort()
+}
+
 for (const file of [
   'index.js',
   'index.d.ts',
@@ -42,6 +63,18 @@ for (const [key, value] of Object.entries(exportsMap)) {
     if (!existsSync(resolve(rootDir, target))) {
       errors.push(`missing export target for ${key}: ${target}`)
     }
+  }
+}
+
+for (const file of ['dist', 'README.md', 'THIRD_PARTY_NOTICES.md']) {
+  if (!Array.isArray(pkg.files) || !pkg.files.includes(file)) {
+    errors.push(`package.json files missing: ${file}`)
+  }
+}
+
+for (const file of ['README.md', 'THIRD_PARTY_NOTICES.md']) {
+  if (!existsSync(resolve(rootDir, file))) {
+    errors.push(`missing package file: ${file}`)
   }
 }
 
@@ -77,50 +110,27 @@ if (existsSync(basePath)) {
   }
 }
 
-const expectedExports = [
-  'FOLIO_THEMES',
-  'applyTheme',
-  'ThemeProvider',
-  'useTheme',
-  'Spread',
-  'Button',
-  'Segmented',
-  'TextInput',
-  'Badge',
-  'Tooltip',
-  'Dialog',
-  'Drawer',
-  'ThemePanel',
-  'MastheadBand',
-  'KpiStrip',
-  'GridOverlay',
-  'DataTable',
-  'DataIndexTable',
-  'toCsv',
-  'ChartFigure',
-  'UnitMatrix',
-  'StackedBarChart',
-  'DumbbellChart',
-  'RotatedBarsStage',
-  'Heatmap',
-  'WaffleLattice',
-  'LikertBars',
-  'ScrollLineChart',
-  'ScrollyStackedColumns',
-  'ScatterPlot',
-  'useEditorialShortcuts',
-  'announce',
-  'useReveal',
-  'useCountUp',
-  'useScrollProgress',
-]
+const sourcePath = resolve(rootDir, 'src/index.ts')
+const runtimeExports = existsSync(sourcePath)
+  ? runtimeExportsFromSource(readFileSync(sourcePath, 'utf-8'))
+  : []
+
+if (runtimeExports.length === 0) {
+  errors.push('could not determine runtime exports from src/index.ts')
+}
 
 if (existsSync(resolve(distDir, 'index.js'))) {
   try {
     const mod = await import('../dist/index.js')
-    for (const name of expectedExports) {
+    const expected = new Set(runtimeExports)
+    for (const name of runtimeExports) {
       if (!(name in mod) || mod[name] === undefined) {
         errors.push(`missing runtime export: ${name}`)
+      }
+    }
+    for (const name of Object.keys(mod)) {
+      if (!expected.has(name)) {
+        errors.push(`unparsed runtime export in src/index.ts: ${name}`)
       }
     }
   } catch (error) {

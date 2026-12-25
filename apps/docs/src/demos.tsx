@@ -1,4 +1,8 @@
-import { useState, type ComponentType, type ReactNode } from 'react'
+import {
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from 'react'
 import {
   Badge,
   Button,
@@ -37,6 +41,7 @@ import {
   type SegmentedOption,
   type UnitMatrixItem,
 } from 'folio-ui-framework'
+import type { PageId } from './pages'
 
 /* Overview */
 
@@ -873,6 +878,6 @@ const DEMO_ENTRIES = {
   'scroll-line-chart': ScrollLineChartDemo,
   'scrolly-stacked-columns': ScrollyStackedColumnsDemo,
   'scatter-plot': ScatterPlotDemo,
-} satisfies Record<string, ComponentType>
+} satisfies Record<PageId, ComponentType>
 
-export const DEMOS: Record<string, ComponentType> = DEMO_ENTRIES
+export const DEMOS: Record<PageId, ComponentType> = DEMO_ENTRIES

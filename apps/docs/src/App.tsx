@@ -15,10 +15,11 @@ import {
   findPage,
   pageIdFromHash,
   pageKicker,
+  type PageId,
 } from './pages'
 
 function DocsApp() {
-  const [pageId, setPageId] = useState(() =>
+  const [pageId, setPageId] = useState<PageId>(() =>
     pageIdFromHash(window.location.hash),
   )
   const [themePanelOpen, setThemePanelOpen] = useState(false)
@@ -42,7 +43,7 @@ function DocsApp() {
     PAGE_GROUPS.findIndex((group) => group.id === page.group),
   )
 
-  const navigate = (id: string) => {
+  const navigate = (id: PageId) => {
     setPageId(id)
     window.location.hash = `#/${id}`
   }
@@ -94,7 +95,18 @@ function DocsApp() {
                           aria-current={
                             item.id === page.id ? 'page' : undefined
                           }
-                          onClick={() => setPageId(item.id)}
+                          onClick={(event) => {
+                            if (
+                              event.button !== 0 ||
+                              event.metaKey ||
+                              event.ctrlKey ||
+                              event.shiftKey ||
+                              event.altKey
+                            ) {
+                              return
+                            }
+                            setPageId(item.id)
+                          }}
                         >
                           {item.title}
                         </a>
@@ -132,6 +144,48 @@ function DocsApp() {
                   <p className="folio-docs-prose">{page.accessibility}</p>
                 </div>
               </BodyColumns>
+              <section className="folio-docs-props">
+                <h2 className="folio-docs-section-title">Props</h2>
+                <div className="folio-data-table-wrap">
+                  <table className="folio-data-table">
+                    <caption>Props and exports for {page.title}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Default</th>
+                        <th scope="col">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {page.props.map((prop) => (
+                        <tr key={prop.name}>
+                          <td>
+                            <code className="folio-docs-inline-code">
+                              {prop.name}
+                            </code>
+                          </td>
+                          <td>
+                            <code className="folio-docs-inline-code">
+                              {prop.type}
+                            </code>
+                          </td>
+                          <td>
+                            {prop.defaultValue ? (
+                              <code className="folio-docs-inline-code">
+                                {prop.defaultValue}
+                              </code>
+                            ) : (
+                              '—'
+                            )}
+                          </td>
+                          <td>{prop.description}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
               <Rule variant="light" />
               <p className="folio-docs-prose">
                 Every example imports from{' '}
