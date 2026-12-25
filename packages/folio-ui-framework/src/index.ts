@@ -50,6 +50,17 @@ export type {
   TooltipProps,
 } from './components/Tooltip/Tooltip'
 
+export { Dialog } from './components/Dialog/Dialog'
+export type { DialogProps } from './components/Dialog/Dialog'
+export { useModalDialog } from './components/Dialog/useModalDialog'
+export type { UseModalDialogResult } from './components/Dialog/useModalDialog'
+
+export { Drawer } from './components/Drawer/Drawer'
+export type { DrawerProps } from './components/Drawer/Drawer'
+
+export { ThemePanel } from './components/ThemePanel/ThemePanel'
+export type { ThemePanelProps } from './components/ThemePanel/ThemePanel'
+
 export { useReveal } from './hooks/useReveal'
 export type { RevealState, UseRevealOptions } from './hooks/useReveal'
 

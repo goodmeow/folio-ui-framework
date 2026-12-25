@@ -372,3 +372,300 @@
   font-variant-numeric: lining-nums tabular-nums;
   pointer-events: none;
 }
+
+/* Overlays */
+
+.folio-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.folio-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.folio-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.folio-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: 0 0 auto;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-raised);
+}
+
+.folio-dialog-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.folio-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--s-4);
+  overflow-y: auto;
+}
+
+.folio-dialog-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--ink);
+  background: var(--paper-raised);
+}
+
+.folio-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0 0 0 auto;
+  width: 400px;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.folio-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.folio-drawer::backdrop {
+  background: var(--scrim);
+}
+
+.folio-drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  height: 40px;
+  padding: 0 var(--s-4);
+  border-bottom: 1px solid var(--ink);
+  background: var(--band);
+  color: var(--white);
+  box-sizing: border-box;
+}
+
+.folio-drawer-title {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.folio-drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--s-4);
+  overflow-y: auto;
+}
+
+.folio-drawer-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--ink);
+  background: var(--paper-raised);
+}
+
+.folio-theme-panel {
+  max-width: 100vw;
+}
+
+.folio-theme-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.folio-theme-option {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.folio-theme-option:hover {
+  border-color: var(--ink);
+}
+
+.folio-theme-option input[type='radio'] {
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--violet-ink);
+}
+
+.folio-theme-option input[type='radio']:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
+.folio-theme-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.folio-theme-option-label {
+  color: var(--ink);
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.folio-theme-option-note {
+  color: var(--ink-2);
+  font-size: var(--t-micro);
+  line-height: 1.3;
+}
+
+.folio-theme-swatch {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 88px;
+  height: 60px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--swatch-paper);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.folio-theme-swatch-band {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 10px;
+  background: var(--swatch-band);
+}
+
+.folio-theme-swatch-text {
+  display: block;
+  width: 56%;
+  height: 2px;
+  margin: 6px 6px 0;
+  background: var(--swatch-band);
+}
+
+.folio-theme-swatch-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  margin: 4px 6px 0;
+}
+
+.folio-theme-swatch-bar {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.folio-theme-swatch-bar--a {
+  height: 100%;
+  background: var(--swatch-a);
+}
+
+.folio-theme-swatch-bar--b {
+  height: 70%;
+  background: var(--swatch-b);
+}
+
+.folio-theme-swatch-bar--c {
+  height: 45%;
+  background: var(--swatch-c);
+}
+
+.folio-theme-swatch-ramp {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  margin: auto 6px 6px;
+}
+
+.folio-theme-swatch-ramp-cell {
+  display: block;
+  height: 8px;
+}
+
+.folio-theme-swatch-ramp-cell:nth-child(1) {
+  background: color-mix(in srgb, var(--swatch-a) 15%, var(--swatch-paper));
+}
+
+.folio-theme-swatch-ramp-cell:nth-child(2) {
+  background: color-mix(in srgb, var(--swatch-a) 30%, var(--swatch-paper));
+}
+
+.folio-theme-swatch-ramp-cell:nth-child(3) {
+  background: color-mix(in srgb, var(--swatch-a) 45%, var(--swatch-paper));
+}
+
+.folio-theme-swatch-ramp-cell:nth-child(4) {
+  background: color-mix(in srgb, var(--swatch-a) 60%, var(--swatch-paper));
+}
+
+.folio-theme-swatch-ramp-cell:nth-child(5) {
+  background: color-mix(in srgb, var(--swatch-a) 80%, var(--swatch-paper));
+}
+
+.folio-theme-swatch-ramp-cell:nth-child(6) {
+  background: var(--swatch-a);
+}
