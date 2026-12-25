@@ -46,4 +46,18 @@ describe('repository hygiene and versioning', () => {
     expect(read('package.json')).toContain('"sanitize"')
     expect(read('package.json')).toContain('"version:check"')
   })
+
+  it('documents contributor setup, Node version, and CI checks', () => {
+    const contributing = read('CONTRIBUTING.md')
+    expect(contributing).toContain('npm ci')
+    expect(contributing).toContain('npm run verify:build')
+    expect(contributing).toContain('GPL-3.0-only')
+    expect(read('.nvmrc').trim()).toMatch(/^\d+/)
+    expect(JSON.parse(read('package.json')).engines.node).toBe('>=20.19.0')
+    const ci = read('.github/workflows/ci.yml')
+    for (const command of ['npm ci', 'npm test', 'npm run typecheck', 'npm run build', 'npm run verify:build', 'npm run docs:build', 'npm run sanitize', 'npm run version:check']) {
+      expect(ci).toContain(command)
+    }
+    expect(read('.github/pull_request_template.md')).toContain('npm run sanitize')
+  })
 })

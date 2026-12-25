@@ -11,6 +11,9 @@ dependencies, and uses React/ReactDOM as peers.
 - React and ReactDOM `>=18.3.0 <20`
 - Vite (ESM)
 
+Contributing from this repository requires Node.js `>=20.19.0` (tested on
+Node 24; see `.nvmrc` and [`CONTRIBUTING.md`](./CONTRIBUTING.md)).
+
 ## Install
 
 ```bash
@@ -139,6 +142,13 @@ library, and docs package manifests plus `package-lock.json` workspace entries
 stay in sync, and each release gets a `## [<version>]` entry in
 [`CHANGELOG.md`](./CHANGELOG.md). Use `npm run version:bump -- <semver>`,
 update the changelog, then run `npm run version:check`.
+
+## Contributing
+
+Contributions are welcome. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) for
+setup, commands, repository layout, design conventions, and the pull request
+checklist. Every PR runs tests, typecheck, build/verify, docs build, sanitize,
+and version checks in CI (`.github/workflows/ci.yml`).
 
 ## License
 
