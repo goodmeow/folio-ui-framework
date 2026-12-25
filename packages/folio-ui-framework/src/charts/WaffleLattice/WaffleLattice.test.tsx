@@ -53,6 +53,12 @@ describe('WaffleLattice', () => {
     const title = container.querySelector('title')
     expect(title?.textContent).toMatch(/55 of 100/)
     expect(title?.textContent).toMatch(/20 hatched/)
+    const describedBy = svg.getAttribute('aria-describedby')
+    expect(describedBy).toBeTruthy()
+    expect(title).toHaveAttribute('id', describedBy ?? '')
+    expect(document.getElementById(describedBy ?? '')?.textContent).toMatch(
+      /55 of 100/,
+    )
   })
 
   it('renders hatched cells with a 45-degree pattern fill', () => {

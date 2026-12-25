@@ -27,10 +27,9 @@ export function WaffleLattice({
   label,
 }: WaffleLatticeProps) {
   const rawId = useId()
-  const patternId = `folio-waffle-hatch-${rawId.replace(
-    /[^a-zA-Z0-9_-]/g,
-    '',
-  )}`
+  const cleanId = rawId.replace(/[^a-zA-Z0-9_-]/g, '')
+  const patternId = `folio-waffle-hatch-${cleanId}`
+  const titleId = `folio-waffle-title-${cleanId}`
   const safeTotal = Number.isFinite(total)
     ? Math.floor(Math.max(total, 0))
     : 0
@@ -79,8 +78,9 @@ export function WaffleLattice({
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={name}
+        aria-describedby={titleId}
       >
-        <title>{summary}</title>
+        <title id={titleId}>{summary}</title>
         <defs>
           <pattern
             id={patternId}

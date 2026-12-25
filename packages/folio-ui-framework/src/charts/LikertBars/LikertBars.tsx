@@ -98,14 +98,45 @@ export function LikertBars({ rows, title }: LikertBarsProps) {
           </div>
           <div className="folio-likert-bars">
             {ordered.map(({ row, index }) => {
-              const values = SEGMENTS.map(({ key }) => ({
-                key,
-                value: safeCount(row[key]),
-              }))
-              const total = values.reduce(
-                (sum, segment) => sum + segment.value,
-                0,
-              )
+              const values = {
+                sd: safeCount(row.sd),
+                d: safeCount(row.d),
+                n: safeCount(row.n),
+                a: safeCount(row.a),
+                sa: safeCount(row.sa),
+              }
+              const total =
+                values.sd + values.d + values.n + values.a + values.sa
+              const safeTotal = total > 0 && Number.isFinite(total) ? total : 0
+              const neutralWidth = safeTotal > 0 ? (values.n / safeTotal) * 100 : 0
+              const sideSpace = Math.max(0, 50 - neutralWidth / 2)
+              const leftTotal = values.sd + values.d
+              const rightTotal = values.a + values.sa
+              const leftWidth = (value: number) =>
+                leftTotal > 0 ? (value / leftTotal) * sideSpace : 0
+              const rightWidth = (value: number) =>
+                rightTotal > 0 ? (value / rightTotal) * sideSpace : 0
+              const sdWidth = leftWidth(values.sd)
+              const dWidth = leftWidth(values.d)
+              const aWidth = rightWidth(values.a)
+              const saWidth = rightWidth(values.sa)
+              const neutralLeft = 50 - neutralWidth / 2
+              const layout: Record<
+                LikertSegmentKey,
+                { left: number; width: number }
+              > = {
+                sd: { left: 0, width: sdWidth },
+                d: { left: sdWidth, width: dWidth },
+                n: { left: neutralLeft, width: neutralWidth },
+                a: {
+                  left: 50 + neutralWidth / 2,
+                  width: aWidth,
+                },
+                sa: {
+                  left: 50 + neutralWidth / 2 + aWidth,
+                  width: saWidth,
+                },
+              }
               return (
                 <div
                   key={row.id}
@@ -114,14 +145,14 @@ export function LikertBars({ rows, title }: LikertBarsProps) {
                 >
                   <span className="folio-likert-label">{row.label}</span>
                   <div className="folio-likert-track">
-                    {SEGMENTS.map(({ key, label }, segmentIndex) => {
-                      const value = values[segmentIndex].value
-                      const raw =
-                        total > 0 && Number.isFinite(total)
-                          ? (value / total) * 100
-                          : 0
-                      const width = Number.isFinite(raw)
-                        ? clamp(raw, 0, 100)
+                    {SEGMENTS.map(({ key, label }) => {
+                      const value = values[key]
+                      const { left, width } = layout[key]
+                      const safeLeft = Number.isFinite(left)
+                        ? clamp(left, 0, 100)
+                        : 0
+                      const safeWidth = Number.isFinite(width)
+                        ? clamp(width, 0, 100)
                         : 0
                       const segmentLabel = `${row.label} — ${label}: ${value}`
                       return (
@@ -131,7 +162,10 @@ export function LikertBars({ rows, title }: LikertBarsProps) {
                             'folio-likert-seg',
                             `folio-likert-seg--${key}`,
                           )}
-                          style={{ width: `${width}%` }}
+                          style={{
+                            left: `${safeLeft}%`,
+                            width: `${safeWidth}%`,
+                          }}
                           role="img"
                           aria-label={segmentLabel}
                           title={segmentLabel}

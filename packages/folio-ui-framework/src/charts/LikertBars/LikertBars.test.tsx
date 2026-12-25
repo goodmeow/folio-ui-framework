@@ -60,7 +60,7 @@ describe('LikertBars', () => {
     expect(segments[2]).toHaveClass('folio-likert-seg--n')
     expect(segments[3]).toHaveClass('folio-likert-seg--a')
     expect(segments[4]).toHaveClass('folio-likert-seg--sa')
-    expect(segmentWidths(alpha)).toEqual([10, 10, 20, 30, 30])
+    expect(segmentWidths(alpha)).toEqual([20, 20, 20, 20, 20])
     for (const segment of segments) {
       expect(segment).toHaveAttribute('aria-label')
     }
@@ -69,11 +69,95 @@ describe('LikertBars', () => {
 
     const beta = renderedRows[1]
     const betaWidths = segmentWidths(beta)
-    expect(betaWidths[0]).toBeCloseTo((30 / 60) * 100)
-    expect(betaWidths[1]).toBeCloseTo((10 / 60) * 100)
+    expect(betaWidths[0]).toBeCloseTo(37.5)
+    expect(betaWidths[1]).toBeCloseTo(12.5)
     expect(betaWidths[2]).toBe(0)
-    expect(betaWidths[3]).toBeCloseTo((10 / 60) * 100)
-    expect(betaWidths[4]).toBeCloseTo((10 / 60) * 100)
+    expect(betaWidths[3]).toBeCloseTo(25)
+    expect(betaWidths[4]).toBeCloseTo(25)
+  })
+
+  it('centers the neutral segment on 50% and extends sides outward', () => {
+    const { container } = render(
+      <LikertBars
+        rows={[
+          ...rows,
+          { id: 'left', label: 'Left only', sd: 5, d: 5, n: 0, a: 0, sa: 0 },
+          { id: 'right', label: 'Right only', sd: 0, d: 0, n: 0, a: 5, sa: 5 },
+        ]}
+      />,
+    )
+    const renderedRows = Array.from(
+      container.querySelectorAll<HTMLElement>('.folio-likert-row'),
+    )
+    for (const row of renderedRows) {
+      const neutral = row.querySelector<HTMLElement>(
+        '.folio-likert-seg--n',
+      )
+      expect(neutral).not.toBeNull()
+      const left = Number.parseFloat(neutral?.style.left ?? '')
+      const width = Number.parseFloat(neutral?.style.width ?? '')
+      expect(left + width / 2).toBeCloseTo(50)
+    }
+
+    const alpha = renderedRows[0]
+    const alphaNeutral = alpha.querySelector<HTMLElement>(
+      '.folio-likert-seg--n',
+    )
+    expect(
+      Number.parseFloat(alphaNeutral?.style.left ?? ''),
+    ).toBeCloseTo(40)
+    expect(
+      Number.parseFloat(alphaNeutral?.style.width ?? ''),
+    ).toBeCloseTo(20)
+    expect(
+      Number.parseFloat(
+        alpha.querySelector<HTMLElement>('.folio-likert-seg--sd')?.style
+          .left ?? '',
+      ),
+    ).toBe(0)
+    const alphaSa = alpha.querySelector<HTMLElement>(
+      '.folio-likert-seg--sa',
+    )
+    expect(
+      Number.parseFloat(alphaSa?.style.left ?? '') +
+        Number.parseFloat(alphaSa?.style.width ?? ''),
+    ).toBeCloseTo(100)
+    const alphaD = alpha.querySelector<HTMLElement>('.folio-likert-seg--d')
+    expect(
+      Number.parseFloat(alphaD?.style.left ?? '') +
+        Number.parseFloat(alphaD?.style.width ?? ''),
+    ).toBeCloseTo(40)
+    const alphaA = alpha.querySelector<HTMLElement>('.folio-likert-seg--a')
+    expect(Number.parseFloat(alphaA?.style.left ?? '')).toBeCloseTo(60)
+
+    const beta = renderedRows[1]
+    const betaN = beta.querySelector<HTMLElement>('.folio-likert-seg--n')
+    expect(Number.parseFloat(betaN?.style.left ?? '')).toBeCloseTo(50)
+    expect(Number.parseFloat(betaN?.style.width ?? '')).toBe(0)
+    const betaA = beta.querySelector<HTMLElement>('.folio-likert-seg--a')
+    expect(Number.parseFloat(betaA?.style.left ?? '')).toBeCloseTo(50)
+    const betaSa = beta.querySelector<HTMLElement>('.folio-likert-seg--sa')
+    expect(
+      Number.parseFloat(betaSa?.style.left ?? '') +
+        Number.parseFloat(betaSa?.style.width ?? ''),
+    ).toBeCloseTo(100)
+
+    const leftOnly = renderedRows[3]
+    expect(segmentWidths(leftOnly).slice(3)).toEqual([0, 0])
+    const leftOnlyD = leftOnly.querySelector<HTMLElement>(
+      '.folio-likert-seg--d',
+    )
+    expect(
+      Number.parseFloat(leftOnlyD?.style.left ?? '') +
+        Number.parseFloat(leftOnlyD?.style.width ?? ''),
+    ).toBeCloseTo(50)
+
+    const rightOnly = renderedRows[4]
+    expect(segmentWidths(rightOnly).slice(0, 3)).toEqual([0, 0, 0])
+    const rightOnlyA = rightOnly.querySelector<HTMLElement>(
+      '.folio-likert-seg--a',
+    )
+    expect(Number.parseFloat(rightOnlyA?.style.left ?? '')).toBeCloseTo(50)
   })
 
   it('handles zero totals and non-finite values without NaN', () => {

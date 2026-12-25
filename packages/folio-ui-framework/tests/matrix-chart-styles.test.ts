@@ -107,6 +107,15 @@ describe('matrix and part-to-whole chart styles', () => {
     )
   })
 
+  it('positions likert segments absolutely within a relative track', () => {
+    expect(declarationsFor(chartsCss, '.folio-likert-track')).toMatch(
+      /position:\s*relative/,
+    )
+    expect(declarationsFor(chartsCss, '.folio-likert-seg')).toMatch(
+      /position:\s*absolute/,
+    )
+  })
+
   it('makes the first heatmap column sticky on mobile', () => {
     const mobile = chartsCss.match(
       /@media\s*\(max-width:\s*767px\)\s*\{([\s\S]*?)\n\}/,

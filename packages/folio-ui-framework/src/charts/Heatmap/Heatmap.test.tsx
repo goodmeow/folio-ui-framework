@@ -81,6 +81,28 @@ describe('Heatmap', () => {
     expect(gammaScience).not.toHaveClass('folio-heat-bin-dark')
   })
 
+  it('uses explicit min and max for binning and the threshold range', () => {
+    const { container } = render(
+      <Heatmap
+        rows={['Low', 'High']}
+        columns={['Score']}
+        values={[[5], [15]]}
+        min={0}
+        max={20}
+      />,
+    )
+    expect(
+      screen.getByRole('gridcell', { name: /Low.*Score.*5/ }),
+    ).toHaveClass('folio-heat-bin-1')
+    expect(
+      screen.getByRole('gridcell', { name: /High.*Score.*15/ }),
+    ).toHaveClass('folio-heat-bin-4')
+    const range = screen.getByLabelText('Threshold') as HTMLInputElement
+    expect(range).toHaveAttribute('min', '0')
+    expect(range).toHaveAttribute('max', '20')
+    expectNoNonFinite(container)
+  })
+
   it('renders a deterministic bin for a flat matrix without NaN', () => {
     const { container } = render(
       <Heatmap
