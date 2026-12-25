@@ -67,6 +67,20 @@ describe('RotatedBarsStage', () => {
     expect(buttons[0].querySelector('.folio-rot-numeral')?.textContent).toBe(
       '40',
     )
+
+    const labels = Array.from(
+      container.querySelectorAll<HTMLElement>('.folio-rot-label'),
+    )
+    expect(labels.map((label) => label.textContent)).toEqual([
+      'Alpha',
+      'Beta',
+      'Gamma',
+    ])
+    for (const label of labels) {
+      expect(label).toHaveAttribute('aria-hidden', 'true')
+      expect(label.closest('.folio-rot-clip')).toBeNull()
+      expect(label.closest('button')).toBeNull()
+    }
   })
 
   it('uses the provided max and defaults the series class to a', () => {
@@ -162,6 +176,24 @@ describe('RotatedBarsStage', () => {
     expectNoNonFinite(container)
     for (const button of buttons) {
       expect(button.style.height).toBe('0%')
+      expect(button.style.minHeight).toBe('var(--s-4, 4px)')
+      expect(button.tagName).toBe('BUTTON')
+      expect(button).toHaveAttribute('aria-label')
+      expect(button).not.toHaveAttribute('disabled')
+      button.focus()
+      expect(document.activeElement).toBe(button)
+    }
+    const labels = Array.from(
+      container.querySelectorAll<HTMLElement>('.folio-rot-label'),
+    )
+    expect(labels.map((label) => label.textContent)).toEqual([
+      'Zero',
+      'Negative',
+      'Non-finite',
+    ])
+    for (const label of labels) {
+      expect(label.closest('button')).toBeNull()
+      expect(label.closest('.folio-rot-clip')).toBeNull()
     }
 
     const { container: zeroMax } = render(

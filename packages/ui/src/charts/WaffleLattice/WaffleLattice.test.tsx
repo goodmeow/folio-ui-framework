@@ -27,6 +27,7 @@ describe('WaffleLattice', () => {
     const svg = screen.getByRole('img', { name: 'Coverage' })
     expect(svg).toHaveClass('folio-waffle')
     expect(svg).toHaveAttribute('role', 'img')
+    expect(svg).toHaveAttribute('tabindex', '0')
     expect(svg).toHaveAttribute('viewBox')
 
     const rendered = cells(container)
@@ -142,6 +143,67 @@ describe('WaffleLattice', () => {
     expect(
       container.querySelectorAll('.folio-waffle-cell--hatched'),
     ).toHaveLength(10)
+    expectNoNonFinite(container)
+  })
+
+  it('chooses near-square grids for totals not divisible by ten', () => {
+    for (const [total, expectedColumns, expectedRows] of [
+      [12, 4, 3],
+      [25, 5, 5],
+      [37, 7, 6],
+      [100, 10, 10],
+    ] as const) {
+      const { container, unmount } = render(
+        <WaffleLattice filled={1} total={total} />,
+      )
+      const rendered = cells(container)
+      expect(rendered, `total ${total}`).toHaveLength(total)
+      const xs = new Set(rendered.map((cell) => cell.getAttribute('x')))
+      const ys = new Set(rendered.map((cell) => cell.getAttribute('y')))
+      expect(xs.size, `columns for ${total}`).toBe(expectedColumns)
+      expect(ys.size, `rows for ${total}`).toBe(expectedRows)
+
+      const svg = container.querySelector('svg.folio-waffle')
+      const [minX, minY, width, height] = (
+        svg?.getAttribute('viewBox') ?? ''
+      )
+        .split(' ')
+        .map(Number)
+      expect(minX).toBe(0)
+      expect(minY).toBe(0)
+      for (const cell of rendered) {
+        const x = Number(cell.getAttribute('x'))
+        const y = Number(cell.getAttribute('y'))
+        const w = Number(cell.getAttribute('width'))
+        const h = Number(cell.getAttribute('height'))
+        expect(x).toBeGreaterThanOrEqual(0)
+        expect(y).toBeGreaterThanOrEqual(0)
+        expect(x + w).toBeLessThanOrEqual(width + 0.001)
+        expect(y + h).toBeLessThanOrEqual(height + 0.001)
+      }
+      const maxRight = Math.max(
+        ...rendered.map(
+          (cell) =>
+            Number(cell.getAttribute('x')) + Number(cell.getAttribute('width')),
+        ),
+      )
+      expect(maxRight).toBeLessThanOrEqual(width)
+      unmount()
+    }
+  })
+
+  it('caps huge totals to a safe number of cells without throwing', () => {
+    const { container } = render(
+      <WaffleLattice
+        filled={500_000}
+        hatched={250_000}
+        total={1_000_000}
+        label="Huge"
+      />,
+    )
+    const rendered = cells(container)
+    expect(rendered).toHaveLength(1000)
+    expect(container.querySelector('title')?.textContent).toMatch(/1000/)
     expectNoNonFinite(container)
   })
 

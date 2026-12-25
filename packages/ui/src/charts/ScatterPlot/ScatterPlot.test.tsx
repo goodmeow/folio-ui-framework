@@ -274,6 +274,31 @@ describe('ScatterPlot', () => {
     expect(container.querySelector('.folio-chart-empty')).toBeNull()
   })
 
+  it('uses a single live announcement channel and stays quiet on slider changes', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <ScatterPlot points={points} categories={categories} />,
+    )
+    const stats = container.querySelector('.folio-scatter-stats')
+    expect(stats).not.toHaveAttribute('aria-live')
+    const slider = screen.getByLabelText('Minimum Y') as HTMLInputElement
+
+    announceMock.mockClear()
+    fireEvent.change(slider, { target: { value: '4' } })
+    expect(announceMock).not.toHaveBeenCalled()
+
+    const chip = screen.getByRole('button', { name: 'Alpha' })
+    await user.click(chip)
+    expect(announceMock).toHaveBeenCalledTimes(1)
+    expect(announceMock).toHaveBeenLastCalledWith('Alpha: hidden')
+
+    announceMock.mockClear()
+    const toggle = screen.getByRole('button', { name: 'Trend line' })
+    await user.click(toggle)
+    expect(announceMock).toHaveBeenCalledTimes(1)
+    expect(announceMock).toHaveBeenLastCalledWith('Trend line hidden')
+  })
+
   it('shows em dashes and hides the trend line when OLS is null', () => {
     const flat = [
       { id: 'a', x: 1, y: 5, category: 'Alpha' },
@@ -312,7 +337,9 @@ describe('ScatterPlot', () => {
     expect(document.activeElement).toBe(rendered[0])
     expect(announceMock).toHaveBeenCalledWith(expect.stringContaining('Origin'))
 
+    announceMock.mockClear()
     fireEvent.keyDown(rendered[0], { key: 'ArrowRight' })
+    expect(announceMock).toHaveBeenCalledTimes(1)
     expect(document.activeElement).toBe(rendered[1])
     expect(rendered[1]).toHaveAttribute('tabindex', '0')
     expect(rendered[0]).toHaveAttribute('tabindex', '-1')

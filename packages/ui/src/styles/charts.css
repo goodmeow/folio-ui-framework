@@ -92,11 +92,34 @@
   stroke: var(--paper);
   stroke-width: 1;
   cursor: pointer;
-  transition: fill var(--d-1) var(--ease-std);
+  transition:
+    fill var(--d-1) var(--ease-std),
+    stroke var(--d-1) var(--ease-std);
+}
+
+.folio-unit-cell--level-0 .folio-unit-rect {
+  fill: var(--violet-100);
+}
+
+.folio-unit-cell--level-1 .folio-unit-rect {
+  fill: var(--violet-200);
+}
+
+.folio-unit-cell--level-2 .folio-unit-rect {
+  fill: var(--violet-300);
+}
+
+.folio-unit-cell--level-3 .folio-unit-rect {
+  fill: var(--violet-400);
+}
+
+.folio-unit-cell--level-4 .folio-unit-rect {
+  fill: var(--violet-500);
 }
 
 .folio-unit-rect:hover {
-  fill: var(--violet-ink);
+  stroke: var(--violet-ink);
+  stroke-width: 2;
 }
 
 .folio-unit-rect:focus-visible {
@@ -104,6 +127,27 @@
   outline-offset: 2px;
   stroke: var(--ink);
   stroke-width: 2;
+}
+
+.folio-unit-label {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  pointer-events: none;
+}
+
+.folio-unit-value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.folio-unit-cell--level-4 .folio-unit-label,
+.folio-unit-cell--level-4 .folio-unit-value {
+  fill: var(--white);
 }
 
 .folio-stacked-bar {
@@ -190,6 +234,13 @@
   font-size: var(--t-micro);
 }
 
+.folio-dumbbell:focus-visible,
+.folio-waffle:focus-visible,
+.folio-likert-row:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
 .folio-dumbbell-baseline {
   fill: var(--paper);
   stroke: var(--ink);
@@ -214,7 +265,7 @@
 
 .folio-rot-bars {
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   gap: var(--s-3);
   height: 320px;
   padding-top: var(--s-6);
@@ -222,11 +273,28 @@
   box-sizing: border-box;
 }
 
-.folio-rot-bar {
-  position: relative;
+.folio-rot-item {
+  display: flex;
+  flex-direction: column;
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
+  height: 100%;
+}
+
+.folio-rot-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 0%;
+  min-height: 0;
+}
+
+.folio-rot-bar {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--s-4, 4px);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -237,6 +305,17 @@
   overflow: hidden;
   box-sizing: border-box;
   transition: height var(--d-3) var(--ease-in-out);
+}
+
+.folio-rot-label {
+  flex: 0 0 auto;
+  margin-top: var(--s-1);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .folio-rot-bar--a {
@@ -512,6 +591,30 @@
   align-self: flex-start;
 }
 
+.folio-likert-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  line-height: 1.35;
+}
+
+.folio-likert-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.folio-likert-legend-swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+}
+
 .folio-likert-bars {
   display: flex;
   flex-direction: column;
@@ -521,25 +624,43 @@
 .folio-likert-row {
   display: grid;
   grid-template-columns: minmax(96px, 180px) 1fr;
+  grid-template-rows: auto auto;
   align-items: center;
-  gap: var(--s-3);
+  column-gap: var(--s-3);
+  row-gap: var(--s-1);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--t-label);
 }
 
 .folio-likert-label {
+  grid-column: 1;
+  grid-row: 1 / span 2;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .folio-likert-track {
   position: relative;
+  grid-column: 2;
+  grid-row: 1;
   width: 100%;
   height: 24px;
   background: var(--paper-raised);
   border: 1px solid var(--rule);
   overflow: hidden;
+}
+
+.folio-likert-counts {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .folio-likert-seg {

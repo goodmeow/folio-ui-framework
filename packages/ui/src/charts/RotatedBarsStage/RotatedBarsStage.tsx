@@ -17,6 +17,8 @@ export interface RotatedBarsStageProps {
   onSelect?: (item: { id: string; label: string; value: number }) => void
 }
 
+const MIN_BAR_HEIGHT = 'var(--s-4, 4px)'
+
 export function RotatedBarsStage({
   items,
   max,
@@ -82,20 +84,32 @@ export function RotatedBarsStage({
             : 0
           const numeral = String(item.value)
           return (
-            <button
-              key={item.id}
-              type="button"
-              className={cx('folio-rot-bar', `folio-rot-bar--${item.series}`)}
-              style={{ height: `${heightPct}%` }}
-              aria-label={`${item.label}: ${item.value}`}
-              onClick={() => activate(item)}
-              onKeyDown={(event) => handleKeyDown(event, item)}
-            >
-              <span className="folio-rot-numeral">{numeral}</span>
-              <span className="folio-rot-clip" aria-hidden="true">
-                <span className="folio-rot-numeral">{numeral}</span>
+            <div key={item.id} className="folio-rot-item">
+              <div className="folio-rot-track">
+                <button
+                  type="button"
+                  className={cx(
+                    'folio-rot-bar',
+                    `folio-rot-bar--${item.series}`,
+                  )}
+                  style={{
+                    height: `${heightPct}%`,
+                    minHeight: MIN_BAR_HEIGHT,
+                  }}
+                  aria-label={`${item.label}: ${item.value}`}
+                  onClick={() => activate(item)}
+                  onKeyDown={(event) => handleKeyDown(event, item)}
+                >
+                  <span className="folio-rot-numeral">{numeral}</span>
+                  <span className="folio-rot-clip" aria-hidden="true">
+                    <span className="folio-rot-numeral">{numeral}</span>
+                  </span>
+                </button>
+              </div>
+              <span className="folio-rot-label" aria-hidden="true">
+                {item.label}
               </span>
-            </button>
+            </div>
           )
         })}
       </div>

@@ -1,3 +1,4 @@
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { announce } from '../../utils/announce'
 import { cx } from '../../utils/cx'
 import { useChartWidth } from '../useChartWidth'
@@ -26,6 +27,8 @@ export function StackedBarChart({
   title,
   format,
 }: StackedBarChartProps) {
+  const [rawActiveIndex, setRawActiveIndex] = useState(0)
+  const segRefs = useRef<Array<SVGRectElement | null>>([])
   const { containerRef, width } = useChartWidth<HTMLDivElement>(100)
   const viewWidth = Math.max(1, width)
   const formatValue = (value: number) => (format ?? String)(value)
@@ -52,6 +55,36 @@ export function StackedBarChart({
     offset += width
     return { ...segment, width, x }
   })
+  const focusableIndices = bars.flatMap((bar, index) =>
+    bar.width > 0 ? [index] : [],
+  )
+  const activeIndex = focusableIndices.includes(rawActiveIndex)
+    ? rawActiveIndex
+    : (focusableIndices[0] ?? -1)
+
+  const handleKeyDown = (
+    event: KeyboardEvent<SVGRectElement>,
+    index: number,
+    label: string,
+  ) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      announce(label)
+      return
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    const position = focusableIndices.indexOf(index)
+    if (position < 0) return
+    event.preventDefault()
+    const nextPosition =
+      event.key === 'ArrowLeft'
+        ? Math.max(position - 1, 0)
+        : Math.min(position + 1, focusableIndices.length - 1)
+    const next = focusableIndices[nextPosition]
+    if (next === undefined || next === index) return
+    setRawActiveIndex(next)
+    segRefs.current[next]?.focus()
+  }
 
   return (
     <div className="folio-stacked-chart" ref={containerRef}>
@@ -62,25 +95,29 @@ export function StackedBarChart({
         role="group"
         aria-label={title ?? 'Stacked bar chart'}
       >
-        {bars.map((bar) => {
+        {bars.map((bar, index) => {
           const label = `${bar.label}: ${formatValue(bar.safeValue)}`
+          const focusable = bar.width > 0
           return (
             <rect
               key={bar.key}
+              ref={(element) => {
+                segRefs.current[index] = element
+              }}
               className={cx('folio-stacked-seg', `folio-series-${bar.series}`)}
               x={bar.x}
               y={0}
               width={bar.width}
               height={BAR_HEIGHT}
-              tabIndex={bar.width > 0 ? 0 : undefined}
+              tabIndex={
+                focusable ? (index === activeIndex ? 0 : -1) : undefined
+              }
               aria-label={label}
-              onFocus={() => announce(label)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault()
-                  announce(label)
-                }
+              onFocus={() => {
+                setRawActiveIndex(index)
+                announce(label)
               }}
+              onKeyDown={(event) => handleKeyDown(event, index, label)}
             >
               <title>{formatValue(bar.safeValue)}</title>
             </rect>
@@ -96,7 +133,7 @@ export function StackedBarChart({
               `folio-series-${segment.series}`,
             )}
           >
-            {segment.label}
+            {segment.label}: {formatValue(segment.safeValue)}
           </span>
         ))}
       </div>

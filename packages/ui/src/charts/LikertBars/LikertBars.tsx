@@ -29,6 +29,14 @@ const SEGMENTS: readonly { key: LikertSegmentKey; label: string }[] = [
   { key: 'sa', label: 'Strongly agree' },
 ]
 
+const SHORT_LABELS: Record<LikertSegmentKey, string> = {
+  sd: 'SD',
+  d: 'D',
+  n: 'N',
+  a: 'A',
+  sa: 'SA',
+}
+
 function finite(value: number): number {
   return Number.isFinite(value) ? value : 0
 }
@@ -96,6 +104,24 @@ export function LikertBars({ rows, title }: LikertBarsProps) {
               By agreement
             </button>
           </div>
+          <div
+            className="folio-likert-legend"
+            role="group"
+            aria-label="Response scale"
+          >
+            {SEGMENTS.map(({ key, label }) => (
+              <span key={key} className="folio-likert-legend-item">
+                <span
+                  className={cx(
+                    'folio-likert-legend-swatch',
+                    `folio-likert-seg--${key}`,
+                  )}
+                  aria-hidden="true"
+                />
+                <span title={label}>{SHORT_LABELS[key]}</span>
+              </span>
+            ))}
+          </div>
           <div className="folio-likert-bars">
             {ordered.map(({ row, index }) => {
               const values = {
@@ -137,11 +163,17 @@ export function LikertBars({ rows, title }: LikertBarsProps) {
                   width: saWidth,
                 },
               }
+              const countSummary = SEGMENTS.map(
+                ({ key }) => `${SHORT_LABELS[key]} ${values[key]}`,
+              ).join(' · ')
               return (
                 <div
                   key={row.id}
                   className="folio-likert-row"
                   data-row-id={row.id}
+                  role="group"
+                  tabIndex={0}
+                  aria-label={`${row.label}: ${countSummary}`}
                 >
                   <span className="folio-likert-label">{row.label}</span>
                   <div className="folio-likert-track">
@@ -173,6 +205,7 @@ export function LikertBars({ rows, title }: LikertBarsProps) {
                       )
                     })}
                   </div>
+                  <span className="folio-likert-counts">{countSummary}</span>
                 </div>
               )
             })}

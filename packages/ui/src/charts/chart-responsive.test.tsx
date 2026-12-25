@@ -64,7 +64,7 @@ const cases: ResponsiveCase[] = [
         title="Matrix"
       />
     ),
-    fallbackViewBox: '0 0 200 56',
+    fallbackViewBox: '0 0 392 72',
     verify: (container) => {
       const rect = container.querySelector('.folio-unit-rect')
       expect(Number(rect?.getAttribute('width'))).toBeCloseTo(96)
@@ -104,10 +104,10 @@ const cases: ResponsiveCase[] = [
   {
     name: 'WaffleLattice',
     element: () => <WaffleLattice filled={10} total={10} label="Waffle" />,
-    fallbackViewBox: '0 0 142 16',
+    fallbackViewBox: '0 0 58 44',
     verify: (container) => {
       const cell = container.querySelector('.folio-waffle-cell')
-      expect(Number(cell?.getAttribute('width'))).toBeCloseTo(29.8)
+      expect(Number(cell?.getAttribute('width'))).toBeCloseTo(77.5)
     },
   },
   {

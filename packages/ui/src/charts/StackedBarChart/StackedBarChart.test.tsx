@@ -57,8 +57,10 @@ describe('StackedBarChart', () => {
     expect(rects[0]).toHaveClass('folio-series-a')
     expect(rects[1]).toHaveClass('folio-series-b')
     expect(rects[2]).toHaveClass('folio-series-c')
+    expect(rects[0]).toHaveAttribute('tabindex', '0')
+    expect(rects[1]).toHaveAttribute('tabindex', '-1')
+    expect(rects[2]).toHaveAttribute('tabindex', '-1')
     for (const rect of rects) {
-      expect(rect).toHaveAttribute('tabindex', '0')
       expect(rect).toHaveAttribute('aria-label')
     }
     expect(rects[0]).toHaveAttribute('aria-label', 'Alpha: 50%')
@@ -73,13 +75,18 @@ describe('StackedBarChart', () => {
     }
   })
 
-  it('renders legend chips with segment labels and series markers', () => {
-    const { container } = render(<StackedBarChart segments={segments} />)
+  it('renders legend chips with labels, formatted values, and series markers', () => {
+    const { container } = render(
+      <StackedBarChart
+        segments={segments}
+        format={(value) => `${value}%`}
+      />,
+    )
     const chips = Array.from(container.querySelectorAll('.folio-legend-chip'))
     expect(chips.map((chip) => chip.textContent)).toEqual([
-      'Alpha',
-      'Beta',
-      'Gamma',
+      'Alpha: 50%',
+      'Beta: 30%',
+      'Gamma: 20%',
     ])
     expect(chips[0]).toHaveClass('folio-series-a')
     expect(chips[1]).toHaveClass('folio-series-b')
@@ -121,6 +128,47 @@ describe('StackedBarChart', () => {
     await user.click(segRects(container)[0])
     expect(announceMock).toHaveBeenCalledTimes(1)
     expect(announceMock).toHaveBeenCalledWith('Alpha: 50')
+  })
+
+  it('roves tabindex across positive segments and skips zero-width ones', () => {
+    const { container } = render(
+      <StackedBarChart
+        segments={[
+          { key: 'zero-a', label: 'Zero A', value: 0 },
+          { key: 'alpha', label: 'Alpha', value: 50 },
+          { key: 'zero-b', label: 'Zero B', value: 0 },
+          { key: 'beta', label: 'Beta', value: 50, series: 'b' },
+        ]}
+        format={(value) => `${value}%`}
+      />,
+    )
+    const rects = segRects(container)
+    expect(rects[0]).not.toHaveAttribute('tabindex')
+    expect(rects[1]).toHaveAttribute('tabindex', '0')
+    expect(rects[2]).not.toHaveAttribute('tabindex')
+    expect(rects[3]).toHaveAttribute('tabindex', '-1')
+
+    rects[1].focus()
+    expect(announceMock).toHaveBeenLastCalledWith('Alpha: 50%')
+    announceMock.mockClear()
+
+    fireEvent.keyDown(rects[1], { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(rects[3])
+    expect(rects[3]).toHaveAttribute('tabindex', '0')
+    expect(rects[1]).toHaveAttribute('tabindex', '-1')
+    expect(announceMock).toHaveBeenLastCalledWith('Beta: 50%')
+
+    fireEvent.keyDown(rects[3], { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(rects[3])
+
+    fireEvent.keyDown(rects[3], { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(rects[1])
+
+    announceMock.mockClear()
+    fireEvent.keyDown(rects[1], { key: 'Enter' })
+    expect(announceMock).toHaveBeenCalledWith('Alpha: 50%')
+    fireEvent.keyDown(rects[1], { key: ' ' })
+    expect(announceMock).toHaveBeenCalledTimes(2)
   })
 
   it('shows an empty state when segments are missing or total is not positive', () => {

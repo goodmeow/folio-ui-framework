@@ -76,6 +76,44 @@ describe('LikertBars', () => {
     expect(betaWidths[4]).toBeCloseTo(25)
   })
 
+  it('renders a visible five-category legend and per-row counts', () => {
+    const { container } = render(<LikertBars rows={rows} />)
+    const legend = container.querySelector('.folio-likert-legend')
+    expect(legend).not.toBeNull()
+    expect(legend?.textContent).toContain('SD')
+    expect(legend?.textContent).toContain('D')
+    expect(legend?.textContent).toContain('N')
+    expect(legend?.textContent).toContain('A')
+    expect(legend?.textContent).toContain('SA')
+    const swatches = Array.from(
+      container.querySelectorAll('.folio-likert-legend-swatch'),
+    )
+    expect(swatches).toHaveLength(5)
+    expect(swatches[0]).toHaveClass('folio-likert-seg--sd')
+    expect(swatches[1]).toHaveClass('folio-likert-seg--d')
+    expect(swatches[2]).toHaveClass('folio-likert-seg--n')
+    expect(swatches[3]).toHaveClass('folio-likert-seg--a')
+    expect(swatches[4]).toHaveClass('folio-likert-seg--sa')
+
+    const counts = Array.from(
+      container.querySelectorAll<HTMLElement>('.folio-likert-counts'),
+    )
+    expect(counts.map((count) => count.textContent)).toEqual([
+      'SD 10 · D 10 · N 20 · A 30 · SA 30',
+      'SD 30 · D 10 · N 0 · A 10 · SA 10',
+      'SD 0 · D 5 · N 5 · A 10 · SA 20',
+    ])
+    const renderedRows = Array.from(
+      container.querySelectorAll<HTMLElement>('.folio-likert-row'),
+    )
+    expect(renderedRows[0]).toHaveAttribute('tabindex', '0')
+    expect(renderedRows[0]).toHaveAttribute('role', 'group')
+    expect(renderedRows[0]).toHaveAttribute(
+      'aria-label',
+      'Alpha: SD 10 · D 10 · N 20 · A 30 · SA 30',
+    )
+  })
+
   it('centers the neutral segment on 50% and extends sides outward', () => {
     const { container } = render(
       <LikertBars

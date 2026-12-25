@@ -185,7 +185,7 @@ export function ScrollLineChart({
             })}
           </div>
           {activeMilestone ? (
-            <div className="folio-milestone-detail" aria-live="polite">
+            <div className="folio-milestone-detail">
               {activeMilestone.detail ?? (
                 <>
                   <strong>{activeMilestone.label}</strong>{' '}

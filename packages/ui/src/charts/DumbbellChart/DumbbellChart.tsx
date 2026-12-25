@@ -95,6 +95,7 @@ export function DumbbellChart({ rows, title, format }: DumbbellChartProps) {
         className="folio-dumbbell"
         viewBox={`0 0 ${viewWidth} ${height}`}
         role="img"
+        tabIndex={0}
         aria-label={title ?? 'Dumbbell chart'}
       >
         {sorted.map((entry, index) => {

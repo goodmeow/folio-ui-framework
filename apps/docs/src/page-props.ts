@@ -663,7 +663,7 @@ export const PAGE_PROPS = {
       name: 'total',
       type: 'number',
       defaultValue: '100',
-      description: 'Total number of lattice cells.',
+      description: 'Total number of lattice cells (capped at 1000).',
     },
     {
       name: 'label',

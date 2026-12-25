@@ -48,9 +48,11 @@ describe('UnitMatrix', () => {
     expect(rendered).toHaveLength(3)
     for (const rect of rendered) {
       expect(rect).toHaveAttribute('role', 'button')
-      expect(rect).toHaveAttribute('tabindex', '0')
       expect(rect).toHaveAttribute('aria-label')
     }
+    expect(rendered[0]).toHaveAttribute('tabindex', '0')
+    expect(rendered[1]).toHaveAttribute('tabindex', '-1')
+    expect(rendered[2]).toHaveAttribute('tabindex', '-1')
     expect(rendered[0]).toHaveAttribute('aria-label', 'North: 42%')
     expect(screen.getByRole('button', { name: 'North: 42%' })).toBe(
       rendered[0],
@@ -58,6 +60,50 @@ describe('UnitMatrix', () => {
     expect(rendered[0].querySelector('title')?.textContent).toBe('42%')
     expect(rendered[1].querySelector('title')?.textContent).toBe('18%')
     expect(rendered[2].querySelector('title')?.textContent).toBe('30%')
+
+    const chartSvg = container.querySelector('svg.folio-unit-matrix')
+    const labels = Array.from(
+      chartSvg?.querySelectorAll<SVGTextElement>('.folio-unit-label') ?? [],
+    )
+    const values = Array.from(
+      chartSvg?.querySelectorAll<SVGTextElement>('.folio-unit-value') ?? [],
+    )
+    expect(labels.map((node) => node.textContent)).toEqual([
+      'North',
+      'South',
+      'East',
+    ])
+    expect(values.map((node) => node.textContent)).toEqual([
+      '42%',
+      '18%',
+      '30%',
+    ])
+    const cellGroups = Array.from(
+      chartSvg?.querySelectorAll<SVGGElement>('.folio-unit-cell') ?? [],
+    )
+    expect(cellGroups).toHaveLength(3)
+    for (const group of cellGroups) {
+      expect(group.getAttribute('class')).toMatch(/folio-unit-cell--level-\d/)
+    }
+  })
+
+  it('truncates long visible labels while keeping the full accessible name', () => {
+    const longLabel =
+      'A very long region label that should not overflow its cell'
+    const { container } = render(
+      <UnitMatrix
+        items={[{ id: 'long', label: longLabel, value: 7 }]}
+        valueFormat={(value) => `${value} pts`}
+      />,
+    )
+    const visibleLabel = container.querySelector('.folio-unit-label')
+    expect(visibleLabel?.textContent).not.toBe(longLabel)
+    expect(visibleLabel?.textContent).toMatch(/…$/)
+    expect(visibleLabel?.textContent?.length ?? 0).toBeLessThan(longLabel.length)
+    expect(rects(container)[0]).toHaveAttribute(
+      'aria-label',
+      `${longLabel}: 7 pts`,
+    )
   })
 
   it('uses String as the default value format', () => {
@@ -182,6 +228,66 @@ describe('UnitMatrix', () => {
     expect(onSelect).toHaveBeenCalledTimes(1)
     await user.keyboard(' ')
     expect(onSelect).toHaveBeenCalledTimes(2)
+  })
+
+  it('supports roving tabindex and arrow-key grid navigation', () => {
+    const gridItems: UnitMatrixItem[] = Array.from({ length: 6 }, (_, index) => ({
+      id: `item-${index}`,
+      label: `Item ${index}`,
+      value: (index + 1) * 10,
+    }))
+    const { container } = render(
+      <UnitMatrix
+        items={gridItems}
+        valueFormat={(value) => `${value}%`}
+      />,
+    )
+    const rendered = rects(container)
+    expect(rendered.map((rect) => rect.getAttribute('tabindex'))).toEqual([
+      '0',
+      '-1',
+      '-1',
+      '-1',
+      '-1',
+      '-1',
+    ])
+
+    rendered[0].focus()
+    expect(announceMock).toHaveBeenLastCalledWith('Item 0: 10%')
+
+    announceMock.mockClear()
+    fireEvent.keyDown(rendered[0], { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(rendered[1])
+    expect(rendered[1]).toHaveAttribute('tabindex', '0')
+    expect(rendered[0]).toHaveAttribute('tabindex', '-1')
+    expect(announceMock).toHaveBeenLastCalledWith('Item 1: 20%')
+
+    fireEvent.keyDown(rendered[1], { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(rendered[5])
+    expect(rendered[5]).toHaveAttribute('tabindex', '0')
+    expect(announceMock).toHaveBeenLastCalledWith('Item 5: 60%')
+
+    fireEvent.keyDown(rendered[5], { key: 'ArrowUp' })
+    expect(document.activeElement).toBe(rendered[1])
+
+    fireEvent.keyDown(rendered[1], { key: 'End' })
+    expect(document.activeElement).toBe(rendered[5])
+    fireEvent.keyDown(rendered[5], { key: 'Home' })
+    expect(document.activeElement).toBe(rendered[0])
+
+    fireEvent.keyDown(rendered[0], { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(rendered[0])
+    fireEvent.keyDown(rendered[0], { key: 'ArrowUp' })
+    expect(document.activeElement).toBe(rendered[0])
+  })
+
+  it('keeps a single tab stop after filtering groups', () => {
+    const { container } = render(<UnitMatrix items={items} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Region' }))
+    const rendered = rects(container)
+    expect(rendered).toHaveLength(2)
+    expect(rendered[0]).toHaveAttribute('tabindex', '0')
+    expect(rendered[1]).toHaveAttribute('tabindex', '-1')
   })
 
   it('shows an empty state when there are no items', () => {

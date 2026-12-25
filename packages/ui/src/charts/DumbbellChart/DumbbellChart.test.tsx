@@ -33,6 +33,7 @@ describe('DumbbellChart', () => {
 
     const svg = screen.getByRole('img', { name: 'Latest vs baseline' })
     expect(svg).toHaveClass('folio-dumbbell')
+    expect(svg).toHaveAttribute('tabindex', '0')
     expect(svg).toHaveAttribute('viewBox')
 
     const latest = screen.getByRole('button', { name: 'By Latest' })

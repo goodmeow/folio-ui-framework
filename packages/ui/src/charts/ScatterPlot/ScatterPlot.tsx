@@ -145,7 +145,6 @@ export function ScatterPlot({
   const handleMinYChange = (value: number) => {
     const next = Number.isFinite(value) ? value : yMin
     setMinY(next)
-    announce(`Minimum Y: ${next}`)
   }
 
   const moveFrom = (point: ScatterPoint, key: string) => {
@@ -400,7 +399,7 @@ export function ScatterPlot({
         </g>
       </svg>
       )}
-      <div className="folio-scatter-stats" aria-live="polite">
+      <div className="folio-scatter-stats">
         <span>Slope: {formatStat(ols?.slope)}</span>
         <span>Intercept: {formatStat(ols?.intercept)}</span>
         <span>R²: {formatStat(ols?.r2)}</span>

@@ -116,13 +116,16 @@ describe('ScrollLineChart', () => {
 
     const detail = container.querySelector('.folio-milestone-detail')
     expect(detail).toHaveTextContent('Launch detail')
+    expect(detail).not.toHaveAttribute('aria-live')
 
+    announceMock.mockClear()
     await user.click(buttons[1])
     expect(buttons[0]).toHaveAttribute('aria-pressed', 'false')
     expect(buttons[1]).toHaveAttribute('aria-pressed', 'true')
     expect(container.querySelector('.folio-milestone-detail')).toHaveTextContent(
       'Scale detail',
     )
+    expect(announceMock).toHaveBeenCalledTimes(1)
     expect(announceMock).toHaveBeenCalledWith(expect.stringContaining('Scale'))
     expectNoNonFinite(container)
   })
@@ -134,7 +137,9 @@ describe('ScrollLineChart', () => {
     const buttons = milestoneButtons(container)
     buttons[0].focus()
 
+    announceMock.mockClear()
     fireEvent.keyDown(buttons[0], { key: 'ArrowRight' })
+    expect(announceMock).toHaveBeenCalledTimes(1)
     expect(document.activeElement).toBe(buttons[1])
     expect(buttons[1]).toHaveAttribute('aria-pressed', 'true')
     expect(buttons[0]).toHaveAttribute('aria-pressed', 'false')

@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { announce } from '../../utils/announce'
 import { useChartWidth } from '../useChartWidth'
 
@@ -17,8 +17,8 @@ export interface UnitMatrixProps {
   onSelect?: (item: UnitMatrixItem) => void
 }
 
-const CELL_WIDTH = 56
-const CELL_HEIGHT = 40
+const CELL_WIDTH = 120
+const CELL_HEIGHT = 56
 const GAP = 8
 const PAD = 8
 const MAX_COLUMNS = 4
@@ -39,6 +39,12 @@ function deriveGroups(
   return seen
 }
 
+function truncateText(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text
+  if (maxChars <= 1) return '…'
+  return `${text.slice(0, maxChars - 1)}…`
+}
+
 export function UnitMatrix({
   items,
   groups,
@@ -47,6 +53,8 @@ export function UnitMatrix({
   onSelect,
 }: UnitMatrixProps) {
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null)
+  const [rawActiveIndex, setRawActiveIndex] = useState(0)
+  const rectRefs = useRef<Array<SVGRectElement | null>>([])
   const format = (value: number) => (valueFormat ?? String)(safeValue(value))
   const groupList = deriveGroups(items, groups)
   const activeGroup =
@@ -57,20 +65,19 @@ export function UnitMatrix({
     activeGroup === null
       ? items
       : items.filter((item) => item.group === activeGroup)
+  const activeIndex =
+    visible.length === 0
+      ? -1
+      : Math.min(Math.max(rawActiveIndex, 0), visible.length - 1)
+
+  const chooseGroup = (group: string | null) => {
+    setSelectedGroup(group)
+    setRawActiveIndex(0)
+  }
 
   const activate = (item: UnitMatrixItem) => {
     onSelect?.(item)
     announce(`${item.label}: ${format(item.value)}`)
-  }
-
-  const handleKeyDown = (
-    event: KeyboardEvent<SVGRectElement>,
-    item: UnitMatrixItem,
-  ) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      activate(item)
-    }
   }
 
   const columns = Math.max(1, Math.min(MAX_COLUMNS, visible.length))
@@ -83,6 +90,60 @@ export function UnitMatrix({
     (viewWidth - PAD * 2 - (columns - 1) * GAP) / columns,
   )
   const height = PAD * 2 + rows * CELL_HEIGHT + (rows - 1) * GAP
+  const maxChars = Math.max(4, Math.floor((cellWidth - 16) / 6.3))
+  const maxAbs = visible.reduce(
+    (current, item) => Math.max(current, Math.abs(safeValue(item.value))),
+    0,
+  )
+  const levelFor = (value: number) => {
+    const magnitude = Math.abs(safeValue(value))
+    if (magnitude <= 0 || maxAbs <= 0) return 0
+    return Math.min(4, Math.floor((magnitude / maxAbs) * 4))
+  }
+
+  const handleKeyDown = (
+    event: KeyboardEvent<SVGRectElement>,
+    index: number,
+  ) => {
+    const item = visible[index]
+    if (!item) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      activate(item)
+      return
+    }
+    const column = index % columns
+    const row = Math.floor(index / columns)
+    let next = index
+    switch (event.key) {
+      case 'ArrowLeft':
+        if (column > 0) next = index - 1
+        break
+      case 'ArrowRight':
+        if (column < columns - 1 && index + 1 < visible.length) {
+          next = index + 1
+        }
+        break
+      case 'ArrowUp':
+        if (row > 0) next = index - columns
+        break
+      case 'ArrowDown':
+        if (index + columns < visible.length) next = index + columns
+        break
+      case 'Home':
+        next = 0
+        break
+      case 'End':
+        next = visible.length - 1
+        break
+      default:
+        return
+    }
+    event.preventDefault()
+    if (next === index) return
+    setRawActiveIndex(next)
+    rectRefs.current[next]?.focus()
+  }
 
   return (
     <div className="folio-unit-matrix-chart" ref={containerRef}>
@@ -96,7 +157,7 @@ export function UnitMatrix({
             type="button"
             className="folio-seg-btn"
             aria-pressed={activeGroup === null}
-            onClick={() => setSelectedGroup(null)}
+            onClick={() => chooseGroup(null)}
           >
             All
           </button>
@@ -106,7 +167,7 @@ export function UnitMatrix({
               type="button"
               className="folio-seg-btn"
               aria-pressed={activeGroup === group}
-              onClick={() => setSelectedGroup(group)}
+              onClick={() => chooseGroup(group)}
             >
               {group}
             </button>
@@ -127,23 +188,54 @@ export function UnitMatrix({
             const row = Math.floor(index / columns)
             const x = PAD + column * (cellWidth + GAP)
             const y = PAD + row * (CELL_HEIGHT + GAP)
+            const label = `${item.label}: ${format(item.value)}`
+            const valueText = format(item.value)
+            const level = levelFor(item.value)
             return (
-              <rect
+              <g
                 key={item.id}
-                className="folio-unit-rect"
-                x={x}
-                y={y}
-                width={cellWidth}
-                height={CELL_HEIGHT}
-                tabIndex={0}
-                role="button"
-                aria-label={`${item.label}: ${format(item.value)}`}
-                onFocus={() => announce(`${item.label}: ${format(item.value)}`)}
-                onClick={() => activate(item)}
-                onKeyDown={(event) => handleKeyDown(event, item)}
+                className={`folio-unit-cell folio-unit-cell--level-${level}`}
               >
-                <title>{format(item.value)}</title>
-              </rect>
+                <rect
+                  ref={(element) => {
+                    rectRefs.current[index] = element
+                  }}
+                  className="folio-unit-rect"
+                  x={x}
+                  y={y}
+                  width={cellWidth}
+                  height={CELL_HEIGHT}
+                  tabIndex={index === activeIndex ? 0 : -1}
+                  role="button"
+                  aria-label={label}
+                  onFocus={() => {
+                    setRawActiveIndex(index)
+                    announce(label)
+                  }}
+                  onClick={() => activate(item)}
+                  onKeyDown={(event) => handleKeyDown(event, index)}
+                >
+                  <title>{valueText}</title>
+                </rect>
+                <text
+                  className="folio-unit-label"
+                  x={x + 8}
+                  y={y + 22}
+                  pointerEvents="none"
+                  aria-hidden="true"
+                >
+                  {truncateText(item.label, maxChars)}
+                </text>
+                <text
+                  className="folio-unit-value"
+                  x={x + 8}
+                  y={y + 43}
+                  pointerEvents="none"
+                  aria-hidden="true"
+                >
+                  {truncateText(valueText, maxChars)}
+                </text>
+              </g>
             )
           })}
         </svg>
