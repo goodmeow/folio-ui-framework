@@ -19,6 +19,15 @@ describe('repository hygiene and versioning', () => {
     expect(read('CHANGELOG.md')).toContain(`## [${version}]`)
   })
 
+  it('declares the GPL-3.0-only project license consistently', () => {
+    expect(JSON.parse(read('package.json')).license).toBe('GPL-3.0-only')
+    expect(JSON.parse(read('packages/folio-ui-framework/package.json')).license).toBe('GPL-3.0-only')
+    expect(JSON.parse(read('apps/docs/package.json')).license).toBe('GPL-3.0-only')
+    const license = read('LICENSE')
+    expect(license).toContain('GNU GENERAL PUBLIC LICENSE')
+    expect(license).toContain('Version 3, 29 June 2007')
+  })
+
   it('ignores build output, dependencies, env files, and local scratch', () => {
     const ignore = read('.gitignore')
     for (const pattern of ['node_modules/', 'dist/', 'coverage/', '.superpowers/', '.env', '*.log', '*.tgz']) {

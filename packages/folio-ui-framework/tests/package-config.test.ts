@@ -66,9 +66,9 @@ describe('package configuration', () => {
 
   it('ships dist, README, and third-party notices in the package', () => {
     expect(packageJson.files).toEqual(
-      expect.arrayContaining(['dist', 'README.md', 'THIRD_PARTY_NOTICES.md']),
+      expect.arrayContaining(['dist', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']),
     )
-    for (const file of ['README.md', 'THIRD_PARTY_NOTICES.md']) {
+    for (const file of ['README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
       expect(existsSync(resolve(packageRoot, file)), file).toBe(true)
     }
 

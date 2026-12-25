@@ -140,6 +140,11 @@ stay in sync, and each release gets a `## [<version>]` entry in
 [`CHANGELOG.md`](./CHANGELOG.md). Use `npm run version:bump -- <semver>`,
 update the changelog, then run `npm run version:check`.
 
+## License
+
+This project is licensed under the **GNU General Public License v3.0**
+(`GPL-3.0-only`). See [`LICENSE`](./LICENSE) for the full license text.
+
 ## Attribution
 
 Folio's design system and visual language are adapted from the Google AI

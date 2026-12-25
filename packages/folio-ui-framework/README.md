@@ -130,6 +130,11 @@ npm run verify:build # exports map, CSS contents, runtime import, package files
 The workspace docs/playground builds from the repository root with
 `npm run docs:build`.
 
+## License
+
+This package is licensed under the **GNU General Public License v3.0**
+(`GPL-3.0-only`). See [`LICENSE`](./LICENSE) for the full license text.
+
 ## Attribution
 
 Folio's design system and visual language are adapted from the Google AI

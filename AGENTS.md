@@ -94,6 +94,9 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
 
 ## Versioning & Release
 
+- License: `GPL-3.0-only` (see `LICENSE`); keep `"license": "GPL-3.0-only"` in
+  workspace `package.json` manifests and preserve the Google AI Studio
+  attribution in `THIRD_PARTY_NOTICES.md`.
 - `VERSION` is the source of truth (`MAJOR.MINOR.PATCH`, SemVer). Root,
   library, and docs `package.json` versions, plus `package-lock.json`
   workspace entries, stay in sync.
