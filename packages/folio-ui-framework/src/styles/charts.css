@@ -55,3 +55,247 @@
   width: 100%;
   overflow-x: auto;
 }
+
+/* Core chart archetypes */
+
+.folio-chart-empty {
+  margin: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.folio-unit-matrix-chart,
+.folio-stacked-chart,
+.folio-dumbbell-chart,
+.folio-rot-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.folio-unit-matrix {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+.folio-unit-rect {
+  fill: var(--violet);
+  stroke: var(--paper);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill var(--d-1) var(--ease-std);
+}
+
+.folio-unit-rect:hover {
+  fill: var(--violet-ink);
+}
+
+.folio-unit-rect:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.folio-stacked-bar {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--ink);
+  background: var(--neutral-data);
+  box-sizing: border-box;
+}
+
+.folio-stacked-seg {
+  transition: opacity var(--d-1) var(--ease-std);
+}
+
+.folio-stacked-seg:hover,
+.folio-stacked-seg:focus-visible {
+  opacity: 0.78;
+}
+
+.folio-stacked-seg:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.folio-series-a {
+  --series-color: var(--violet);
+  fill: var(--violet);
+}
+
+.folio-series-b {
+  --series-color: var(--vermilion);
+  fill: var(--vermilion);
+}
+
+.folio-series-c {
+  --series-color: var(--magenta);
+  fill: var(--magenta);
+}
+
+.folio-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.folio-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 2px var(--s-2);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  line-height: 1.45;
+}
+
+.folio-legend-chip::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--series-color, var(--neutral-data));
+}
+
+.folio-dumbbell {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+.folio-dumbbell-row {
+  transition: transform var(--d-2) var(--ease-in-out);
+}
+
+.folio-dumbbell-label {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+}
+
+.folio-dumbbell-value {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+}
+
+.folio-dumbbell-baseline {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.folio-dumbbell-latest {
+  fill: var(--violet);
+}
+
+.folio-dumbbell-line {
+  stroke-width: 2;
+}
+
+.folio-dumbbell-line--up {
+  stroke: var(--violet);
+}
+
+.folio-dumbbell-line--down {
+  stroke: var(--vermilion);
+}
+
+.folio-rot-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+  height: 320px;
+  padding-top: var(--s-6);
+  border-bottom: 1.5px solid var(--ink);
+  box-sizing: border-box;
+}
+
+.folio-rot-bar {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--violet);
+  color: var(--on-violet);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: height var(--d-3) var(--ease-in-out);
+}
+
+.folio-rot-bar--a {
+  background: var(--violet);
+  color: var(--on-violet);
+}
+
+.folio-rot-bar--b {
+  background: var(--vermilion);
+  color: var(--on-vermilion);
+}
+
+.folio-rot-bar--c {
+  background: var(--magenta);
+  color: var(--on-magenta);
+}
+
+.folio-rot-bar:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
+.folio-rot-numeral {
+  position: absolute;
+  top: var(--s-2);
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  transform-origin: center;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.folio-rot-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 55% 0);
+  pointer-events: none;
+}
+
+.folio-rot-clip .folio-rot-numeral {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-unit-rect,
+  .folio-stacked-seg,
+  .folio-dumbbell-row,
+  .folio-rot-bar {
+    transition: none;
+  }
+}

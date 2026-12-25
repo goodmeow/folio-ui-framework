@@ -102,6 +102,30 @@ export type {
   ChartFigureProps,
 } from './charts/ChartFigure'
 
+export { UnitMatrix } from './charts/UnitMatrix/UnitMatrix'
+export type {
+  UnitMatrixItem,
+  UnitMatrixProps,
+} from './charts/UnitMatrix/UnitMatrix'
+
+export { StackedBarChart } from './charts/StackedBarChart/StackedBarChart'
+export type {
+  StackedBarChartProps,
+  StackedBarSegment,
+} from './charts/StackedBarChart/StackedBarChart'
+
+export { DumbbellChart } from './charts/DumbbellChart/DumbbellChart'
+export type {
+  DumbbellChartProps,
+  DumbbellRow,
+} from './charts/DumbbellChart/DumbbellChart'
+
+export { RotatedBarsStage } from './charts/RotatedBarsStage/RotatedBarsStage'
+export type {
+  RotatedBarItem,
+  RotatedBarsStageProps,
+} from './charts/RotatedBarsStage/RotatedBarsStage'
+
 export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
 export type { CsvColumn } from './utils/csv'
 
