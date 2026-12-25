@@ -294,3 +294,282 @@
     transition: none;
   }
 }
+
+/* Matrix and part-to-whole archetypes */
+
+.folio-heatmap-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.folio-heatmap-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+}
+
+.folio-heatmap-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 320px;
+  margin: 0;
+  accent-color: var(--violet);
+}
+
+.folio-heatmap-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.folio-heatmap {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+}
+
+.folio-heat-corner {
+  background: var(--paper);
+  border: 0;
+}
+
+.folio-heat-col-head {
+  padding: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-align: left;
+}
+
+.folio-heat-sort {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: var(--s-1) var(--s-2);
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folio-heat-sort:hover {
+  background: var(--paper-raised);
+}
+
+.folio-heat-sort:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
+.folio-heat-row-head {
+  padding: var(--s-1) var(--s-2);
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.folio-heat-cell {
+  min-width: 44px;
+  height: 36px;
+  padding: var(--s-1) var(--s-2);
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  vertical-align: middle;
+  transition:
+    background-color var(--d-1) var(--ease-std),
+    color var(--d-1) var(--ease-std);
+}
+
+.folio-heat-cell:focus-visible {
+  outline: 2px solid var(--violet-ink);
+  outline-offset: 2px;
+}
+
+.folio-heat-cell--empty {
+  background: var(--paper-raised);
+  color: var(--ink-3);
+}
+
+.folio-heat-bin-0 {
+  background: var(--violet-100);
+  color: var(--ink);
+}
+
+.folio-heat-bin-1 {
+  background: var(--violet-200);
+  color: var(--ink);
+}
+
+.folio-heat-bin-2 {
+  background: var(--violet-300);
+  color: var(--ink);
+}
+
+.folio-heat-bin-3 {
+  background: var(--violet-400);
+  color: var(--ink);
+}
+
+.folio-heat-bin-4 {
+  background: var(--violet-500);
+  color: var(--white);
+}
+
+.folio-heat-bin-5 {
+  background: var(--violet-600);
+  color: var(--white);
+}
+
+.folio-heat-bin-dark {
+  color: var(--white);
+}
+
+.folio-heat-muted {
+  background: var(--neutral-data);
+  color: var(--ink-2);
+}
+
+.folio-waffle-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.folio-waffle {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  background: var(--paper);
+}
+
+.folio-waffle-cell {
+  stroke-width: 1;
+  transition: opacity var(--d-1) var(--ease-std);
+}
+
+.folio-waffle-cell--filled {
+  fill: var(--violet);
+  stroke: var(--violet);
+}
+
+.folio-waffle-cell--hatched {
+  stroke: var(--violet);
+}
+
+.folio-waffle-cell--empty {
+  fill: var(--paper);
+  stroke: var(--rule);
+}
+
+.folio-waffle-hatch-line {
+  stroke: var(--violet);
+  stroke-width: 1.5;
+}
+
+.folio-waffle-hatch-bg {
+  fill: var(--paper);
+}
+
+.folio-likert-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.folio-likert-sort {
+  align-self: flex-start;
+}
+
+.folio-likert-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.folio-likert-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 180px) 1fr;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-label);
+}
+
+.folio-likert-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.folio-likert-track {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.folio-likert-seg {
+  flex: 0 0 auto;
+  height: 100%;
+  transition: opacity var(--d-1) var(--ease-std);
+}
+
+.folio-likert-seg--sd {
+  background: var(--vermilion);
+}
+
+.folio-likert-seg--d {
+  background: var(--vermilion-tint);
+}
+
+.folio-likert-seg--n {
+  background: var(--neutral-data);
+}
+
+.folio-likert-seg--a {
+  background: var(--violet-tint);
+}
+
+.folio-likert-seg--sa {
+  background: var(--violet);
+}
+
+@media (max-width: 767px) {
+  .folio-heatmap th:first-child,
+  .folio-heatmap tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-heat-cell,
+  .folio-waffle-cell,
+  .folio-likert-seg {
+    transition: none;
+  }
+}

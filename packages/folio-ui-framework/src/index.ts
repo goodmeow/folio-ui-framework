@@ -126,6 +126,18 @@ export type {
   RotatedBarsStageProps,
 } from './charts/RotatedBarsStage/RotatedBarsStage'
 
+export { Heatmap } from './charts/Heatmap/Heatmap'
+export type { HeatmapProps } from './charts/Heatmap/Heatmap'
+
+export { WaffleLattice } from './charts/WaffleLattice/WaffleLattice'
+export type { WaffleLatticeProps } from './charts/WaffleLattice/WaffleLattice'
+
+export { LikertBars } from './charts/LikertBars/LikertBars'
+export type {
+  LikertBarsProps,
+  LikertRow,
+} from './charts/LikertBars/LikertBars'
+
 export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
 export type { CsvColumn } from './utils/csv'
 
