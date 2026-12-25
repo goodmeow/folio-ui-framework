@@ -23,7 +23,7 @@ const writeJson = (path, value) => {
 
 for (const path of [
   'package.json',
-  'packages/folio-ui-framework/package.json',
+  'packages/ui/package.json',
   'apps/docs/package.json',
 ]) {
   const pkg = readJson(path)
@@ -38,8 +38,8 @@ const lock = readJson('package-lock.json')
 if (!lock.packages) lock.packages = {}
 if (!lock.packages['']) lock.packages[''] = {}
 lock.packages[''].version = next
-if (lock.packages['packages/folio-ui-framework']) {
-  lock.packages['packages/folio-ui-framework'].version = next
+if (lock.packages['packages/ui']) {
+  lock.packages['packages/ui'].version = next
 }
 if (lock.packages['apps/docs']) {
   lock.packages['apps/docs'].version = next

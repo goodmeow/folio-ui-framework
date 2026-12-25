@@ -43,14 +43,14 @@ This is **Plan 1 of 7** covering Milestone 1 (Foundation) of the spec. Later pla
 - Create: `package.json`
 - Create: `.gitignore`
 - Create: `tsconfig.base.json`
-- Create: `packages/folio-ui-framework/package.json`
-- Create: `packages/folio-ui-framework/tsconfig.json`
-- Create: `packages/folio-ui-framework/vitest.config.ts`
-- Create: `packages/folio-ui-framework/tests/setup.ts`
-- Create: `packages/folio-ui-framework/src/utils/contrast.ts`
-- Create: `packages/folio-ui-framework/src/styles/tokens.css`
-- Test: `packages/folio-ui-framework/src/utils/contrast.test.ts`
-- Test: `packages/folio-ui-framework/tests/tokens-contrast.test.ts`
+- Create: `packages/ui/package.json`
+- Create: `packages/ui/tsconfig.json`
+- Create: `packages/ui/vitest.config.ts`
+- Create: `packages/ui/tests/setup.ts`
+- Create: `packages/ui/src/utils/contrast.ts`
+- Create: `packages/ui/src/styles/tokens.css`
+- Test: `packages/ui/src/utils/contrast.test.ts`
+- Test: `packages/ui/tests/tokens-contrast.test.ts`
 
 **Interfaces:**
 - Produces: workspace scripts `npm test -w folio-ui-framework`, `npm run typecheck -w folio-ui-framework`.
@@ -98,7 +98,7 @@ Create `tsconfig.base.json`:
 }
 ```
 
-Create `packages/folio-ui-framework/package.json`:
+Create `packages/ui/package.json`:
 
 ```json
 {
@@ -142,7 +142,7 @@ Create `packages/folio-ui-framework/package.json`:
 }
 ```
 
-Create `packages/folio-ui-framework/tsconfig.json` extending `../../tsconfig.base.json` with `"include": ["src", "tests", "vitest.config.ts"]` and `"types": ["vitest/globals", "@testing-library/jest-dom"]`.
+Create `packages/ui/tsconfig.json` extending `../../tsconfig.base.json` with `"include": ["src", "tests", "vitest.config.ts"]` and `"types": ["vitest/globals", "@testing-library/jest-dom"]`.
 
 Create `vitest.config.ts` using `defineConfig` from `vitest/config`, plugin `react()` from `@vitejs/plugin-react`, `test: { environment: 'jsdom', globals: true, setupFiles: ['./tests/setup.ts'] }`.
 
@@ -292,7 +292,7 @@ Expected: PASS.
 - [ ] **Step 8: Commit**
 
 ```bash
-git add -- package.json .gitignore tsconfig.base.json package-lock.json packages/folio-ui-framework/package.json packages/folio-ui-framework/tsconfig.json packages/folio-ui-framework/vitest.config.ts packages/folio-ui-framework/tests/setup.ts packages/folio-ui-framework/tests/tokens-contrast.test.ts packages/folio-ui-framework/src/utils/contrast.ts packages/folio-ui-framework/src/utils/contrast.test.ts packages/folio-ui-framework/src/styles/tokens.css
+git add -- package.json .gitignore tsconfig.base.json package-lock.json packages/ui/package.json packages/ui/tsconfig.json packages/ui/vitest.config.ts packages/ui/tests/setup.ts packages/ui/tests/tokens-contrast.test.ts packages/ui/src/utils/contrast.ts packages/ui/src/utils/contrast.test.ts packages/ui/src/styles/tokens.css
 git commit -m "chore(foundation): scaffold workspace, contrast math, and Folio tokens"
 ```
 
@@ -301,12 +301,12 @@ git commit -m "chore(foundation): scaffold workspace, contrast math, and Folio t
 ### Task 2: Theme Registry, `applyTheme`, and Zero-FOUC Script
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/theme/themes.ts`
-- Create: `packages/folio-ui-framework/src/theme/theme.ts`
-- Create: `packages/folio-ui-framework/src/theme/init.ts`
-- Test: `packages/folio-ui-framework/src/theme/themes.test.ts`
-- Test: `packages/folio-ui-framework/src/theme/theme.test.ts`
-- Test: `packages/folio-ui-framework/src/theme/init.test.ts`
+- Create: `packages/ui/src/theme/themes.ts`
+- Create: `packages/ui/src/theme/theme.ts`
+- Create: `packages/ui/src/theme/init.ts`
+- Test: `packages/ui/src/theme/themes.test.ts`
+- Test: `packages/ui/src/theme/theme.test.ts`
+- Test: `packages/ui/src/theme/init.test.ts`
 
 **Interfaces:**
 - Produces: `FOLIO_THEME_IDS`, `FolioThemeId`, `FolioTheme`, `FOLIO_THEMES`, `FOLIO_THEME_STORAGE_KEY = 'folio-theme'`, `DEFAULT_FOLIO_THEME = 'lavender-press'`, `DARK_FOLIO_THEME = 'night-edition'`, `isFolioThemeId(value: unknown): value is FolioThemeId`.
@@ -426,7 +426,7 @@ Run tests → PASS.
 - [ ] **Step 7: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/theme/themes.ts packages/folio-ui-framework/src/theme/theme.ts packages/folio-ui-framework/src/theme/init.ts packages/folio-ui-framework/src/theme/themes.test.ts packages/folio-ui-framework/src/theme/theme.test.ts packages/folio-ui-framework/src/theme/init.test.ts
+git add -- packages/ui/src/theme/themes.ts packages/ui/src/theme/theme.ts packages/ui/src/theme/init.ts packages/ui/src/theme/themes.test.ts packages/ui/src/theme/theme.test.ts packages/ui/src/theme/init.test.ts
 git commit -m "feat(theme): add Folio theme registry, runtime, and zero-FOUC script"
 ```
 
@@ -435,9 +435,9 @@ git commit -m "feat(theme): add Folio theme registry, runtime, and zero-FOUC scr
 ### Task 3: `ThemeProvider` and `useTheme`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/theme/ThemeProvider.tsx`
-- Create: `packages/folio-ui-framework/src/theme/useTheme.ts`
-- Test: `packages/folio-ui-framework/src/theme/ThemeProvider.test.tsx`
+- Create: `packages/ui/src/theme/ThemeProvider.tsx`
+- Create: `packages/ui/src/theme/useTheme.ts`
+- Test: `packages/ui/src/theme/ThemeProvider.test.tsx`
 
 **Interfaces:**
 - Consumes: `FOLIO_THEMES`, `FolioThemeId`, `resolveInitialTheme`, `applyTheme`, `FOLIO_THEME_STORAGE_KEY`.
@@ -466,7 +466,7 @@ Run test → PASS.
 - [ ] **Step 3: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/theme/ThemeProvider.tsx packages/folio-ui-framework/src/theme/useTheme.ts packages/folio-ui-framework/src/theme/ThemeProvider.test.tsx
+git add -- packages/ui/src/theme/ThemeProvider.tsx packages/ui/src/theme/useTheme.ts packages/ui/src/theme/ThemeProvider.test.tsx
 git commit -m "feat(theme): add ThemeProvider and useTheme"
 ```
 
@@ -475,13 +475,13 @@ git commit -m "feat(theme): add ThemeProvider and useTheme"
 ### Task 4: Layout Primitives, `cx`, and Styles
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/utils/cx.ts`
-- Create: `packages/folio-ui-framework/src/utils/cx.test.ts`
-- Create: `packages/folio-ui-framework/src/components/Layout/Layout.tsx`
-- Create: `packages/folio-ui-framework/src/components/Layout/Layout.test.tsx`
-- Create: `packages/folio-ui-framework/src/styles/components.css`
-- Create: `packages/folio-ui-framework/src/styles/base.css`
-- Test: `packages/folio-ui-framework/tests/styles.test.ts`
+- Create: `packages/ui/src/utils/cx.ts`
+- Create: `packages/ui/src/utils/cx.test.ts`
+- Create: `packages/ui/src/components/Layout/Layout.tsx`
+- Create: `packages/ui/src/components/Layout/Layout.test.tsx`
+- Create: `packages/ui/src/styles/components.css`
+- Create: `packages/ui/src/styles/base.css`
+- Test: `packages/ui/tests/styles.test.ts`
 
 **Interfaces:**
 - Produces `cx(...parts: Array<string | false | null | undefined>): string`.
@@ -527,7 +527,7 @@ Run tests → PASS.
 - [ ] **Step 4: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/utils/cx.ts packages/folio-ui-framework/src/utils/cx.test.ts packages/folio-ui-framework/src/components/Layout/Layout.tsx packages/folio-ui-framework/src/components/Layout/Layout.test.tsx packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/src/styles/base.css packages/folio-ui-framework/tests/styles.test.ts
+git add -- packages/ui/src/utils/cx.ts packages/ui/src/utils/cx.test.ts packages/ui/src/components/Layout/Layout.tsx packages/ui/src/components/Layout/Layout.test.tsx packages/ui/src/styles/components.css packages/ui/src/styles/base.css packages/ui/tests/styles.test.ts
 git commit -m "feat(layout): add Folio layout primitives, cx helper, and base styles"
 ```
 
@@ -536,14 +536,14 @@ git commit -m "feat(layout): add Folio layout primitives, cx helper, and base st
 ### Task 5: Hooks (`useReveal`, `useCountUp`, `useScrollProgress`) and Public Exports
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/hooks/useReveal.ts`
-- Create: `packages/folio-ui-framework/src/hooks/useCountUp.ts`
-- Create: `packages/folio-ui-framework/src/hooks/useScrollProgress.ts`
-- Test: `packages/folio-ui-framework/src/hooks/useReveal.test.tsx`
-- Test: `packages/folio-ui-framework/src/hooks/useCountUp.test.tsx`
-- Test: `packages/folio-ui-framework/src/hooks/useScrollProgress.test.tsx`
-- Create: `packages/folio-ui-framework/src/index.ts`
-- Test: `packages/folio-ui-framework/tests/exports.test.ts`
+- Create: `packages/ui/src/hooks/useReveal.ts`
+- Create: `packages/ui/src/hooks/useCountUp.ts`
+- Create: `packages/ui/src/hooks/useScrollProgress.ts`
+- Test: `packages/ui/src/hooks/useReveal.test.tsx`
+- Test: `packages/ui/src/hooks/useCountUp.test.tsx`
+- Test: `packages/ui/src/hooks/useScrollProgress.test.tsx`
+- Create: `packages/ui/src/index.ts`
+- Test: `packages/ui/tests/exports.test.ts`
 
 **Interfaces:**
 - Produces `useReveal<T extends HTMLElement = HTMLElement>(options?: { threshold?: number; rootMargin?: string; once?: boolean; disabled?: boolean }): { ref: RefObject<T>; revealed: boolean }` — defaults `threshold: 0.2`, `rootMargin: '0px 0px -10% 0px'`, `once: true`.
@@ -616,7 +616,7 @@ Re-export the public symbols from their modules (use explicit named exports for 
 - [ ] **Step 9: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/hooks/useReveal.ts packages/folio-ui-framework/src/hooks/useCountUp.ts packages/folio-ui-framework/src/hooks/useScrollProgress.ts packages/folio-ui-framework/src/hooks/useReveal.test.tsx packages/folio-ui-framework/src/hooks/useCountUp.test.tsx packages/folio-ui-framework/src/hooks/useScrollProgress.test.tsx packages/folio-ui-framework/src/index.ts packages/folio-ui-framework/tests/exports.test.ts
+git add -- packages/ui/src/hooks/useReveal.ts packages/ui/src/hooks/useCountUp.ts packages/ui/src/hooks/useScrollProgress.ts packages/ui/src/hooks/useReveal.test.tsx packages/ui/src/hooks/useCountUp.test.tsx packages/ui/src/hooks/useScrollProgress.test.tsx packages/ui/src/index.ts packages/ui/tests/exports.test.ts
 git commit -m "feat(hooks): add reveal, count-up, scroll progress hooks and public exports"
 ```
 

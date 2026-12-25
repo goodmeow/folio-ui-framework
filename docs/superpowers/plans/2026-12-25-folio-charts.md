@@ -8,7 +8,7 @@
 
 **Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), no charting library.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/ui/src/styles/tokens.css`
 
 Builds on Plans 1–3 in the repository root.
 
@@ -34,13 +34,13 @@ Builds on Plans 1–3 in the repository root.
 ### Task 1: `chart-math` and `ChartFigure`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/charts/chart-math.ts`
-- Create: `packages/folio-ui-framework/src/charts/chart-math.test.ts`
-- Create: `packages/folio-ui-framework/src/charts/ChartFigure.tsx`
-- Create: `packages/folio-ui-framework/src/charts/ChartFigure.test.tsx`
-- Create: `packages/folio-ui-framework/src/styles/charts.css`
-- Test: `packages/folio-ui-framework/tests/chart-figure-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/charts/chart-math.ts`
+- Create: `packages/ui/src/charts/chart-math.test.ts`
+- Create: `packages/ui/src/charts/ChartFigure.tsx`
+- Create: `packages/ui/src/charts/ChartFigure.test.tsx`
+- Create: `packages/ui/src/styles/charts.css`
+- Test: `packages/ui/tests/chart-figure-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Produces in `chart-math.ts`:
@@ -76,7 +76,7 @@ export interface ChartFigureProps {
 - [ ] **Step 5: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/charts/chart-math.ts packages/folio-ui-framework/src/charts/chart-math.test.ts packages/folio-ui-framework/src/charts/ChartFigure.tsx packages/folio-ui-framework/src/charts/ChartFigure.test.tsx packages/folio-ui-framework/src/styles/charts.css packages/folio-ui-framework/tests/chart-figure-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/charts/chart-math.ts packages/ui/src/charts/chart-math.test.ts packages/ui/src/charts/ChartFigure.tsx packages/ui/src/charts/ChartFigure.test.tsx packages/ui/src/styles/charts.css packages/ui/tests/chart-figure-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(charts): add chart math and accessible ChartFigure"
 ```
 
@@ -85,13 +85,13 @@ git commit -m "feat(charts): add chart math and accessible ChartFigure"
 ### Task 2: Core Charts — `UnitMatrix`, `StackedBarChart`, `DumbbellChart`, `RotatedBarsStage`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/charts/UnitMatrix/UnitMatrix.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/StackedBarChart/StackedBarChart.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/DumbbellChart/DumbbellChart.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/RotatedBarsStage/RotatedBarsStage.tsx` + `.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/charts.css`
-- Test: `packages/folio-ui-framework/tests/core-chart-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/charts/UnitMatrix/UnitMatrix.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/StackedBarChart/StackedBarChart.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/DumbbellChart/DumbbellChart.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/RotatedBarsStage/RotatedBarsStage.tsx` + `.test.tsx`
+- Modify: `packages/ui/src/styles/charts.css`
+- Test: `packages/ui/tests/core-chart-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - `UnitMatrix`: `{ items: readonly { id: string; label: string; value: number; group?: string }[]; groups?: readonly string[]; title?: string; valueFormat?: (value: number) => string; onSelect?: (item: { id: string; label: string; value: number; group?: string }) => void }`; renders `svg.folio-unit-matrix` (role `img`, aria-label title) with `<rect className="folio-unit-rect" tabIndex={0} role="button" aria-label=...>` per visible item (groups filter via `Segmented`-style `.folio-seg-group` buttons: `All` + groups with `aria-pressed`; disabled state not needed), value shown in `<title>` via `valueFormat` default `String`; click/Enter/Space calls `onSelect` and `announce`; empty items show `.folio-chart-empty` text.
@@ -104,7 +104,7 @@ git commit -m "feat(charts): add chart math and accessible ChartFigure"
 - [ ] **Step 3: Run focused/full tests + typecheck → PASS; commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/charts/UnitMatrix packages/folio-ui-framework/src/charts/StackedBarChart packages/folio-ui-framework/src/charts/DumbbellChart packages/folio-ui-framework/src/charts/RotatedBarsStage packages/folio-ui-framework/src/styles/charts.css packages/folio-ui-framework/tests/core-chart-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/charts/UnitMatrix packages/ui/src/charts/StackedBarChart packages/ui/src/charts/DumbbellChart packages/ui/src/charts/RotatedBarsStage packages/ui/src/styles/charts.css packages/ui/tests/core-chart-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(charts): add core SVG chart archetypes"
 ```
 
@@ -113,12 +113,12 @@ git commit -m "feat(charts): add core SVG chart archetypes"
 ### Task 3: Matrix & Part-to-Whole — `Heatmap`, `WaffleLattice`, `LikertBars`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/charts/Heatmap/Heatmap.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/WaffleLattice/WaffleLattice.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/LikertBars/LikertBars.tsx` + `.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/charts.css`
-- Test: `packages/folio-ui-framework/tests/matrix-chart-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/charts/Heatmap/Heatmap.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/WaffleLattice/WaffleLattice.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/LikertBars/LikertBars.tsx` + `.test.tsx`
+- Modify: `packages/ui/src/styles/charts.css`
+- Test: `packages/ui/tests/matrix-chart-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - `Heatmap`: `{ rows: readonly string[]; columns: readonly string[]; values: readonly (readonly number[])[]; min?: number; max?: number; threshold?: number; onThresholdChange?: (value: number) => void; title?: string }`; renders `<table role="grid" className="folio-heatmap">` with caption/title via `aria-label`; header buttons sortable (clicking column header toggles sort by column average desc/asc, `aria-sort` on active header); cells `<td role="gridcell" tabIndex={...} className="folio-heat-cell folio-heat-bin-{0..5} ..." aria-label=...>` mapping values into 6 bins from min/max (defaults extent values; all equal → bin 0 or 3 deterministic; bin 5 adds `folio-heat-bin-dark` for white text); range input `<input type="range" min={min} max={max} value={thresholdValue} aria-label="Threshold" onChange=...>` controls threshold (controlled when `threshold` prop provided + `onThresholdChange`, else internal state); cells with value below threshold get `folio-heat-muted` (`--neutral-data`); 2D arrow-key navigation with roving tabindex (`ArrowLeft/Right/Up/Down`, `Home/End`) moving focus across grid cells; missing matrix cells render empty cell safely.
@@ -129,7 +129,7 @@ git commit -m "feat(charts): add core SVG chart archetypes"
 - [ ] **Step 2: Implement charts, CSS, exports.** Use `clamp`, finite guards, roving tabindex refs, keyboard handlers; announce selection/value changes. Run focused/full tests + typecheck → PASS; commit
 
 ```bash
-git add -- packages/folio-ui-framework/src/charts/Heatmap packages/folio-ui-framework/src/charts/WaffleLattice packages/folio-ui-framework/src/charts/LikertBars packages/folio-ui-framework/src/styles/charts.css packages/folio-ui-framework/tests/matrix-chart-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/charts/Heatmap packages/ui/src/charts/WaffleLattice packages/ui/src/charts/LikertBars packages/ui/src/styles/charts.css packages/ui/tests/matrix-chart-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(charts): add Heatmap, WaffleLattice, and LikertBars"
 ```
 
@@ -138,12 +138,12 @@ git commit -m "feat(charts): add Heatmap, WaffleLattice, and LikertBars"
 ### Task 4: Scroll & Statistical — `ScrollLineChart`, `ScrollyStackedColumns`, `ScatterPlot`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/charts/ScrollLineChart/ScrollLineChart.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/ScrollyStackedColumns/ScrollyStackedColumns.tsx` + `.test.tsx`
-- Create: `packages/folio-ui-framework/src/charts/ScatterPlot/ScatterPlot.tsx` + `.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/charts.css`
-- Test: `packages/folio-ui-framework/tests/advanced-chart-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/charts/ScrollLineChart/ScrollLineChart.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/ScrollyStackedColumns/ScrollyStackedColumns.tsx` + `.test.tsx`
+- Create: `packages/ui/src/charts/ScatterPlot/ScatterPlot.tsx` + `.test.tsx`
+- Modify: `packages/ui/src/styles/charts.css`
+- Test: `packages/ui/tests/advanced-chart-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - `ScrollLineChart`: `{ points: readonly { label: string; value: number }[]; milestones?: readonly { id: string; label: string; value: number; detail?: ReactNode }[]; title?: string }`; renders `svg.folio-scroll-line` with polyline points from `linePoints` and class `.folio-scroll-line-path` (dash offset CSS), optional accent path; milestone buttons `.folio-milestone-btn` aligned by value ratio (compress via CSS), active milestone state (first default), clicking or ArrowLeft/ArrowRight/Home/End on milestone list changes active button (`aria-pressed`) and detail panel `.folio-milestone-detail`; empty points render empty state `.folio-chart-empty` without NaN.
@@ -153,7 +153,7 @@ git commit -m "feat(charts): add Heatmap, WaffleLattice, and LikertBars"
 - [ ] **Step 2: Implement charts, CSS, exports.** Reuse `linePoints`, `olsRegression`, `clamp`, `announce`, `Segmented`/buttons; guard `Number.isFinite` on all SVG attrs; guard missing `ResizeObserver` if used (fallback static viewBox). Run focused/full tests + typecheck → PASS; commit
 
 ```bash
-git add -- packages/folio-ui-framework/src/charts/ScrollLineChart packages/folio-ui-framework/src/charts/ScrollyStackedColumns packages/folio-ui-framework/src/charts/ScatterPlot packages/folio-ui-framework/src/styles/charts.css packages/folio-ui-framework/tests/advanced-chart-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/charts/ScrollLineChart packages/ui/src/charts/ScrollyStackedColumns packages/ui/src/charts/ScatterPlot packages/ui/src/styles/charts.css packages/ui/tests/advanced-chart-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(charts): add scroll, scrollytelling, and scatter OLS charts"
 ```
 

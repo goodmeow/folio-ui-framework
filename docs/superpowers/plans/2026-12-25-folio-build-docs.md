@@ -8,7 +8,7 @@
 
 **Tech Stack:** Vite 7, React 18, TypeScript strict, Node 24, npm workspaces; existing Vitest suite.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/ui/src/styles/tokens.css`
 
 Builds on Plans 1–4 in the repository root.
 
@@ -35,13 +35,13 @@ Builds on Plans 1–4 in the repository root.
 ### Task 1: Library Build, Exports Verification, README & Notices
 
 **Files:**
-- Create: `packages/folio-ui-framework/vite.config.ts`
-- Create: `packages/folio-ui-framework/tsconfig.build.json`
-- Create: `packages/folio-ui-framework/scripts/build-css.mjs`
-- Create: `packages/folio-ui-framework/scripts/verify-build.mjs`
-- Modify: `packages/folio-ui-framework/package.json` (scripts `build`, `verify:build`, `prepack`)
+- Create: `packages/ui/vite.config.ts`
+- Create: `packages/ui/tsconfig.build.json`
+- Create: `packages/ui/scripts/build-css.mjs`
+- Create: `packages/ui/scripts/verify-build.mjs`
+- Modify: `packages/ui/package.json` (scripts `build`, `verify:build`, `prepack`)
 - Modify: `package.json` (root scripts `build`, `verify:build`, `docs:build` reserved)
-- Test: `packages/folio-ui-framework/tests/package-config.test.ts`
+- Test: `packages/ui/tests/package-config.test.ts`
 - Create: `README.md`
 - Create: `THIRD_PARTY_NOTICES.md`
 
@@ -59,7 +59,7 @@ Builds on Plans 1–4 in the repository root.
 - [ ] **Step 4: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/vite.config.ts packages/folio-ui-framework/tsconfig.build.json packages/folio-ui-framework/scripts/build-css.mjs packages/folio-ui-framework/scripts/verify-build.mjs packages/folio-ui-framework/package.json packages/folio-ui-framework/tests/package-config.test.ts package.json README.md THIRD_PARTY_NOTICES.md
+git add -- packages/ui/vite.config.ts packages/ui/tsconfig.build.json packages/ui/scripts/build-css.mjs packages/ui/scripts/verify-build.mjs packages/ui/package.json packages/ui/tests/package-config.test.ts package.json README.md THIRD_PARTY_NOTICES.md
 git commit -m "chore(packaging): build ESM library with CSS exports and verification"
 ```
 
@@ -71,7 +71,7 @@ git commit -m "chore(packaging): build ESM library with CSS exports and verifica
 - Create: `apps/docs/package.json`, `apps/docs/vite.config.ts`, `apps/docs/tsconfig.json`, `apps/docs/index.html`
 - Create: `apps/docs/src/main.tsx`, `apps/docs/src/App.tsx`, `apps/docs/src/pages.tsx`, `apps/docs/src/demos.tsx`, `apps/docs/src/docs.css`
 - Modify: `package.json` (`"docs:build": "npm run build && npm run build -w folio-ui-framework-docs"`, `"docs:dev": "npm run build && npm run dev -w folio-ui-framework-docs"`)
-- Test: `packages/folio-ui-framework/tests/docs-config.test.ts`
+- Test: `packages/ui/tests/docs-config.test.ts`
 
 **Interfaces:**
 - `apps/docs/package.json`: name `folio-ui-framework-docs`, private, type module; scripts `dev`, `build` (`tsc --noEmit && vite build`), `preview`; dependencies `folio-ui-framework: "0.1.0"`, react/react-dom `^18.3.1`; devDeps `@types/react`, `@types/react-dom`, `@vitejs/plugin-react`, `typescript`, `vite`. Workspace resolution via root `workspaces`.
@@ -88,7 +88,7 @@ git commit -m "chore(packaging): build ESM library with CSS exports and verifica
 - [ ] **Step 4: Commit**
 
 ```bash
-git add -- apps/docs package.json package-lock.json packages/folio-ui-framework/tests/docs-config.test.ts
+git add -- apps/docs package.json package-lock.json packages/ui/tests/docs-config.test.ts
 git commit -m "docs(app): add Vite Folio docs and playground"
 ```
 
@@ -103,7 +103,7 @@ git commit -m "docs(app): add Vite Folio docs and playground"
 - Maybe create: `src/pages/folio-demo.test.tsx` if feasible (or rely on build)
 
 **Interfaces:**
-- Consumes package built from the repository root: install via `npm install --save file:<path-to-folio>/packages/folio-ui-framework` (or `npm pack` tarball) on an isolated branch/worktree created from landing HEAD (preserving dirty deploy changes in original checkout).
+- Consumes package built from the repository root: install via `npm install --save file:<path-to-folio>/packages/ui` (or `npm pack` tarball) on an isolated branch/worktree created from landing HEAD (preserving dirty deploy changes in original checkout).
 - Demo page uses `ThemeProvider`, `Button`, `Segmented`, `Badge`, `KpiStrip`, `DataTable`, `ThemePanel`/theme switcher, imports `folio-ui-framework/styles.css` and `base.css`; wraps in landing's router; no HeroUI needed for this page (existing app deps may remain).
 - Verify: `npm run build` (tsc + vite) and existing `npm test` pass on the isolated branch/worktree; commit only Folio integration files with message `feat: try folio-ui-framework demo route`; report branch/worktree path so user can inspect/merge.
 

@@ -8,7 +8,7 @@
 
 **Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), plain CSS custom properties from Folio design system.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/ui/src/styles/tokens.css`
 
 Builds on Plan 1 (Foundation) in the repository root.
 
@@ -36,15 +36,15 @@ Builds on Plan 1 (Foundation) in the repository root.
 ### Task 1: Form Primitives — `Button`, `Segmented`, `TextInput`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/components/Button/Button.tsx`
-- Create: `packages/folio-ui-framework/src/components/Button/Button.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/Segmented/Segmented.tsx`
-- Create: `packages/folio-ui-framework/src/components/Segmented/Segmented.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/TextInput/TextInput.tsx`
-- Create: `packages/folio-ui-framework/src/components/TextInput/TextInput.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/components.css`
-- Test: `packages/folio-ui-framework/tests/form-primitives-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/components/Button/Button.tsx`
+- Create: `packages/ui/src/components/Button/Button.test.tsx`
+- Create: `packages/ui/src/components/Segmented/Segmented.tsx`
+- Create: `packages/ui/src/components/Segmented/Segmented.test.tsx`
+- Create: `packages/ui/src/components/TextInput/TextInput.tsx`
+- Create: `packages/ui/src/components/TextInput/TextInput.test.tsx`
+- Modify: `packages/ui/src/styles/components.css`
+- Test: `packages/ui/tests/form-primitives-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Consumes: `cx` from `../../utils/cx`.
@@ -73,7 +73,7 @@ Add named exports `Button`, `Segmented`, `TextInput` (and type exports). Run foc
 - [ ] **Step 4: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/components/Button packages/folio-ui-framework/src/components/Segmented packages/folio-ui-framework/src/components/TextInput packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/tests/form-primitives-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/components/Button packages/ui/src/components/Segmented packages/ui/src/components/TextInput packages/ui/src/styles/components.css packages/ui/tests/form-primitives-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(primitives): add Button, Segmented, and TextInput"
 ```
 
@@ -82,13 +82,13 @@ git commit -m "feat(primitives): add Button, Segmented, and TextInput"
 ### Task 2: Feedback Primitives — `Badge`, `Tooltip`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/components/Badge/Badge.tsx`
-- Create: `packages/folio-ui-framework/src/components/Badge/Badge.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/Tooltip/Tooltip.tsx`
-- Create: `packages/folio-ui-framework/src/components/Tooltip/Tooltip.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/components.css`
-- Test: `packages/folio-ui-framework/tests/feedback-primitives-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/components/Badge/Badge.tsx`
+- Create: `packages/ui/src/components/Badge/Badge.test.tsx`
+- Create: `packages/ui/src/components/Tooltip/Tooltip.tsx`
+- Create: `packages/ui/src/components/Tooltip/Tooltip.test.tsx`
+- Modify: `packages/ui/src/styles/components.css`
+- Test: `packages/ui/tests/feedback-primitives-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Produces `Badge` (`forwardRef<HTMLSpanElement>`): props `HTMLAttributes<HTMLSpanElement> & { variant?: 'gift' | 'sub' | 'follow' | 'share' | 'join' | 'band' }`; default `'follow'`; renders `<span className={cx('folio-badge', \`folio-badge--${variant}\`, className)}>`; displayName `FolioBadge`.
@@ -109,7 +109,7 @@ Use tokens only. Keep tooltip handlers on wrapper; use `useEffect` for Escape li
 - [ ] **Step 3: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/components/Badge packages/folio-ui-framework/src/components/Tooltip packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/tests/feedback-primitives-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/components/Badge packages/ui/src/components/Tooltip packages/ui/src/styles/components.css packages/ui/tests/feedback-primitives-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(primitives): add Badge and accessible Tooltip"
 ```
 
@@ -118,16 +118,16 @@ git commit -m "feat(primitives): add Badge and accessible Tooltip"
 ### Task 3: Overlays — `Dialog`, `Drawer`, `ThemePanel`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/components/Dialog/useModalDialog.ts`
-- Create: `packages/folio-ui-framework/src/components/Dialog/Dialog.tsx`
-- Create: `packages/folio-ui-framework/src/components/Dialog/Dialog.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/Drawer/Drawer.tsx`
-- Create: `packages/folio-ui-framework/src/components/Drawer/Drawer.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/ThemePanel/ThemePanel.tsx`
-- Create: `packages/folio-ui-framework/src/components/ThemePanel/ThemePanel.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/components.css`
-- Test: `packages/folio-ui-framework/tests/overlay-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/components/Dialog/useModalDialog.ts`
+- Create: `packages/ui/src/components/Dialog/Dialog.tsx`
+- Create: `packages/ui/src/components/Dialog/Dialog.test.tsx`
+- Create: `packages/ui/src/components/Drawer/Drawer.tsx`
+- Create: `packages/ui/src/components/Drawer/Drawer.test.tsx`
+- Create: `packages/ui/src/components/ThemePanel/ThemePanel.tsx`
+- Create: `packages/ui/src/components/ThemePanel/ThemePanel.test.tsx`
+- Modify: `packages/ui/src/styles/components.css`
+- Test: `packages/ui/tests/overlay-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Produces `useModalDialog(open: boolean, onClose: () => void): { dialogRef: RefObject<HTMLDialogElement>; onCancel: (event: React.SyntheticEvent<HTMLDialogElement>) => void; onCloseEvent: () => void }`: effect calls `showModal()` when `open` and not already open, `close()` when `!open` and open (guard missing methods in jsdom); `onCancel` calls `event.preventDefault()` and `onClose()`; `onCloseEvent` calls `onClose()` only when it corresponds to a user/native close (implementation may omit if unused; keep contract).
@@ -148,7 +148,7 @@ Implement shared `useModalDialog`; avoid duplicate dialog open/close effects acr
 - [ ] **Step 3: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/components/Dialog packages/folio-ui-framework/src/components/Drawer packages/folio-ui-framework/src/components/ThemePanel packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/tests/overlay-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/components/Dialog packages/ui/src/components/Drawer packages/ui/src/components/ThemePanel packages/ui/src/styles/components.css packages/ui/tests/overlay-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(overlays): add Dialog, Drawer, and ThemePanel"
 ```
 
@@ -157,19 +157,19 @@ git commit -m "feat(overlays): add Dialog, Drawer, and ThemePanel"
 ### Task 4: Shell — `MastheadBand`, `KpiStrip`, `GridOverlay`, `useEditorialShortcuts`, Announcer
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/utils/announce.ts`
-- Create: `packages/folio-ui-framework/src/utils/announce.test.ts`
-- Create: `packages/folio-ui-framework/src/hooks/useEditorialShortcuts.ts`
-- Create: `packages/folio-ui-framework/src/hooks/useEditorialShortcuts.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/GridOverlay/GridOverlay.tsx`
-- Create: `packages/folio-ui-framework/src/components/GridOverlay/GridOverlay.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/MastheadBand/MastheadBand.tsx`
-- Create: `packages/folio-ui-framework/src/components/MastheadBand/MastheadBand.test.tsx`
-- Create: `packages/folio-ui-framework/src/components/KpiStrip/KpiStrip.tsx`
-- Create: `packages/folio-ui-framework/src/components/KpiStrip/KpiStrip.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/components.css`
-- Test: `packages/folio-ui-framework/tests/shell-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/utils/announce.ts`
+- Create: `packages/ui/src/utils/announce.test.ts`
+- Create: `packages/ui/src/hooks/useEditorialShortcuts.ts`
+- Create: `packages/ui/src/hooks/useEditorialShortcuts.test.tsx`
+- Create: `packages/ui/src/components/GridOverlay/GridOverlay.tsx`
+- Create: `packages/ui/src/components/GridOverlay/GridOverlay.test.tsx`
+- Create: `packages/ui/src/components/MastheadBand/MastheadBand.tsx`
+- Create: `packages/ui/src/components/MastheadBand/MastheadBand.test.tsx`
+- Create: `packages/ui/src/components/KpiStrip/KpiStrip.tsx`
+- Create: `packages/ui/src/components/KpiStrip/KpiStrip.test.tsx`
+- Modify: `packages/ui/src/styles/components.css`
+- Test: `packages/ui/tests/shell-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Produces `announce(message: string): void`: lazily creates/updates a singleton `<div data-folio-live-region class="folio-sr-only" aria-live="polite" aria-atomic="true">` in `document.body` (no-op if `document` unavailable); sets text content; export.
@@ -196,7 +196,7 @@ Implement `announce` defensively (no `document` → no-op; reuse node; `textCont
 - [ ] **Step 3: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/utils/announce.ts packages/folio-ui-framework/src/utils/announce.test.ts packages/folio-ui-framework/src/hooks/useEditorialShortcuts.ts packages/folio-ui-framework/src/hooks/useEditorialShortcuts.test.tsx packages/folio-ui-framework/src/components/GridOverlay packages/folio-ui-framework/src/components/MastheadBand packages/folio-ui-framework/src/components/KpiStrip packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/tests/shell-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/utils/announce.ts packages/ui/src/utils/announce.test.ts packages/ui/src/hooks/useEditorialShortcuts.ts packages/ui/src/hooks/useEditorialShortcuts.test.tsx packages/ui/src/components/GridOverlay packages/ui/src/components/MastheadBand packages/ui/src/components/KpiStrip packages/ui/src/styles/components.css packages/ui/tests/shell-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(shell): add MastheadBand, KpiStrip, GridOverlay, shortcuts, and announcer"
 ```
 

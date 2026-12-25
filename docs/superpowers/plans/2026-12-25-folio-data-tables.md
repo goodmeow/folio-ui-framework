@@ -8,7 +8,7 @@
 
 **Tech Stack:** existing workspace (React 18, TypeScript strict, Vitest, jsdom, Testing Library, user-event), plain CSS custom properties from Folio design system.
 
-**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
+**Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** Folio design tokens in `packages/ui/src/styles/tokens.css`
 
 Builds on Plans 1–2 in the repository root.
 
@@ -34,11 +34,11 @@ Builds on Plans 1–2 in the repository root.
 ### Task 1: `DataTable<T>`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/components/DataTable/DataTable.tsx`
-- Create: `packages/folio-ui-framework/src/components/DataTable/DataTable.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/components.css`
-- Test: `packages/folio-ui-framework/tests/data-table-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/components/DataTable/DataTable.tsx`
+- Create: `packages/ui/src/components/DataTable/DataTable.test.tsx`
+- Modify: `packages/ui/src/styles/components.css`
+- Test: `packages/ui/tests/data-table-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Produces:
@@ -77,7 +77,7 @@ Run focused tests → FAIL modules/styles missing.
 - [ ] **Step 3: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/components/DataTable packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/tests/data-table-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/components/DataTable packages/ui/src/styles/components.css packages/ui/tests/data-table-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(data): add sortable accessible DataTable"
 ```
 
@@ -86,13 +86,13 @@ git commit -m "feat(data): add sortable accessible DataTable"
 ### Task 2: CSV Utilities and `DataIndexTable<T>`
 
 **Files:**
-- Create: `packages/folio-ui-framework/src/utils/csv.ts`
-- Create: `packages/folio-ui-framework/src/utils/csv.test.ts`
-- Create: `packages/folio-ui-framework/src/components/DataIndexTable/DataIndexTable.tsx`
-- Create: `packages/folio-ui-framework/src/components/DataIndexTable/DataIndexTable.test.tsx`
-- Modify: `packages/folio-ui-framework/src/styles/components.css`
-- Test: `packages/folio-ui-framework/tests/data-index-table-styles.test.ts`
-- Modify: `packages/folio-ui-framework/src/index.ts`
+- Create: `packages/ui/src/utils/csv.ts`
+- Create: `packages/ui/src/utils/csv.test.ts`
+- Create: `packages/ui/src/components/DataIndexTable/DataIndexTable.tsx`
+- Create: `packages/ui/src/components/DataIndexTable/DataIndexTable.test.tsx`
+- Modify: `packages/ui/src/styles/components.css`
+- Test: `packages/ui/tests/data-index-table-styles.test.ts`
+- Modify: `packages/ui/src/index.ts`
 
 **Interfaces:**
 - Produces in `utils/csv.ts`:
@@ -149,7 +149,7 @@ Run focused tests → FAIL files missing.
 - [ ] **Step 4: Commit**
 
 ```bash
-git add -- packages/folio-ui-framework/src/utils/csv.ts packages/folio-ui-framework/src/utils/csv.test.ts packages/folio-ui-framework/src/components/DataIndexTable packages/folio-ui-framework/src/styles/components.css packages/folio-ui-framework/tests/data-index-table-styles.test.ts packages/folio-ui-framework/src/index.ts
+git add -- packages/ui/src/utils/csv.ts packages/ui/src/utils/csv.test.ts packages/ui/src/components/DataIndexTable packages/ui/src/styles/components.css packages/ui/tests/data-index-table-styles.test.ts packages/ui/src/index.ts
 git commit -m "feat(data): add DataIndexTable with search, filters, sparklines, and CSV export"
 ```
 

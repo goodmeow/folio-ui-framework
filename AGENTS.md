@@ -11,7 +11,7 @@ and a publish-ready ESM package.
 
 ```
 folio/
-├── packages/folio-ui-framework/   # Library package (name: folio-ui-framework)
+├── packages/ui/   # Library package (name: folio-ui-framework)
 │   ├── src/
 │   │   ├── theme/                 # tokens runtime, ThemeProvider, zero-FOUC init
 │   │   ├── components/            # layout, primitives, overlays, tables, shell
@@ -53,7 +53,7 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
 ## Conventions
 
 - **Design authority:** the Folio design tokens in
-  `packages/folio-ui-framework/src/styles/tokens.css` are binding. Exact token hex values, type
+  `packages/ui/src/styles/tokens.css` are binding. Exact token hex values, type
   scale, spacing, easing/duration tokens, 7 theme ids, `0px` corners, `1px`
   hairlines, no shadows/glassmorphism. Only exceptions: active pager dot and
   half-moon glyph (`50%` circle).
@@ -78,7 +78,7 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   quoting, UTF-8 BOM in `downloadCsv`, exports exactly visible filtered/sorted
   rows.
 - **Tests:** co-located `*.test.ts(x)` with Testing Library/user-event, plus
-  cross-cutting tests in `packages/folio-ui-framework/tests/` (7-theme WCAG
+  cross-cutting tests in `packages/ui/tests/` (7-theme WCAG
   contrast, chart contrast, CSS token/radius/shadow checks, exports, package
   config, docs config, repo hygiene). TDD for behavior changes. Keep test
   output pristine.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-25
 **Status:** Proposed (awaiting approval)
-**Design authority:** Folio design tokens in `packages/folio-ui-framework/src/styles/tokens.css`
+**Design authority:** Folio design tokens in `packages/ui/src/styles/tokens.css`
 
 ---
 
@@ -118,7 +118,7 @@ Chosen: **B**.
 
 ├── package.json                  # private workspace root; scripts
 ├── tsconfig.base.json
-├── packages/folio-ui-framework/
+├── packages/ui/
 │   ├── package.json              # name: folio-ui-framework, ESM, exports map
 │   ├── vite.config.ts            # library mode
 │   ├── tsconfig.json

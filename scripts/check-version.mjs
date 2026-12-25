@@ -15,13 +15,13 @@ if (!SEMVER.test(version)) errors.push(`VERSION is not semver: ${version}`)
 
 const manifests = {
   'package.json': readJson('package.json').version,
-  'packages/folio-ui-framework/package.json': readJson('packages/folio-ui-framework/package.json').version,
+  'packages/ui/package.json': readJson('packages/ui/package.json').version,
   'apps/docs/package.json': readJson('apps/docs/package.json').version,
 }
 
 const lock = readJson('package-lock.json')
 manifests['package-lock.json packages[""]'] = lock.packages?.['']?.version
-manifests['package-lock.json packages["packages/folio-ui-framework"]'] = lock.packages?.['packages/folio-ui-framework']?.version
+manifests['package-lock.json packages["packages/ui"]'] = lock.packages?.['packages/ui']?.version
 manifests['package-lock.json packages["apps/docs"]'] = lock.packages?.['apps/docs']?.version
 
 for (const [label, value] of Object.entries(manifests)) {
