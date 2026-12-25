@@ -1250,6 +1250,9 @@
 
 .folio-index-table-wrap {
   width: 100%;
+  /* Bounded scroll container: sticky header and first column stick to its viewport. */
+  max-height: var(--folio-index-table-max-height, 70vh);
+  overflow: auto;
 }
 
 .folio-index-table {
@@ -1276,8 +1279,7 @@
 
 .folio-index-table thead th {
   position: sticky;
-  /* Clears the fixed 40px MastheadBand; override the token on pages without it. */
-  top: var(--folio-table-sticky-top, 40px);
+  top: 0;
   z-index: 1;
   padding: var(--s-2) var(--s-3);
   border-top: 1px solid var(--ink);
@@ -1378,10 +1380,6 @@
 }
 
 @media (max-width: 767px) {
-  .folio-index-table-wrap {
-    overflow-x: auto;
-  }
-
   .folio-index-table thead th:first-child,
   .folio-index-table tbody td:first-child:not(.folio-table-empty) {
     position: sticky;

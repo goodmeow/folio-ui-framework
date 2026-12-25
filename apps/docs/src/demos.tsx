@@ -43,6 +43,11 @@ import {
 } from 'folio-ui-framework'
 import type { PageId } from './pages'
 
+type FigureTable = {
+  columns: readonly ChartFigureColumn[]
+  rows: readonly Record<string, ReactNode>[]
+}
+
 /* Overview */
 
 type Edition = 'morning' | 'evening'
@@ -611,50 +616,129 @@ const UNIT_ITEMS: readonly UnitMatrixItem[] = [
   { id: 'podcasts', label: 'Podcasts', value: 58, group: 'Audio' },
 ]
 
+const UNIT_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'channel', header: 'Channel' },
+    { key: 'audience', header: 'Audience', align: 'num' },
+    { key: 'group', header: 'Group' },
+  ],
+  rows: UNIT_ITEMS.map((item) => ({
+    channel: item.label,
+    audience: item.value + '%',
+    group: item.group ?? '—',
+  })),
+}
+
 function UnitMatrixDemo() {
   const [selected, setSelected] = useState('None')
 
   return (
     <div className="folio-docs-stack">
-      <UnitMatrix
-        items={UNIT_ITEMS}
-        groups={['Print', 'Digital', 'Audio']}
-        title="Audience by channel"
-        valueFormat={(value) => value + '%'}
-        onSelect={(item) => setSelected(item.label + ': ' + item.value + '%')}
-      />
+      <ChartFigure
+        fig="Fig. 02"
+        caption="Audience by channel"
+        source="Source: Folio sample data"
+        table={UNIT_FIGURE_TABLE}
+      >
+        <UnitMatrix
+          items={UNIT_ITEMS}
+          groups={['Print', 'Digital', 'Audio']}
+          title="Audience by channel"
+          valueFormat={(value) => value + '%'}
+          onSelect={(item) => setSelected(item.label + ': ' + item.value + '%')}
+        />
+      </ChartFigure>
       <p className="folio-docs-note">Selected: {selected}</p>
     </div>
   )
 }
 
+const STACKED_SEGMENTS = [
+  { key: 'print', label: 'Print', value: 54, series: 'a' },
+  { key: 'digital', label: 'Digital', value: 32, series: 'b' },
+  { key: 'audio', label: 'Audio', value: 14, series: 'c' },
+] as const
+
+const STACKED_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'channel', header: 'Channel' },
+    { key: 'share', header: 'Share', align: 'num' },
+  ],
+  rows: STACKED_SEGMENTS.map((segment) => ({
+    channel: segment.label,
+    share: segment.value + '%',
+  })),
+}
+
 function StackedBarChartDemo() {
   return (
-    <StackedBarChart
-      title="Revenue mix"
-      format={(value) => value + '%'}
-      segments={[
-        { key: 'print', label: 'Print', value: 54, series: 'a' },
-        { key: 'digital', label: 'Digital', value: 32, series: 'b' },
-        { key: 'audio', label: 'Audio', value: 14, series: 'c' },
-      ]}
-    />
+    <ChartFigure
+      fig="Fig. 03"
+      caption="Revenue mix by channel"
+      source="Source: Folio sample data"
+      table={STACKED_FIGURE_TABLE}
+    >
+      <StackedBarChart
+        title="Revenue mix"
+        format={(value) => value + '%'}
+        segments={STACKED_SEGMENTS}
+      />
+    </ChartFigure>
   )
+}
+
+const DUMBBELL_ROWS = [
+  { id: 'weekly', label: 'Weekly', baseline: 48, latest: 61 },
+  { id: 'monthly', label: 'Monthly', baseline: 55, latest: 66 },
+  { id: 'annual', label: 'Annual', baseline: 71, latest: 69 },
+  { id: 'gift', label: 'Gift', baseline: 39, latest: 47 },
+]
+
+const DUMBBELL_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'channel', header: 'Channel' },
+    { key: 'baseline', header: '2023', align: 'num' },
+    { key: 'latest', header: '2026', align: 'num' },
+  ],
+  rows: DUMBBELL_ROWS.map((row) => ({
+    channel: row.label,
+    baseline: row.baseline + '%',
+    latest: row.latest + '%',
+  })),
 }
 
 function DumbbellChartDemo() {
   return (
-    <DumbbellChart
-      title="Renewal rate, 2023 vs 2026"
-      format={(value) => value + '%'}
-      rows={[
-        { id: 'weekly', label: 'Weekly', baseline: 48, latest: 61 },
-        { id: 'monthly', label: 'Monthly', baseline: 55, latest: 66 },
-        { id: 'annual', label: 'Annual', baseline: 71, latest: 69 },
-        { id: 'gift', label: 'Gift', baseline: 39, latest: 47 },
-      ]}
-    />
+    <ChartFigure
+      fig="Fig. 04"
+      caption="Renewal rate, 2023 vs 2026"
+      source="Source: Folio sample data"
+      table={DUMBBELL_FIGURE_TABLE}
+    >
+      <DumbbellChart
+        title="Renewal rate, 2023 vs 2026"
+        format={(value) => value + '%'}
+        rows={DUMBBELL_ROWS}
+      />
+    </ChartFigure>
   )
+}
+
+const ROTATED_ITEMS = [
+  { id: 'print', label: 'Print', value: 54, series: 'a' },
+  { id: 'digital', label: 'Digital', value: 34, series: 'b' },
+  { id: 'audio', label: 'Audio', value: 12, series: 'c' },
+] as const
+
+const ROTATED_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'channel', header: 'Channel' },
+    { key: 'share', header: 'Share', align: 'num' },
+  ],
+  rows: ROTATED_ITEMS.map((item) => ({
+    channel: item.label,
+    share: item.value + '%',
+  })),
 }
 
 function RotatedBarsStageDemo() {
@@ -662,16 +746,19 @@ function RotatedBarsStageDemo() {
 
   return (
     <div className="folio-docs-stack">
-      <RotatedBarsStage
-        title="Channel share"
-        max={100}
-        onSelect={(item) => setSelected(item.label + ': ' + item.value + '%')}
-        items={[
-          { id: 'print', label: 'Print', value: 54, series: 'a' },
-          { id: 'digital', label: 'Digital', value: 34, series: 'b' },
-          { id: 'audio', label: 'Audio', value: 12, series: 'c' },
-        ]}
-      />
+      <ChartFigure
+        fig="Fig. 05"
+        caption="Channel share"
+        source="Source: Folio sample data"
+        table={ROTATED_FIGURE_TABLE}
+      >
+        <RotatedBarsStage
+          title="Channel share"
+          max={100}
+          onSelect={(item) => setSelected(item.label + ': ' + item.value + '%')}
+          items={ROTATED_ITEMS}
+        />
+      </ChartFigure>
       <p className="folio-docs-note">Selected: {selected}</p>
     </div>
   )
@@ -686,20 +773,44 @@ const HEATMAP_VALUES: readonly (readonly number[])[] = [
   [10, 17, 21, 33],
 ]
 
+const HEATMAP_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'day', header: 'Day' },
+    { key: '09:00', header: '09:00', align: 'num' },
+    { key: '12:00', header: '12:00', align: 'num' },
+    { key: '15:00', header: '15:00', align: 'num' },
+    { key: '18:00', header: '18:00', align: 'num' },
+  ],
+  rows: HEATMAP_ROWS.map((day, rowIndex) => ({
+    day,
+    '09:00': HEATMAP_VALUES[rowIndex][0],
+    '12:00': HEATMAP_VALUES[rowIndex][1],
+    '15:00': HEATMAP_VALUES[rowIndex][2],
+    '18:00': HEATMAP_VALUES[rowIndex][3],
+  })),
+}
+
 function HeatmapDemo() {
   const [threshold, setThreshold] = useState(15)
 
   return (
-    <Heatmap
-      title="Engagement by slot"
-      rows={HEATMAP_ROWS}
-      columns={HEATMAP_COLUMNS}
-      values={HEATMAP_VALUES}
-      min={0}
-      max={40}
-      threshold={threshold}
-      onThresholdChange={setThreshold}
-    />
+    <ChartFigure
+      fig="Fig. 06"
+      caption="Engagement by weekday and time slot"
+      source="Source: Folio sample data"
+      table={HEATMAP_FIGURE_TABLE}
+    >
+      <Heatmap
+        title="Engagement by slot"
+        rows={HEATMAP_ROWS}
+        columns={HEATMAP_COLUMNS}
+        values={HEATMAP_VALUES}
+        min={0}
+        max={40}
+        threshold={threshold}
+        onThresholdChange={setThreshold}
+      />
+    </ChartFigure>
   )
 }
 
@@ -713,6 +824,9 @@ const WAFFLE_OPTIONS: readonly SegmentedOption<WaffleScenario>[] = [
 function WaffleLatticeDemo() {
   const [scenario, setScenario] = useState<WaffleScenario>('renewal')
   const isRenewal = scenario === 'renewal'
+  const filled = isRenewal ? 72 : 54
+  const hatched = isRenewal ? 11 : 18
+  const label = isRenewal ? 'Renewed subscriptions' : 'New subscriptions'
 
   return (
     <div className="folio-docs-stack">
@@ -722,12 +836,33 @@ function WaffleLatticeDemo() {
         onChange={setScenario}
         ariaLabel="Waffle scenario"
       />
-      <WaffleLattice
-        filled={isRenewal ? 72 : 54}
-        hatched={isRenewal ? 11 : 18}
-        total={100}
-        label={isRenewal ? 'Renewed subscriptions' : 'New subscriptions'}
-      />
+      <ChartFigure
+        fig="Fig. 07"
+        caption={
+          isRenewal
+            ? 'Renewed subscriptions out of 100'
+            : 'New subscriptions out of 100'
+        }
+        source="Source: Folio sample data"
+        table={{
+          columns: [
+            { key: 'state', header: 'Cell state' },
+            { key: 'count', header: 'Count', align: 'num' },
+          ],
+          rows: [
+            { state: 'Filled', count: filled },
+            { state: 'Hatched', count: hatched },
+            { state: 'Empty', count: 100 - filled - hatched },
+          ],
+        }}
+      >
+        <WaffleLattice
+          filled={filled}
+          hatched={hatched}
+          total={100}
+          label={label}
+        />
+      </ChartFigure>
     </div>
   )
 }
@@ -739,8 +874,36 @@ const LIKERT_ROWS: readonly LikertRow[] = [
   { id: 'apps', label: 'Mobile apps', sd: 5, d: 8, n: 9, a: 20, sa: 14 },
 ]
 
+const LIKERT_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'statement', header: 'Statement' },
+    { key: 'sd', header: 'SD', align: 'num' },
+    { key: 'd', header: 'D', align: 'num' },
+    { key: 'n', header: 'N', align: 'num' },
+    { key: 'a', header: 'A', align: 'num' },
+    { key: 'sa', header: 'SA', align: 'num' },
+  ],
+  rows: LIKERT_ROWS.map((row) => ({
+    statement: row.label,
+    sd: row.sd,
+    d: row.d,
+    n: row.n,
+    a: row.a,
+    sa: row.sa,
+  })),
+}
+
 function LikertBarsDemo() {
-  return <LikertBars title="Reader survey" rows={LIKERT_ROWS} />
+  return (
+    <ChartFigure
+      fig="Fig. 08"
+      caption="Reader survey agreement"
+      source="Source: Folio sample data"
+      table={LIKERT_FIGURE_TABLE}
+    >
+      <LikertBars title="Reader survey" rows={LIKERT_ROWS} />
+    </ChartFigure>
+  )
 }
 
 const SCROLL_POINTS = [
@@ -772,15 +935,35 @@ const SCROLL_MILESTONES = [
   },
 ]
 
+const SCROLL_LINE_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'year', header: 'Year' },
+    { key: 'subscribers', header: 'Subscribers (millions)', align: 'num' },
+  ],
+  rows: SCROLL_POINTS.map((point) => ({
+    year: point.label,
+    subscribers: point.value,
+  })),
+}
+
 function ScrollLineChartDemo() {
   return (
-    <ScrollLineChart
-      title="Digital subscribers, millions"
-      points={SCROLL_POINTS}
-      milestones={SCROLL_MILESTONES}
-    />
+    <ChartFigure
+      fig="Fig. 09"
+      caption="Digital subscribers, 2021–2025"
+      source="Source: Folio sample data"
+      table={SCROLL_LINE_FIGURE_TABLE}
+    >
+      <ScrollLineChart
+        title="Digital subscribers, millions"
+        points={SCROLL_POINTS}
+        milestones={SCROLL_MILESTONES}
+      />
+    </ChartFigure>
   )
 }
+
+const SCROLLY_LABELS = ['2021', '2022', '2023', '2024'] as const
 
 const SCROLLY_SERIES: readonly ScrollyStackedSeries[] = [
   { key: 'print', label: 'Print', series: 'a', values: [52, 48, 44, 38] },
@@ -814,14 +997,36 @@ const SCROLLY_STEPS: readonly ScrollyStackedStep[] = [
   },
 ]
 
+const SCROLLY_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'year', header: 'Year' },
+    { key: 'print', header: 'Print', align: 'num' },
+    { key: 'digital', header: 'Digital', align: 'num' },
+    { key: 'audio', header: 'Audio', align: 'num' },
+  ],
+  rows: SCROLLY_LABELS.map((year, index) => ({
+    year,
+    print: SCROLLY_SERIES[0].values[index],
+    digital: SCROLLY_SERIES[1].values[index],
+    audio: SCROLLY_SERIES[2].values[index],
+  })),
+}
+
 function ScrollyStackedColumnsDemo() {
   return (
-    <ScrollyStackedColumns
-      title="Revenue mix over time"
-      labels={['2021', '2022', '2023', '2024']}
-      series={SCROLLY_SERIES}
-      steps={SCROLLY_STEPS}
-    />
+    <ChartFigure
+      fig="Fig. 10"
+      caption="Revenue mix over time"
+      source="Source: Folio sample data"
+      table={SCROLLY_FIGURE_TABLE}
+    >
+      <ScrollyStackedColumns
+        title="Revenue mix over time"
+        labels={SCROLLY_LABELS}
+        series={SCROLLY_SERIES}
+        steps={SCROLLY_STEPS}
+      />
+    </ChartFigure>
   )
 }
 
@@ -840,14 +1045,36 @@ const SCATTER_POINTS: readonly ScatterPoint[] = [
 
 const SCATTER_CATEGORIES = ['Enterprise', 'SMB', 'Public'] as const
 
+const SCATTER_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'company', header: 'Company' },
+    { key: 'category', header: 'Category' },
+    { key: 'retention', header: 'Retention', align: 'num' },
+    { key: 'nps', header: 'NPS', align: 'num' },
+  ],
+  rows: SCATTER_POINTS.map((point) => ({
+    company: point.label ?? point.id,
+    category: point.category,
+    retention: point.x,
+    nps: point.y,
+  })),
+}
+
 function ScatterPlotDemo() {
   return (
-    <ScatterPlot
-      title="Retention vs NPS"
-      categories={SCATTER_CATEGORIES}
-      points={SCATTER_POINTS}
-      showTrend
-    />
+    <ChartFigure
+      fig="Fig. 11"
+      caption="Retention vs NPS by segment"
+      source="Source: Folio sample data"
+      table={SCATTER_FIGURE_TABLE}
+    >
+      <ScatterPlot
+        title="Retention vs NPS"
+        categories={SCATTER_CATEGORIES}
+        points={SCATTER_POINTS}
+        showTrend
+      />
+    </ChartFigure>
   )
 }
 

@@ -44,6 +44,7 @@ describe('ChartFigure', () => {
 
     const figcaption = figure?.querySelector('figcaption')
     expect(figcaption).toHaveClass('folio-fig-caption')
+    expect(figure?.lastElementChild).toBe(figcaption)
     expect(screen.getByText('Fig. 01')).toHaveClass('folio-fig-number')
     expect(screen.getByText('Regional revenue')).toHaveClass(
       'folio-fig-caption-text',
@@ -79,31 +80,47 @@ describe('ChartFigure', () => {
     )
   })
 
-  it('toggles a single data table wired to aria-controls', async () => {
+  it('toggles a single captioned data table wired to aria-controls only while open', async () => {
     const user = userEvent.setup()
-    render(
+    const { container } = render(
       <ChartFigure fig="Fig. 01" caption="Regional revenue" table={table}>
-        <div>chart</div>
+        <div data-testid="chart">chart</div>
       </ChartFigure>,
     )
+    const figure = container.querySelector('figure') as HTMLElement
+    const figcaption = figure.querySelector('figcaption') as HTMLElement
 
     const button = screen.getByRole('button', { name: 'Show data table' })
     expect(button).toHaveAttribute('type', 'button')
     expect(button).toHaveClass('folio-fig-table-btn')
     expect(button).toHaveAttribute('aria-expanded', 'false')
-    const tableId = button.getAttribute('aria-controls')
-    expect(tableId).toBeTruthy()
-    expect(document.getElementById(tableId ?? '')).toBeNull()
+    expect(button).not.toHaveAttribute('aria-controls')
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+    expect(figure.lastElementChild).toBe(figcaption)
+    expect(Array.from(figure.children)).toEqual([
+      screen.getByTestId('chart'),
+      figcaption,
+    ])
 
     await user.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'true')
+    const tableId = button.getAttribute('aria-controls')
+    expect(tableId).toBeTruthy()
     const wrap = document.getElementById(tableId ?? '')
     expect(wrap).not.toBeNull()
     expect(wrap).toHaveClass('folio-fig-table-wrap')
+    expect(wrap?.nextElementSibling).toBe(figcaption)
+    expect(figure.lastElementChild).toBe(figcaption)
     expect(screen.getAllByRole('table')).toHaveLength(1)
-    const tableElement = within(wrap as HTMLElement).getByRole('table')
+    const tableElement = within(wrap as HTMLElement).getByRole('table', {
+      name: 'Data table for Fig. 01: Regional revenue',
+    })
     expect(tableElement).toHaveClass('folio-data-table')
+    const captionElement = tableElement.querySelector('caption')
+    expect(captionElement).toHaveClass('folio-sr-only')
+    expect(captionElement).toHaveTextContent(
+      'Data table for Fig. 01: Regional revenue',
+    )
 
     const headers = within(tableElement).getAllByRole('columnheader')
     expect(headers.map((header) => header.textContent)).toEqual([
@@ -125,11 +142,14 @@ describe('ChartFigure', () => {
 
     await user.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).not.toHaveAttribute('aria-controls')
     expect(document.getElementById(tableId ?? '')).toBeNull()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
+    expect(figure.lastElementChild).toBe(figcaption)
 
     await user.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(button).toHaveAttribute('aria-controls', tableId)
     expect(screen.getAllByRole('table')).toHaveLength(1)
   })
 })

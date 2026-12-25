@@ -33,23 +33,12 @@ export function ChartFigure({
   return (
     <figure className={cx('folio-figure', className)}>
       {children}
-      <figcaption className="folio-fig-caption">
-        <span className="folio-fig-number">{fig}</span>
-        <span className="folio-fig-caption-text">{caption}</span>
-        {source ? <span className="folio-fig-source">{source}</span> : null}
-        <button
-          type="button"
-          className="folio-fig-table-btn"
-          aria-expanded={open}
-          aria-controls={tableId}
-          onClick={() => setOpen(!open)}
-        >
-          Show data table
-        </button>
-      </figcaption>
       {open ? (
         <div id={tableId} className="folio-fig-table-wrap">
           <table className="folio-data-table">
+            <caption className="folio-sr-only">
+              Data table for {fig}: {caption}
+            </caption>
             <thead>
               <tr>
                 {table.columns.map((column) => (
@@ -78,6 +67,20 @@ export function ChartFigure({
           </table>
         </div>
       ) : null}
+      <figcaption className="folio-fig-caption">
+        <span className="folio-fig-number">{fig}</span>
+        <span className="folio-fig-caption-text">{caption}</span>
+        {source ? <span className="folio-fig-source">{source}</span> : null}
+        <button
+          type="button"
+          className="folio-fig-table-btn"
+          aria-expanded={open}
+          aria-controls={open ? tableId : undefined}
+          onClick={() => setOpen(!open)}
+        >
+          Show data table
+        </button>
+      </figcaption>
     </figure>
   )
 }

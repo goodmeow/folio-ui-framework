@@ -25,6 +25,20 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+function rect(left: number, top: number, width: number, height: number): DOMRect {
+  return {
+    left,
+    top,
+    right: left + width,
+    bottom: top + height,
+    width,
+    height,
+    x: left,
+    y: top,
+    toJSON: () => ({}),
+  } as DOMRect
+}
+
 describe('Dialog', () => {
   it('opens through showModal once while open and closes when open becomes false', () => {
     const onClose = vi.fn()
@@ -79,6 +93,68 @@ describe('Dialog', () => {
     const event = new Event('cancel', { bubbles: true, cancelable: true })
     fireEvent(dialog, event)
     expect(event.defaultPrevented).toBe(true)
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('closes when the backdrop is clicked but not when content or the dialog panel is clicked', () => {
+    const onClose = vi.fn()
+    render(
+      <Dialog open onClose={onClose} title="Draft">
+        Body
+      </Dialog>,
+    )
+    const dialog = screen.getByRole('dialog')
+
+    fireEvent.click(screen.getByText('Body'))
+    expect(onClose).not.toHaveBeenCalled()
+
+    fireEvent.click(dialog)
+    expect(onClose).toHaveBeenCalledTimes(1)
+    onClose.mockClear()
+
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+      rect(100, 50, 400, 300),
+    )
+    fireEvent.click(dialog, { clientX: 200, clientY: 150 })
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('closes when pointer coordinates fall outside the dialog bounds', () => {
+    const onClose = vi.fn()
+    render(
+      <Dialog open onClose={onClose} title="Draft">
+        Body
+      </Dialog>,
+    )
+    const dialog = screen.getByRole('dialog')
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+      rect(100, 50, 400, 300),
+    )
+
+    fireEvent.click(dialog, { clientX: 20, clientY: 20 })
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores a drag-selection click that ends outside after pointerdown inside', () => {
+    const onClose = vi.fn()
+    render(
+      <Dialog open onClose={onClose} title="Draft">
+        Body
+      </Dialog>,
+    )
+    const dialog = screen.getByRole('dialog')
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+      rect(100, 50, 400, 300),
+    )
+
+    fireEvent.pointerDown(screen.getByText('Body'), {
+      clientX: 200,
+      clientY: 150,
+    })
+    fireEvent.click(dialog, { clientX: 20, clientY: 20 })
+    expect(onClose).not.toHaveBeenCalled()
+
+    fireEvent.click(dialog, { clientX: 20, clientY: 20 })
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 

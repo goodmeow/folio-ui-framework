@@ -38,14 +38,19 @@ describe('data index table styles', () => {
     expect(componentsCss).toContain('.folio-table-meter-fill')
   })
 
-  it('pins sticky headers, wrapping toolbar, block sparklines, and meter tokens', () => {
+  it('pins sticky headers to the bounded scroll wrapper and wraps toolbar, sparklines, and meters', () => {
     const head = declarationsFor(indexCss, '.folio-index-table thead th')
     expect(head).toMatch(/position:\s*sticky/)
-    expect(head).toMatch(
-      /top:\s*var\(--folio-table-sticky-top,\s*40px\)/,
-    )
+    expect(head).toMatch(/top:\s*0(?:px)?\s*;/)
     expect(head).toMatch(/background:\s*var\(--paper-raised\)/)
     expect(head).toMatch(/z-index:\s*1/)
+
+    const wrap = declarationsFor(indexCss, '.folio-index-table-wrap')
+    expect(wrap).toMatch(/overflow:\s*auto/)
+    expect(wrap).toMatch(
+      /max-height:\s*var\(--folio-index-table-max-height,\s*70vh\)/,
+    )
+    expect(wrap).not.toMatch(/overflow-x/)
 
     const toolbar = declarationsFor(indexCss, '.folio-index-toolbar')
     expect(toolbar).toMatch(/display:\s*flex/)
@@ -81,6 +86,7 @@ describe('data index table styles', () => {
     )
     expect(mobile).not.toBeNull()
     const block = mobile?.[1] ?? ''
+    expect(block).not.toContain('.folio-index-table-wrap')
     expect(block).toContain(
       '.folio-index-table tbody td:first-child:not(.folio-table-empty)',
     )

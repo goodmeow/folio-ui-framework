@@ -171,7 +171,7 @@ const [format, setFormat] = useState('print')
     title: 'Dialog',
     group: 'overlays',
     description:
-      'A native modal dialog with a title, scrollable body, optional footer, focus trap, and Escape dismissal.',
+      'A native modal dialog with a title, scrollable body, optional footer, focus trap, and Escape or backdrop dismissal.',
     snippet: `import { Button, Dialog } from 'folio-ui-framework'
 
 <Dialog
@@ -195,7 +195,7 @@ const [format, setFormat] = useState('print')
     title: 'Drawer',
     group: 'overlays',
     description:
-      'A right-anchored modal drawer sharing the dialog focus and Escape behavior for notes and side panels.',
+      'A right-anchored modal drawer sharing the dialog focus trap and Escape or backdrop dismissal for notes and side panels.',
     snippet: `import { Button, Drawer } from 'folio-ui-framework'
 
 <Drawer
@@ -207,7 +207,7 @@ const [format, setFormat] = useState('print')
   <p>Notes stay on this device until the next sync.</p>
 </Drawer>`,
     accessibility:
-      'Uses a native modal dialog anchored right with a focus trap, labelled title, and Escape dismissal.',
+      'Uses a native modal dialog anchored right with a focus trap, labelled title, and Escape or backdrop dismissal.',
   },
   {
     id: 'theme-panel',
@@ -310,7 +310,7 @@ const columns: readonly DataTableColumn<RegionRow>[] = [
     title: 'DataIndexTable',
     group: 'data',
     description:
-      'An indexed table with debounced search, toggleable filter chips, sortable headers, inline bar meters, sparklines, and CSV export.',
+      'An indexed table with debounced search, toggleable filter chips, sortable headers, inline bar meters, sparklines, CSV export, and a bounded scroll area with a sticky header.',
     snippet: `import { DataIndexTable, type DataIndexColumn, type DataIndexFilter } from 'folio-ui-framework'
 
 const columns: readonly DataIndexColumn<IndexRow>[] = [
@@ -332,7 +332,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
   csvFilename="folio-regions.csv"
 />`,
     accessibility:
-      'The search field has an accessible name, filter buttons expose aria-pressed, and CSV export follows the active filters.',
+      'The search field has an accessible name, filter buttons expose aria-pressed, the header stays sticky inside the bounded scroll area, and CSV export follows the active filters.',
   },
   {
     id: 'chart-figure',
@@ -359,7 +359,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
   />
 </ChartFigure>`,
     accessibility:
-      'The caption, source credit, and Show data table toggle expose the same values in an expandable semantic table.',
+      'The last-child caption, source credit, and Show data table toggle expose the same values in an expandable, captioned semantic table.',
   },
   {
     id: 'unit-matrix',
@@ -477,7 +477,7 @@ const items: readonly UnitMatrixItem[] = [
     title: 'WaffleLattice',
     group: 'charts',
     description:
-      'A column-major 10 by 10 waffle lattice with solid filled cells, 45-degree hatched cells, and outlined remaining cells.',
+      'An adaptive column-major waffle lattice that grows from a near-square grid up to 10 columns and 1000 cells, with solid filled, 45-degree hatched, and outlined remaining cells.',
     snippet: `import { WaffleLattice } from 'folio-ui-framework'
 
 <WaffleLattice
@@ -487,14 +487,14 @@ const items: readonly UnitMatrixItem[] = [
   label="Renewed subscriptions"
 />`,
     accessibility:
-      'The SVG exposes role img with a summary title, and filled, hatched, and empty counts are described in text.',
+      'The SVG exposes role img with a summary title, is keyboard-focusable, and filled, hatched, and empty counts are described in text.',
   },
   {
     id: 'likert-bars',
     title: 'LikertBars',
     group: 'charts',
     description:
-      'Diverging five-point Likert rows centred on neutral, with agreement sorting and series-tinted segments.',
+      'Diverging five-point Likert rows centred on neutral, with agreement sorting, a compact response-scale legend, and series-tinted segments.',
     snippet: `import { LikertBars, type LikertRow } from 'folio-ui-framework'
 
 const rows: readonly LikertRow[] = [
@@ -504,7 +504,7 @@ const rows: readonly LikertRow[] = [
 
 <LikertBars title="Reader survey" rows={rows} />`,
     accessibility:
-      'Sort buttons use aria-pressed, and every row lists its five response counts as text beside the diverging bars.',
+      'Sort buttons use aria-pressed, a labelled response-scale legend decodes SD–SA, and every row lists its five counts as text and in its accessible name.',
   },
   {
     id: 'scroll-line-chart',

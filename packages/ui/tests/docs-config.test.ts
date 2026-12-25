@@ -134,6 +134,46 @@ describe('docs app configuration', () => {
     expect(demoKeys.sort()).toEqual([...PAGE_IDS].sort())
   })
 
+  it('wraps every chart demo in ChartFigure with caption, source, and data table', () => {
+    const demosSource = read('apps/docs/src/demos.tsx')
+    const chartDemos = [
+      'ChartFigureDemo',
+      'UnitMatrixDemo',
+      'StackedBarChartDemo',
+      'DumbbellChartDemo',
+      'RotatedBarsStageDemo',
+      'HeatmapDemo',
+      'WaffleLatticeDemo',
+      'LikertBarsDemo',
+      'ScrollLineChartDemo',
+      'ScrollyStackedColumnsDemo',
+      'ScatterPlotDemo',
+    ]
+    for (const name of chartDemos) {
+      const block =
+        new RegExp(`function ${name}\\(\\)[\\s\\S]*?\\n\\}`).exec(
+          demosSource,
+        )?.[0] ?? ''
+      expect(block, `${name} should render ChartFigure`).toContain(
+        '<ChartFigure',
+      )
+      expect(block, `${name} should set a figure number`).toMatch(
+        /fig="Fig\. \d{2}"/,
+      )
+      expect(block, `${name} should set a caption`).toContain('caption=')
+      expect(block, `${name} should set a source`).toContain('source=')
+      expect(block, `${name} should set a data table`).toContain('table=')
+    }
+  })
+
+  it('keeps chart and overlay docs claims aligned with the implementation', () => {
+    const pagesSource = read('apps/docs/src/pages.tsx')
+    expect(pagesSource).not.toContain('10 by 10')
+    expect(pagesSource).toMatch(/WaffleLattice[\s\S]*?1000 cells/)
+    expect(pagesSource).toContain('backdrop dismissal')
+    expect(pagesSource).toContain('response-scale legend')
+  })
+
   it('docs app renders a semantic props summary table for every page', () => {
     const app = read('apps/docs/src/App.tsx')
     expect(app).toContain('page.props.map')

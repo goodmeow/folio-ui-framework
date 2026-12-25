@@ -72,6 +72,64 @@ describe('useEditorialShortcuts', () => {
     expect(onNavigate).toHaveBeenCalledWith(1)
   })
 
+  it('syncs the base index when activeIndex changes externally and clamps when sections shrink', () => {
+    const onNavigate = vi.fn()
+    const { rerender } = render(
+      <Shortcuts sectionCount={5} activeIndex={2} onNavigate={onNavigate} />,
+    )
+
+    keydown(window, 'j')
+    expect(onNavigate).toHaveBeenLastCalledWith(3)
+
+    onNavigate.mockClear()
+    rerender(<Shortcuts sectionCount={5} activeIndex={1} onNavigate={onNavigate} />)
+    keydown(window, 'j')
+    expect(onNavigate).toHaveBeenLastCalledWith(2)
+    onNavigate.mockClear()
+    keydown(window, 'k')
+    expect(onNavigate).toHaveBeenLastCalledWith(1)
+
+    onNavigate.mockClear()
+    rerender(<Shortcuts sectionCount={2} activeIndex={4} onNavigate={onNavigate} />)
+    keydown(window, 'j')
+    expect(onNavigate).toHaveBeenLastCalledWith(1)
+    expect(
+      onNavigate.mock.calls.every(([index]) => index >= 0 && index < 2),
+    ).toBe(true)
+  })
+
+  it('ignores shortcuts while a modal dialog is open', () => {
+    const onNavigate = vi.fn()
+    const onToggleGrid = vi.fn()
+    const onEscape = vi.fn()
+    const options: UseEditorialShortcutsOptions = {
+      sectionCount: 5,
+      onNavigate,
+      onToggleGrid,
+      onEscape,
+    }
+    const { rerender } = render(
+      <>
+        <Shortcuts {...options} />
+        <dialog open>
+          <button type="button">Inside dialog</button>
+        </dialog>
+      </>,
+    )
+
+    const inside = screen.getByRole('button', { name: 'Inside dialog' })
+    for (const key of ['j', 'k', '1', 'g', 'Escape']) keydown(inside, key)
+    for (const key of ['j', 'g', 'Escape']) keydown(window, key)
+
+    expect(onNavigate).not.toHaveBeenCalled()
+    expect(onToggleGrid).not.toHaveBeenCalled()
+    expect(onEscape).not.toHaveBeenCalled()
+
+    rerender(<Shortcuts {...options} />)
+    keydown(window, 'j')
+    expect(onNavigate).toHaveBeenCalledWith(1)
+  })
+
   it('maps numeric keys to section indexes and ignores out-of-range jumps', () => {
     const onNavigate = vi.fn()
     const { rerender } = render(

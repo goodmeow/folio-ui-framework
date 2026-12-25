@@ -509,7 +509,8 @@ export const PAGE_PROPS = {
     {
       name: 'table',
       type: '{ columns: readonly ChartFigureColumn[]; rows: readonly Record<string, ReactNode>[] }',
-      description: 'Data exposed by the expandable accessible table.',
+      description:
+        'Data exposed by the expandable table, which is named by a screen-reader-only caption.',
     },
     {
       name: 'children',

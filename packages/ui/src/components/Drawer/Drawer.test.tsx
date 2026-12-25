@@ -25,6 +25,20 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+function rect(left: number, top: number, width: number, height: number): DOMRect {
+  return {
+    left,
+    top,
+    right: left + width,
+    bottom: top + height,
+    width,
+    height,
+    x: left,
+    y: top,
+    toJSON: () => ({}),
+  } as DOMRect
+}
+
 describe('Drawer', () => {
   it('opens through showModal once and closes when open becomes false', () => {
     const onClose = vi.fn()
@@ -63,6 +77,68 @@ describe('Drawer', () => {
     const event = new Event('cancel', { bubbles: true, cancelable: true })
     fireEvent(dialog, event)
     expect(event.defaultPrevented).toBe(true)
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('closes when the backdrop is clicked but not when content or the drawer panel is clicked', () => {
+    const onClose = vi.fn()
+    render(
+      <Drawer open onClose={onClose} title="Filters">
+        Body
+      </Drawer>,
+    )
+    const dialog = screen.getByRole('dialog')
+
+    fireEvent.click(screen.getByText('Body'))
+    expect(onClose).not.toHaveBeenCalled()
+
+    fireEvent.click(dialog)
+    expect(onClose).toHaveBeenCalledTimes(1)
+    onClose.mockClear()
+
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+      rect(320, 0, 400, 600),
+    )
+    fireEvent.click(dialog, { clientX: 400, clientY: 200 })
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('closes when pointer coordinates fall outside the drawer bounds', () => {
+    const onClose = vi.fn()
+    render(
+      <Drawer open onClose={onClose} title="Filters">
+        Body
+      </Drawer>,
+    )
+    const dialog = screen.getByRole('dialog')
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+      rect(320, 0, 400, 600),
+    )
+
+    fireEvent.click(dialog, { clientX: 40, clientY: 200 })
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores a drag-selection click that ends outside after pointerdown inside', () => {
+    const onClose = vi.fn()
+    render(
+      <Drawer open onClose={onClose} title="Filters">
+        Body
+      </Drawer>,
+    )
+    const dialog = screen.getByRole('dialog')
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(
+      rect(320, 0, 400, 600),
+    )
+
+    fireEvent.pointerDown(screen.getByText('Body'), {
+      clientX: 400,
+      clientY: 200,
+    })
+    fireEvent.click(dialog, { clientX: 40, clientY: 200 })
+    expect(onClose).not.toHaveBeenCalled()
+
+    fireEvent.click(dialog, { clientX: 40, clientY: 200 })
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 

@@ -22,11 +22,27 @@ export interface DialogProps
 }
 
 export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(
-  { open, onClose, title, children, footer, className, ...rest },
+  {
+    open,
+    onClose,
+    title,
+    children,
+    footer,
+    className,
+    onClick,
+    onPointerDown,
+    ...rest
+  },
   ref,
 ) {
   const titleId = useId()
-  const { dialogRef, onCancel, onCloseEvent } = useModalDialog(open, onClose)
+  const {
+    dialogRef,
+    onCancel,
+    onCloseEvent,
+    onBackdropClick,
+    onBackdropPointerDown,
+  } = useModalDialog(open, onClose)
   useImperativeHandle(
     ref,
     () => dialogRef.current as HTMLDialogElement,
@@ -41,6 +57,14 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog
       aria-labelledby={titleId}
       onCancel={onCancel}
       onClose={onCloseEvent}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        onBackdropPointerDown(event)
+      }}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) onBackdropClick(event)
+      }}
     >
       <header className="folio-dialog-header">
         <h2 id={titleId} className="folio-dialog-title">

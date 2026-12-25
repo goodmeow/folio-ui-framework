@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 
 export interface UseEditorialShortcutsOptions {
   sectionCount?: number
+  activeIndex?: number
   onNavigate?: (index: number) => void
   onToggleGrid?: () => void
   onEscape?: () => void
@@ -17,8 +18,23 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return editable !== null && editable.getAttribute('contenteditable') !== 'false'
 }
 
+function hasOpenModalDialog(target: EventTarget | null): boolean {
+  if (target instanceof Element && target.closest('dialog[open]')) return true
+  return document.querySelector('dialog[open]') !== null
+}
+
+function clampIndex(index: number, sectionCount: number | undefined): number {
+  if (!Number.isFinite(index)) return 0
+  const max =
+    sectionCount === undefined
+      ? Number.POSITIVE_INFINITY
+      : Math.max(0, sectionCount - 1)
+  return Math.max(0, Math.min(Math.trunc(index), max))
+}
+
 export function useEditorialShortcuts({
   sectionCount,
+  activeIndex,
   onNavigate,
   onToggleGrid,
   onEscape,
@@ -28,11 +44,13 @@ export function useEditorialShortcuts({
 
   useEffect(() => {
     if (sectionCount === undefined) return
-    currentIndex.current = Math.max(
-      0,
-      Math.min(currentIndex.current, sectionCount - 1),
-    )
+    currentIndex.current = clampIndex(currentIndex.current, sectionCount)
   }, [sectionCount])
+
+  useEffect(() => {
+    if (activeIndex === undefined) return
+    currentIndex.current = clampIndex(activeIndex, sectionCount)
+  }, [activeIndex, sectionCount])
 
   useEffect(() => {
     if (!enabled) return
@@ -41,6 +59,7 @@ export function useEditorialShortcuts({
       if (event.defaultPrevented) return
       if (event.metaKey || event.ctrlKey || event.altKey) return
       if (isTypingTarget(event.target)) return
+      if (hasOpenModalDialog(event.target)) return
 
       const count = sectionCount ?? 0
       const hasSections = count > 0 && onNavigate !== undefined

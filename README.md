@@ -179,6 +179,37 @@ export function DarkModeBridge() {
 Folio theme tokens already set `color-scheme`; if the host manages
 `color-scheme` itself, update it from the same bridge.
 
+### Keyboard shortcuts
+
+`useEditorialShortcuts` handles `j`/`k` section movement, `1`–`0` jumps, `g`
+grid toggling, and `Escape`. Pass `activeIndex` to keep its base section in
+sync with external navigation such as a `MastheadBand` pager click, and use
+`enabled` as a developer gate. Shortcuts are ignored while typing in form
+fields or when a modal dialog is open.
+
+```tsx
+const [active, setActive] = useState(0)
+const [shortcutsOn, setShortcutsOn] = useState(true)
+
+useEditorialShortcuts({
+  enabled: shortcutsOn,
+  activeIndex: active,
+  sectionCount: sections.length,
+  onNavigate: setActive,
+})
+```
+
+Single-character shortcuts should be user-disableable or remappable to satisfy
+WCAG 2.1.4 (Character Key Shortcuts); `enabled` lets you wire a preference
+toggle, or you can remap keys in your own handler.
+
+### DataIndexTable scroll area
+
+`DataIndexTable` scrolls inside a bounded wrapper (`overflow: auto`) so its
+sticky header and mobile sticky first column stay anchored to the table
+viewport instead of the page. Override `--folio-index-table-max-height`
+(default `70vh`) to change the wrapper height.
+
 ## Component catalog
 
 - **Layout:** `Spread`, `Page`, `BodyColumns`, `Rule`

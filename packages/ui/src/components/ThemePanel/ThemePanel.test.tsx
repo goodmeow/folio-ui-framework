@@ -150,6 +150,12 @@ describe('ThemePanel', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
+  it('closes from the backdrop through the shared drawer behavior', () => {
+    const { onClose } = renderPanel()
+    fireEvent.click(screen.getByRole('dialog'))
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
   it('closes from the outline close button in the footer', async () => {
     const user = userEvent.setup()
     const { onClose } = renderPanel()
