@@ -33,6 +33,11 @@ const expectedExports = [
   'useEditorialShortcuts',
   'useModalDialog',
   'announce',
+  'DataTable',
+  'DataIndexTable',
+  'toCsv',
+  'escapeCsvCell',
+  'downloadCsv',
 ]
 
 describe('public exports', () => {
