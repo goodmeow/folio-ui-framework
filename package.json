@@ -1,0 +1,10 @@
+{
+  "name": "folio-ui-framework-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "test": "npm run test -w folio-ui-framework",
+    "typecheck": "npm run typecheck -w folio-ui-framework"
+  }
+}
