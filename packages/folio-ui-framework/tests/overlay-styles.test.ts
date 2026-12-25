@@ -7,7 +7,10 @@ const componentsCss = readFileSync(
   'utf-8',
 )
 const overlayCss = componentsCss
-  .slice(componentsCss.indexOf('.folio-dialog'))
+  .slice(
+    componentsCss.indexOf('.folio-dialog'),
+    componentsCss.indexOf('/* Shell */'),
+  )
   .replace(/\/\*[\s\S]*?\*\//g, '')
 
 function declarationsFor(css: string, selector: string): string {

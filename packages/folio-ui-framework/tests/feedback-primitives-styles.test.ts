@@ -6,7 +6,10 @@ const componentsCss = readFileSync(
   resolve(process.cwd(), 'src/styles/components.css'),
   'utf-8',
 )
-const feedbackCss = componentsCss.slice(componentsCss.indexOf('.folio-badge'))
+const feedbackCss = componentsCss.slice(
+  componentsCss.indexOf('.folio-badge'),
+  componentsCss.indexOf('/* Shell */'),
+)
 
 function declarationsFor(css: string, selector: string): string {
   const blocks: string[] = []

@@ -26,7 +26,12 @@ describe('components.css', () => {
 
   it('uses sharp editorial corners and no box shadows', () => {
     expect(componentsCss).not.toMatch(/box-shadow/i)
-    for (const match of componentsCss.matchAll(/border-radius\s*:\s*([^;]+);/gi)) {
+    // The active pager circle is the single allowed round element (50%).
+    const radiusCss = componentsCss.replace(
+      /\.folio-pager-circle\s*\{[^}]*\}/g,
+      '',
+    )
+    for (const match of radiusCss.matchAll(/border-radius\s*:\s*([^;]+);/gi)) {
       expect(match[1].trim()).toMatch(/^(0|0px)$/)
     }
   })

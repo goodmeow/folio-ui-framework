@@ -61,6 +61,23 @@ export type { DrawerProps } from './components/Drawer/Drawer'
 export { ThemePanel } from './components/ThemePanel/ThemePanel'
 export type { ThemePanelProps } from './components/ThemePanel/ThemePanel'
 
+export { MastheadBand } from './components/MastheadBand/MastheadBand'
+export type {
+  MastheadBandProps,
+  MastheadSection,
+} from './components/MastheadBand/MastheadBand'
+
+export { KpiStrip } from './components/KpiStrip/KpiStrip'
+export type { KpiItem, KpiStripProps } from './components/KpiStrip/KpiStrip'
+
+export { GridOverlay } from './components/GridOverlay/GridOverlay'
+export type { GridOverlayProps } from './components/GridOverlay/GridOverlay'
+
+export { useEditorialShortcuts } from './hooks/useEditorialShortcuts'
+export type { UseEditorialShortcutsOptions } from './hooks/useEditorialShortcuts'
+
+export { announce } from './utils/announce'
+
 export { useReveal } from './hooks/useReveal'
 export type { RevealState, UseRevealOptions } from './hooks/useReveal'
 

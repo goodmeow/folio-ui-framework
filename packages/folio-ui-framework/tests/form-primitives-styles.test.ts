@@ -6,7 +6,10 @@ const componentsCss = readFileSync(
   resolve(process.cwd(), 'src/styles/components.css'),
   'utf-8',
 )
-const primitivesCss = componentsCss.slice(componentsCss.indexOf('.folio-btn'))
+const primitivesCss = componentsCss.slice(
+  componentsCss.indexOf('.folio-btn'),
+  componentsCss.indexOf('/* Shell */'),
+)
 
 describe('form primitives styles', () => {
   it('defines all form primitive classes', () => {
