@@ -1,4 +1,5 @@
-import { render } from '@testing-library/react'
+import { createRef } from 'react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { GridOverlay } from './GridOverlay'
 
@@ -23,5 +24,27 @@ describe('GridOverlay', () => {
     for (const column of columns) {
       expect(column.tagName).toBe('SPAN')
     }
+  })
+
+  it('forwards ref, merges className, spreads native attributes, and keeps aria-hidden', () => {
+    const ref = createRef<HTMLDivElement>()
+    render(
+      <GridOverlay
+        ref={ref}
+        visible
+        id="editorial-grid"
+        className="custom-grid"
+        data-testid="grid"
+        aria-hidden="false"
+      />,
+    )
+
+    const overlay = screen.getByTestId('grid')
+    expect(overlay).toHaveClass('folio-grid-overlay', 'custom-grid')
+    expect(overlay).toHaveAttribute('id', 'editorial-grid')
+    expect(overlay).toHaveAttribute('aria-hidden', 'true')
+    expect(ref.current).toBe(overlay)
+    expect(ref.current).toBeInstanceOf(HTMLDivElement)
+    expect(GridOverlay.displayName).toBe('FolioGridOverlay')
   })
 })

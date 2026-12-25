@@ -100,7 +100,7 @@ export const MastheadBand = forwardRef<HTMLElement, MastheadBandProps>(
             <>
               <nav className="folio-band-pager" aria-label="Sections">
                 {sections.map((section, index) => {
-                  const active = index === activeSection
+                  const active = index === activeIndex
                   const number = formatNumber(index + 1)
                   return (
                     <button
@@ -141,7 +141,7 @@ export const MastheadBand = forwardRef<HTMLElement, MastheadBandProps>(
               {pagerOpen && (
                 <ul id={dropdownId} className="folio-band-pager-dropdown">
                   {sections.map((section, index) => {
-                    const active = index === activeSection
+                    const active = index === activeIndex
                     return (
                       <li key={section.id}>
                         <button

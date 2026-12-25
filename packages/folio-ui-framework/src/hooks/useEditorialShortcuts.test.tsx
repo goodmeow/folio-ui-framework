@@ -39,6 +39,29 @@ describe('useEditorialShortcuts', () => {
     expect(onNavigate).toHaveBeenCalledWith(0)
   })
 
+  it('clamps navigation to the new range when sectionCount shrinks', () => {
+    const onNavigate = vi.fn()
+    const { rerender } = render(
+      <Shortcuts sectionCount={5} onNavigate={onNavigate} />,
+    )
+
+    keydown(window, '5')
+    expect(onNavigate).toHaveBeenLastCalledWith(4)
+
+    onNavigate.mockClear()
+    rerender(<Shortcuts sectionCount={2} onNavigate={onNavigate} />)
+
+    keydown(window, 'k')
+    expect(onNavigate).toHaveBeenCalledWith(0)
+    expect(
+      onNavigate.mock.calls.every(([index]) => index >= 0 && index < 2),
+    ).toBe(true)
+
+    onNavigate.mockClear()
+    keydown(window, 'j')
+    expect(onNavigate).toHaveBeenCalledWith(1)
+  })
+
   it('maps numeric keys to section indexes and ignores out-of-range jumps', () => {
     const onNavigate = vi.fn()
     const { rerender } = render(

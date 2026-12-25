@@ -102,6 +102,37 @@ describe('MastheadBand', () => {
     expect(onNavigate.mock.calls).toEqual([[2], [0]])
   })
 
+  it('clamps an out-of-range activeSection across pager, dropdown, and toggle label', () => {
+    const { container } = render(
+      <MastheadBand
+        folio="002"
+        title="The Quiet Machine"
+        sections={sections}
+        activeSection={99}
+        previewProgress={0}
+      />,
+    )
+
+    const pager = container.querySelector<HTMLElement>('.folio-band-pager')
+    const buttons = within(pager as HTMLElement).getAllByRole('button')
+    expect(buttons[0]).not.toHaveAttribute('aria-current')
+    expect(buttons[2]).toHaveAttribute('aria-current', 'page')
+    expect(buttons[2]).toHaveClass('folio-pager-active')
+
+    const toggle = container.querySelector<HTMLButtonElement>(
+      '.folio-band-pager-toggle',
+    )
+    expect(toggle).toHaveTextContent('Section 03 / 03')
+    fireEvent.click(toggle as HTMLButtonElement)
+
+    const dropdown = container.querySelector<HTMLElement>(
+      '.folio-band-pager-dropdown',
+    )
+    const items = within(dropdown as HTMLElement).getAllByRole('button')
+    expect(items[0]).not.toHaveAttribute('aria-current')
+    expect(items[2]).toHaveAttribute('aria-current', 'page')
+  })
+
   it('toggles the mobile pager dropdown and navigates from it', () => {
     const onNavigate = vi.fn()
     const { container } = render(

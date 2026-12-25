@@ -27,6 +27,14 @@ export function useEditorialShortcuts({
   const currentIndex = useRef(0)
 
   useEffect(() => {
+    if (sectionCount === undefined) return
+    currentIndex.current = Math.max(
+      0,
+      Math.min(currentIndex.current, sectionCount - 1),
+    )
+  }, [sectionCount])
+
+  useEffect(() => {
     if (!enabled) return
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -36,16 +44,17 @@ export function useEditorialShortcuts({
 
       const count = sectionCount ?? 0
       const hasSections = count > 0 && onNavigate !== undefined
+      const baseIndex = Math.min(currentIndex.current, count - 1)
 
       switch (event.key) {
         case 'j':
           if (!hasSections) return
-          currentIndex.current = Math.min(currentIndex.current + 1, count - 1)
+          currentIndex.current = Math.min(baseIndex + 1, count - 1)
           onNavigate?.(currentIndex.current)
           return
         case 'k':
           if (!hasSections) return
-          currentIndex.current = Math.max(currentIndex.current - 1, 0)
+          currentIndex.current = Math.max(baseIndex - 1, 0)
           onNavigate?.(currentIndex.current)
           return
         case 'g':
