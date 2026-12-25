@@ -79,7 +79,7 @@ export function UnitMatrix({
 
   return (
     <div className="folio-unit-matrix-chart">
-      {groupList.length > 0 || items.length > 0 ? (
+      {groupList.length > 0 ? (
         <div
           className="folio-seg-group"
           role="group"
@@ -112,7 +112,7 @@ export function UnitMatrix({
         <svg
           className="folio-unit-matrix"
           viewBox={`0 0 ${width} ${height}`}
-          role="img"
+          role="group"
           aria-label={title ?? 'Unit matrix'}
         >
           {visible.map((item, index) => {
@@ -131,6 +131,7 @@ export function UnitMatrix({
                 tabIndex={0}
                 role="button"
                 aria-label={`${item.label}: ${format(item.value)}`}
+                onFocus={() => announce(`${item.label}: ${format(item.value)}`)}
                 onClick={() => activate(item)}
                 onKeyDown={(event) => handleKeyDown(event, item)}
               >

@@ -39,8 +39,9 @@ describe('UnitMatrix', () => {
       />,
     )
 
-    const svg = screen.getByRole('img', { name: 'Regional coverage' })
+    const svg = screen.getByRole('group', { name: 'Regional coverage' })
     expect(svg).toHaveClass('folio-unit-matrix')
+    expect(svg).toHaveAttribute('role', 'group')
     expect(svg).toHaveAttribute('viewBox')
 
     const rendered = rects(container)
@@ -64,6 +65,24 @@ describe('UnitMatrix', () => {
     const rendered = rects(container)
     expect(rendered[0].querySelector('title')?.textContent).toBe('42')
     expect(rendered[0]).toHaveAttribute('aria-label', 'North: 42')
+  })
+
+  it('announces item label and value on focus', () => {
+    const { container } = render(
+      <UnitMatrix items={items} valueFormat={(value) => `${value}%`} />,
+    )
+    fireEvent.focus(rects(container)[0])
+    expect(announceMock).toHaveBeenCalledTimes(1)
+    expect(announceMock).toHaveBeenCalledWith('North: 42%')
+  })
+
+  it('omits the filter row when no items are grouped', () => {
+    const { container } = render(
+      <UnitMatrix items={[{ id: 'solo', label: 'Solo', value: 7 }]} />,
+    )
+    expect(container.querySelector('.folio-seg-group')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'All' })).toBeNull()
+    expect(rects(container)).toHaveLength(1)
   })
 
   it('filters visible items through All and group buttons', () => {

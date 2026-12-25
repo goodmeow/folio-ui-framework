@@ -178,10 +178,6 @@
   background: var(--paper);
 }
 
-.folio-dumbbell-row {
-  transition: transform var(--d-2) var(--ease-in-out);
-}
-
 .folio-dumbbell-label {
   fill: var(--ink);
   font-family: var(--font-sans);
@@ -294,7 +290,6 @@
 @media (prefers-reduced-motion: reduce) {
   .folio-unit-rect,
   .folio-stacked-seg,
-  .folio-dumbbell-row,
   .folio-rot-bar {
     transition: none;
   }

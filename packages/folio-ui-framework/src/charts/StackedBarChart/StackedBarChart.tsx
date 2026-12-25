@@ -56,7 +56,7 @@ export function StackedBarChart({
         className="folio-stacked-bar"
         viewBox={`0 0 100 ${BAR_HEIGHT}`}
         preserveAspectRatio="none"
-        role="img"
+        role="group"
         aria-label={title ?? 'Stacked bar chart'}
       >
         {bars.map((bar) => {
@@ -69,10 +69,9 @@ export function StackedBarChart({
               y={0}
               width={bar.width}
               height={BAR_HEIGHT}
-              tabIndex={0}
+              tabIndex={bar.width > 0 ? 0 : undefined}
               aria-label={label}
               onFocus={() => announce(label)}
-              onClick={() => announce(label)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault()

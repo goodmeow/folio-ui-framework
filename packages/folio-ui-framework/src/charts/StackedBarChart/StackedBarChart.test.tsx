@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   StackedBarChart,
@@ -46,8 +47,9 @@ describe('StackedBarChart', () => {
       />,
     )
 
-    const svg = screen.getByRole('img', { name: 'Share of total' })
+    const svg = screen.getByRole('group', { name: 'Share of total' })
     expect(svg).toHaveClass('folio-stacked-bar')
+    expect(svg).toHaveAttribute('role', 'group')
     expect(svg).toHaveAttribute('viewBox')
 
     const rects = segRects(container)
@@ -112,6 +114,15 @@ describe('StackedBarChart', () => {
     expect(announceMock).toHaveBeenCalledWith('Beta: 30 pts')
   })
 
+  it('announces once for a pointer click', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<StackedBarChart segments={segments} />)
+    announceMock.mockClear()
+    await user.click(segRects(container)[0])
+    expect(announceMock).toHaveBeenCalledTimes(1)
+    expect(announceMock).toHaveBeenCalledWith('Alpha: 50')
+  })
+
   it('shows an empty state when segments are missing or total is not positive', () => {
     const { container, rerender } = render(<StackedBarChart segments={[]} />)
     expect(container.querySelector('.folio-chart-empty')).not.toBeNull()
@@ -145,9 +156,12 @@ describe('StackedBarChart', () => {
     expect(rects).toHaveLength(3)
     expectNoNonFinite(container)
     expect(rects[0]).toHaveAttribute('width', '0')
+    expect(rects[0]).not.toHaveAttribute('tabindex')
     expect(rects[0]).toHaveAttribute('aria-label', 'Negative: 0%')
+    expect(rects[1]).toHaveAttribute('tabindex', '0')
     expect(rects[1]).toHaveAttribute('width', '100')
     expect(rects[1]).toHaveAttribute('x', '0')
     expect(rects[2]).toHaveAttribute('width', '0')
+    expect(rects[2]).not.toHaveAttribute('tabindex')
   })
 })
