@@ -74,7 +74,7 @@ function OverviewDemo() {
       <div className="folio-docs-row">
         <Badge variant="band">Folio 001</Badge>
         <Badge variant="follow">7 WCAG AA themes</Badge>
-        <Badge variant="sub">v0.1.0</Badge>
+        <Badge variant="sub">v{__FOLIO_VERSION__}</Badge>
       </div>
       <Segmented
         options={EDITION_OPTIONS}

@@ -13,10 +13,11 @@ const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:
 const version = readFileSync(resolve(root, 'VERSION'), 'utf8').trim()
 if (!SEMVER.test(version)) errors.push(`VERSION is not semver: ${version}`)
 
+const docsPackage = readJson('apps/docs/package.json')
 const manifests = {
   'package.json': readJson('package.json').version,
   'packages/ui/package.json': readJson('packages/ui/package.json').version,
-  'apps/docs/package.json': readJson('apps/docs/package.json').version,
+  'apps/docs/package.json': docsPackage.version,
 }
 
 const lock = readJson('package-lock.json')
@@ -26,6 +27,19 @@ manifests['package-lock.json packages["apps/docs"]'] = lock.packages?.['apps/doc
 
 for (const [label, value] of Object.entries(manifests)) {
   if (value !== version) errors.push(`${label} version ${value ?? '<missing>'} != VERSION ${version}`)
+}
+
+const docsDependency = docsPackage.dependencies?.['folio-ui-framework']
+if (docsDependency !== version) {
+  errors.push(
+    `apps/docs/package.json dependency folio-ui-framework ${docsDependency ?? '<missing>'} != VERSION ${version}`,
+  )
+}
+const lockDocsDependency = lock.packages?.['apps/docs']?.dependencies?.['folio-ui-framework']
+if (lockDocsDependency !== version) {
+  errors.push(
+    `package-lock.json packages["apps/docs"] dependency folio-ui-framework ${lockDocsDependency ?? '<missing>'} != VERSION ${version}`,
+  )
 }
 
 const changelog = readFileSync(resolve(root, 'CHANGELOG.md'), 'utf8')

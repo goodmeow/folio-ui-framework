@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { FOLIO_THEME_IDS } from './themes'
+import { FOLIO_THEME_IDS, type FolioThemeId } from './themes'
 import { getThemeInitScript } from './init'
 
 function stubDark(dark: boolean) {
@@ -50,11 +50,36 @@ describe('getThemeInitScript', () => {
     expect(document.documentElement.dataset.theme).toBe('night-edition')
   })
 
-  it('prefers a valid saved theme over dark mode', () => {
+  it('prefers a valid saved theme over dark mode and defaultTheme', () => {
     stubDark(true)
     localStorage.setItem('folio-theme', 'forest-ochre')
-    runScript(getThemeInitScript())
+    runScript(getThemeInitScript({ defaultTheme: 'newsprint' }))
     expect(document.documentElement.dataset.theme).toBe('forest-ochre')
+  })
+
+  it('uses defaultTheme when nothing is saved and dark mode is not preferred', () => {
+    runScript(getThemeInitScript({ defaultTheme: 'newsprint' }))
+    expect(document.documentElement.dataset.theme).toBe('newsprint')
+  })
+
+  it('keeps night-edition for dark preference over defaultTheme when nothing is saved', () => {
+    stubDark(true)
+    runScript(getThemeInitScript({ defaultTheme: 'newsprint' }))
+    expect(document.documentElement.dataset.theme).toBe('night-edition')
+  })
+
+  it('falls back to lavender-press for invalid defaultTheme and serializes safely', () => {
+    const malicious = 'x"</script><script>alert(1)</script>' as FolioThemeId
+    const script = getThemeInitScript({ defaultTheme: malicious })
+    expect(script).not.toContain('</script>')
+    expect(script).not.toContain('alert(1)')
+    expect(() => runScript(script)).not.toThrow()
+    expect(document.documentElement.dataset.theme).toBe('lavender-press')
+
+    delete document.documentElement.dataset.theme
+    stubDark(true)
+    runScript(getThemeInitScript({ defaultTheme: 'bogus' as FolioThemeId }))
+    expect(document.documentElement.dataset.theme).toBe('night-edition')
   })
 
   it('falls back for invalid saved themes', () => {

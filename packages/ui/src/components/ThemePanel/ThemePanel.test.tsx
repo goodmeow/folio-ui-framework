@@ -1,9 +1,10 @@
 import { createRef } from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FOLIO_THEMES, FOLIO_THEME_IDS } from '../../theme/themes'
 import { ThemeProvider } from '../../theme/ThemeProvider'
+import { applyTheme } from '../../theme/theme'
 import { ThemePanel } from './ThemePanel'
 
 let showModal: ReturnType<typeof vi.fn>
@@ -74,6 +75,10 @@ describe('ThemePanel', () => {
   it('updates the live theme and checked radio for every theme id', async () => {
     const user = userEvent.setup()
     renderPanel()
+    expect(localStorage.getItem('folio-theme')).toBeNull()
+    await user.click(
+      screen.getByRole('radio', { name: /Newsprint/ }) as HTMLInputElement,
+    )
     for (const theme of FOLIO_THEMES) {
       const radio = screen.getByRole('radio', {
         name: new RegExp(theme.label),
@@ -87,6 +92,20 @@ describe('ThemePanel', () => {
         expect(other.checked).toBe(other.value === theme.id)
       }
     }
+  })
+
+  it('syncs the checked radio when applyTheme is called externally', () => {
+    renderPanel()
+
+    act(() => {
+      applyTheme('forest-ochre')
+    })
+
+    const radio = screen.getByRole('radio', {
+      name: /Forest & Ochre/,
+    }) as HTMLInputElement
+    expect(radio).toBeChecked()
+    expect(document.documentElement.dataset.theme).toBe('forest-ochre')
   })
 
   it('renders a miniature swatch preview from theme swatch tokens for all 7 themes', () => {

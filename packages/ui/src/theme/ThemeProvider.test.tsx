@@ -2,6 +2,7 @@ import { Component, type ReactNode } from 'react'
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ThemeProvider } from './ThemeProvider'
+import { applyTheme } from './theme'
 import { useTheme } from './useTheme'
 import type { FolioThemeId } from './themes'
 
@@ -55,10 +56,12 @@ describe('ThemeProvider and useTheme', () => {
     expect(screen.getByTestId('theme')).toHaveTextContent('lavender-press')
     expect(screen.getByTestId('count')).toHaveTextContent('7')
     expect(document.documentElement.dataset.theme).toBe('lavender-press')
+    expect(localStorage.getItem('folio-theme')).toBeNull()
   })
 
-  it('uses a valid saved theme over defaultTheme and applies it on mount', () => {
+  it('uses a valid saved theme over defaultTheme and applies it on mount without rewriting storage', () => {
     localStorage.setItem('folio-theme', 'forest-ochre')
+    const setItem = vi.spyOn(Storage.prototype, 'setItem')
     render(
       <ThemeProvider defaultTheme="newsprint">
         <Probe />
@@ -66,6 +69,8 @@ describe('ThemeProvider and useTheme', () => {
     )
     expect(screen.getByTestId('theme')).toHaveTextContent('forest-ochre')
     expect(document.documentElement.dataset.theme).toBe('forest-ochre')
+    expect(localStorage.getItem('folio-theme')).toBe('forest-ochre')
+    expect(setItem).not.toHaveBeenCalled()
   })
 
   it('reads a valid saved theme from a custom storageKey over defaultTheme', () => {
@@ -88,6 +93,7 @@ describe('ThemeProvider and useTheme', () => {
     )
     expect(screen.getByTestId('theme')).toHaveTextContent('newsprint')
     expect(document.documentElement.dataset.theme).toBe('newsprint')
+    expect(localStorage.getItem('folio-theme')).toBeNull()
     unmount()
 
     localStorage.clear()
@@ -98,6 +104,7 @@ describe('ThemeProvider and useTheme', () => {
     )
     expect(screen.getByTestId('theme')).toHaveTextContent('lavender-press')
     expect(document.documentElement.dataset.theme).toBe('lavender-press')
+    expect(localStorage.getItem('folio-theme')).toBeNull()
   })
 
   it('initializes night-edition when prefers-color-scheme is dark and storage is empty', () => {
@@ -109,6 +116,7 @@ describe('ThemeProvider and useTheme', () => {
     )
     expect(screen.getByTestId('theme')).toHaveTextContent('night-edition')
     expect(document.documentElement.dataset.theme).toBe('night-edition')
+    expect(localStorage.getItem('folio-theme')).toBeNull()
   })
 
   it('switches theme on click, persists, and dispatches the change event', () => {
@@ -158,17 +166,73 @@ describe('ThemeProvider and useTheme', () => {
     expect(localStorage.getItem('folio-theme')).toBeNull()
   })
 
-  it('writes to a custom storageKey', () => {
+  it('writes explicit changes to a custom storageKey without writing on mount', () => {
     render(
       <ThemeProvider storageKey="app-theme">
         <Probe />
       </ThemeProvider>,
     )
-    expect(localStorage.getItem('app-theme')).toBe('lavender-press')
+    expect(localStorage.getItem('app-theme')).toBeNull()
     expect(localStorage.getItem('folio-theme')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'switch' }))
     expect(localStorage.getItem('app-theme')).toBe('forest-ochre')
+    expect(localStorage.getItem('folio-theme')).toBeNull()
+  })
+
+  it('syncs state when applyTheme is called externally', () => {
+    render(
+      <ThemeProvider>
+        <Probe />
+      </ThemeProvider>,
+    )
+    expect(screen.getByTestId('theme')).toHaveTextContent('lavender-press')
+
+    act(() => {
+      applyTheme('forest-ochre')
+    })
+
+    expect(screen.getByTestId('theme')).toHaveTextContent('forest-ochre')
+    expect(document.documentElement.dataset.theme).toBe('forest-ochre')
+    expect(localStorage.getItem('folio-theme')).toBe('forest-ochre')
+  })
+
+  it('ignores invalid external themechange events', () => {
+    render(
+      <ThemeProvider>
+        <Probe />
+      </ThemeProvider>,
+    )
+
+    act(() => {
+      document.dispatchEvent(
+        new CustomEvent('folio:themechange', {
+          detail: { theme: 'bogus' },
+        }),
+      )
+      document.dispatchEvent(
+        new CustomEvent('folio:themechange', { detail: null }),
+      )
+    })
+
+    expect(screen.getByTestId('theme')).toHaveTextContent('lavender-press')
+    expect(document.documentElement.dataset.theme).toBe('lavender-press')
+  })
+
+  it('removes the themechange listener on unmount', () => {
+    const removeListener = vi.spyOn(document, 'removeEventListener')
+    const { unmount } = render(
+      <ThemeProvider>
+        <Probe />
+      </ThemeProvider>,
+    )
+
+    unmount()
+
+    expect(removeListener).toHaveBeenCalledWith(
+      'folio:themechange',
+      expect.any(Function),
+    )
   })
 
   it('throws when useTheme is used outside ThemeProvider', () => {

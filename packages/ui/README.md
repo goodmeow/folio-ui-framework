@@ -17,6 +17,24 @@ dependencies, and uses React/ReactDOM as peers.
 npm install folio-ui-framework
 ```
 
+### Local or landing-style consumption
+
+The package is licensed `GPL-3.0-only`; consuming apps must comply with that
+license (see [`LICENSE`](./LICENSE)). From the repository root, build and pack
+a local tarball:
+
+```bash
+npm run build
+npm pack -w folio-ui-framework
+# In the consuming app:
+npm install ../folio/folio-ui-framework-<version>.tgz
+# Or install the built workspace package directly:
+npm install file:../folio/packages/ui
+```
+
+Keep the consuming app's React and ReactDOM within the peer range
+`>=18.3.0 <20`, and rebuild/re-pack after library source changes.
+
 ## Quickstart
 
 ```tsx
@@ -77,9 +95,21 @@ export default defineConfig({
 })
 ```
 
-The generated inline script allowlists the 7 theme ids, reads
-`localStorage['folio-theme']` inside a `try/catch`, and falls back to
-`prefers-color-scheme: dark` → `night-edition`, otherwise `lavender-press`.
+Pass `defaultTheme` to match `ThemeProvider`'s `defaultTheme` (for example
+`getThemeInitScript({ defaultTheme: 'newsprint' })`); `storageKey` can also be
+customized.
+
+The generated inline script allowlists the 7 theme ids, reads the configured
+`localStorage` key inside a `try/catch`, and resolves a valid saved theme first.
+With no saved choice it prefers `prefers-color-scheme: dark` →
+`night-edition`, otherwise the configured `defaultTheme` (`lavender-press` when
+omitted or invalid). `ThemeProvider` applies the resolved initial theme to the
+DOM with `persist: false`: implicit OS/default fallbacks are not written to
+storage on mount, saved values are not rewritten, and `localStorage` is only
+updated when the user calls `setTheme()` (honoring the `persist` prop) or code
+calls `applyTheme()` with persistence enabled. Calling `applyTheme()` directly
+still syncs mounted providers, `useTheme()`, and `ThemePanel` via the
+`folio:themechange` event.
 
 ## Themes
 
@@ -97,6 +127,53 @@ Seven built-in themes (`FOLIO_THEMES`), persisted under `localStorage['folio-the
 
 Use `ThemeProvider` with `useTheme()` (`{ theme, setTheme, themes }`), render
 `ThemePanel` for the built-in 7-theme switcher, or call `applyTheme()` directly.
+`ThemeProvider` persists only explicit `setTheme()` changes and stays in sync
+with external `applyTheme()` calls.
+
+## Integration
+
+### Tailwind CSS v4 and CSS layers
+
+Folio CSS is unlayered by default. Imported directly, it outranks Tailwind
+v4's layered utilities regardless of import order. To let Tailwind utilities
+override Folio component styles, import Folio into a cascade layer before
+`utilities`:
+
+```css
+@layer theme, base, components, folio, utilities;
+@import 'tailwindcss';
+@import 'folio-ui-framework/styles.css' layer(folio);
+```
+
+Both systems define unprefixed `--font-sans`, `--font-mono`, `--ease-out`, and
+`--ease-in-out`, so those variables can collide; set the values you want after
+both imports or theme one side explicitly. Do not import
+`folio-ui-framework/base.css` if the host owns global typography — `styles.css`
+is `.folio-` scoped and leaves `body` and headings alone.
+
+### Theme ownership
+
+One system should own `document.documentElement.dataset.theme`. Folio uses
+theme ids (`lavender-press`, `night-edition`, `forest-ochre`, etc.) rather than
+a `.dark` class. If the host needs class-based dark mode, bridge to it from
+`useTheme()` instead of running two theme writers:
+
+```tsx
+import { useEffect } from 'react'
+import { FOLIO_THEMES, useTheme } from 'folio-ui-framework'
+
+export function DarkModeBridge() {
+  const { theme } = useTheme()
+  const dark = FOLIO_THEMES.find((item) => item.id === theme)?.dark ?? false
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+  }, [dark])
+  return null
+}
+```
+
+Folio theme tokens already set `color-scheme`; if the host manages
+`color-scheme` itself, update it from the same bridge.
 
 ## Component catalog
 

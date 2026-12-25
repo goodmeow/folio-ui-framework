@@ -34,7 +34,7 @@ Run from the repository root:
 | `npm run docs:dev` | Build the library then start the Vite docs/playground dev server |
 | `npm run docs:build` | Production build of the docs app |
 | `npm run sanitize` | Scan tracked files for local absolute paths/secrets |
-| `npm run version:check` | Verify `VERSION`, package manifests, lockfile, and `CHANGELOG.md` stay in sync |
+| `npm run version:check` | Verify `VERSION`, package manifests (including the docs dependency on `folio-ui-framework`), lockfile, and `CHANGELOG.md` stay in sync |
 
 Before opening a PR, run:
 
@@ -100,6 +100,21 @@ scripts/                     # Repo hygiene: sanitize and version check/bump
   filtered/sorted rows.
 - All code, tests, comments, docs, and UI copy are in English.
 - See `AGENTS.md` for a deeper agent-oriented guide to the same invariants.
+
+## Consumer integration notes
+
+- Folio CSS is unlayered. When changing CSS constants or theme tokens, keep the
+  README guidance in sync: Tailwind v4 users can import
+  `folio-ui-framework/styles.css` with `layer(folio)` before `utilities`, and
+  unprefixed `--font-sans`, `--font-mono`, `--ease-out`, and `--ease-in-out`
+  can collide with Tailwind v4 theme variables. Do not suggest importing
+  `base.css` when the host owns global typography.
+- One system owns `document.documentElement.dataset.theme`. Folio theme ids
+  map to host class-based dark mode (`.dark`/`color-scheme`) through
+  `useTheme()`, never a second independent theme writer.
+- Keep the root `README.md` and `packages/ui/README.md` public export lists,
+  theme guidance, and integration notes in sync; the package README ships to
+  npm.
 
 ## Security and repo hygiene
 

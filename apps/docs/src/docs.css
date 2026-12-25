@@ -111,6 +111,13 @@
   max-width: 1040px;
 }
 
+@media (min-width: 1024px) {
+  .folio-docs-main .folio-docs-page {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+}
+
 .folio-docs-kicker {
   margin: 0;
   color: var(--ink-3);

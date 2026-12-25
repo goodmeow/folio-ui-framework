@@ -12,11 +12,30 @@ describe('repository hygiene and versioning', () => {
     expect(JSON.parse(read('package.json')).version).toBe(version)
     expect(JSON.parse(read('packages/ui/package.json')).version).toBe(version)
     expect(JSON.parse(read('apps/docs/package.json')).version).toBe(version)
+    expect(
+      JSON.parse(read('apps/docs/package.json')).dependencies?.[
+        'folio-ui-framework'
+      ],
+    ).toBe(version)
     const lock = JSON.parse(read('package-lock.json'))
     expect(lock.packages[''].version).toBe(version)
     expect(lock.packages['packages/ui'].version).toBe(version)
     expect(lock.packages['apps/docs'].version).toBe(version)
+    expect(
+      lock.packages['apps/docs'].dependencies?.['folio-ui-framework'],
+    ).toBe(version)
     expect(read('CHANGELOG.md')).toContain(`## [${version}]`)
+  })
+
+  it('keeps root and package README public export lists in sync', () => {
+    const exportCatalog = (readme: string) =>
+      /- \*\*Theme & utilities:\*\*([\s\S]*?)(?:\n\n|$)/.exec(readme)?.[1]
+        ?.replace(/\s+/g, ' ')
+        .trim() ?? ''
+    const rootCatalog = exportCatalog(read('README.md'))
+    expect(rootCatalog).toBe(exportCatalog(read('packages/ui/README.md')))
+    expect(rootCatalog).toContain('FOLIO_THEME_IDS')
+    expect(rootCatalog).toContain('ThemeContext')
   })
 
   it('declares the GPL-3.0-only project license consistently', () => {

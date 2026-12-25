@@ -85,6 +85,12 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   zero-FOUC inline script in `index.html` must match `getThemeInitScript()`.
   Every page includes live demo, usage snippet, props summary, accessibility
   note.
+- **Consumer integration:** keep root and `packages/ui/README.md` in sync
+  (exports, theme runtime behavior, integration guidance). Document Folio CSS
+  as unlayered (Tailwind v4 recipe using `layer(folio)` before `utilities`,
+  colliding `--font-sans`/`--font-mono`/`--ease-out`/`--ease-in-out`, optional
+  `base.css`) and single-owner theme guidance (`dataset.theme` ids bridged to
+  host `.dark`/`color-scheme` via `useTheme()`).
 - **Language:** all code, UI copy, docs, comments, commits in English.
 - **Dependencies:** library has zero runtime dependencies; React/ReactDOM are
   peers (`>=18.3.0 <20`). Dev tooling only in devDependencies.
@@ -95,8 +101,8 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   workspace `package.json` manifests and preserve the Google AI Studio
   attribution in `THIRD_PARTY_NOTICES.md`.
 - `VERSION` is the source of truth (`MAJOR.MINOR.PATCH`, SemVer). Root,
-  library, and docs `package.json` versions, plus `package-lock.json`
-  workspace entries, stay in sync.
+  library, and docs `package.json` versions, the docs dependency
+  `folio-ui-framework`, and `package-lock.json` workspace entries stay in sync.
 - `npm run version:bump -- <semver>` updates all version fields; add the
   matching `## [<version>]` section to `CHANGELOG.md`, then run
   `npm run version:check`.

@@ -51,7 +51,18 @@ export function ThemeProvider({
   })
 
   useEffect(() => {
-    applyTheme(theme, { animate: false, persist, storageKey })
+    applyTheme(theme, { animate: false, persist: false, storageKey })
+
+    const handleThemeChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ theme?: unknown }>).detail
+      if (!detail || !isFolioThemeId(detail.theme)) return
+      const next = detail.theme
+      setThemeState((current) => (current === next ? current : next))
+    }
+
+    document.addEventListener('folio:themechange', handleThemeChange)
+    return () =>
+      document.removeEventListener('folio:themechange', handleThemeChange)
   }, [])
 
   const setTheme = (next: FolioThemeId) => {

@@ -32,7 +32,7 @@ export const PAGE_PROPS = {
       type: '({ defaultTheme?: FolioThemeId; storageKey?: string; persist?: boolean; children: ReactNode }) => JSX.Element',
       defaultValue: "storageKey = 'folio-theme'",
       description:
-        'Provides theme context, restores the saved or preferred theme on mount, and persists changes.',
+        'Provides theme context, restores the saved or preferred theme on mount, persists explicit changes, and syncs external applyTheme() calls.',
     },
     {
       name: 'useTheme',
@@ -91,7 +91,7 @@ export const PAGE_PROPS = {
       name: 'getThemeInitScript',
       type: '(options?: ThemeInitScriptOptions) => string',
       description:
-        'Returns the allowlisted zero-FOUC inline script that sets `data-theme` before first paint.',
+        'Returns the allowlisted zero-FOUC inline script that sets `data-theme` before first paint; options support `storageKey` and `defaultTheme`.',
     },
   ],
   button: [

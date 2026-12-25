@@ -159,7 +159,9 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.build).toContain('tsc --noEmit')
     expect(pkg.scripts?.build).toContain('vite build')
     expect(pkg.scripts?.preview).toBe('vite preview')
-    expect(pkg.dependencies?.['folio-ui-framework']).toBe('0.1.0')
+    expect(pkg.dependencies?.['folio-ui-framework']).toBe(
+      read('VERSION').trim(),
+    )
     expect(pkg.dependencies?.react).toBe('^18.3.1')
     expect(pkg.dependencies?.['react-dom']).toBe('^18.3.1')
     for (const devDependency of [
@@ -173,6 +175,31 @@ describe('docs app configuration', () => {
         devDependency,
       )
     }
+  })
+
+  it('docs version badge reads root VERSION through a Vite define', () => {
+    const viteConfig = read('apps/docs/vite.config.ts')
+    const envDeclaration = read('apps/docs/src/vite-env.d.ts')
+    const demosSource = read('apps/docs/src/demos.tsx')
+
+    expect(viteConfig).toContain('VERSION')
+    expect(viteConfig).toContain('__FOLIO_VERSION__')
+    expect(envDeclaration).toContain('__FOLIO_VERSION__')
+    expect(demosSource).toContain('__FOLIO_VERSION__')
+    expect(demosSource).not.toMatch(/\bv\d+\.\d+\.\d+\b/)
+  })
+
+  it('docs main page spans the full spread grid width', () => {
+    const app = read('apps/docs/src/App.tsx')
+    const css = read('apps/docs/src/docs.css')
+
+    expect(app).toMatch(/<Page\s+side="left"\s+className="folio-docs-page"/)
+    expect(css).toMatch(
+      /\.folio-docs-main\s+\.folio-docs-page\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/,
+    )
+    expect(css).toMatch(
+      /\.folio-docs-main\s+\.folio-docs-page\s*\{[^}]*padding:\s*0/,
+    )
   })
 
   it('root package defines docs build and dev scripts', () => {
