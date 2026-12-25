@@ -88,6 +88,79 @@ export type {
   DataIndexTableProps,
 } from './components/DataIndexTable/DataIndexTable'
 
+export {
+  clamp,
+  extent,
+  linePoints,
+  olsRegression,
+  scaleLinear,
+} from './charts/chart-math'
+
+export { ChartFigure } from './charts/ChartFigure'
+export type {
+  ChartFigureColumn,
+  ChartFigureProps,
+} from './charts/ChartFigure'
+
+export { useChartWidth } from './charts/useChartWidth'
+export type { UseChartWidthResult } from './charts/useChartWidth'
+
+export { UnitMatrix } from './charts/UnitMatrix/UnitMatrix'
+export type {
+  UnitMatrixItem,
+  UnitMatrixProps,
+} from './charts/UnitMatrix/UnitMatrix'
+
+export { StackedBarChart } from './charts/StackedBarChart/StackedBarChart'
+export type {
+  StackedBarChartProps,
+  StackedBarSegment,
+} from './charts/StackedBarChart/StackedBarChart'
+
+export { DumbbellChart } from './charts/DumbbellChart/DumbbellChart'
+export type {
+  DumbbellChartProps,
+  DumbbellRow,
+} from './charts/DumbbellChart/DumbbellChart'
+
+export { RotatedBarsStage } from './charts/RotatedBarsStage/RotatedBarsStage'
+export type {
+  RotatedBarItem,
+  RotatedBarsStageProps,
+} from './charts/RotatedBarsStage/RotatedBarsStage'
+
+export { Heatmap } from './charts/Heatmap/Heatmap'
+export type { HeatmapProps } from './charts/Heatmap/Heatmap'
+
+export { WaffleLattice } from './charts/WaffleLattice/WaffleLattice'
+export type { WaffleLatticeProps } from './charts/WaffleLattice/WaffleLattice'
+
+export { LikertBars } from './charts/LikertBars/LikertBars'
+export type {
+  LikertBarsProps,
+  LikertRow,
+} from './charts/LikertBars/LikertBars'
+
+export { ScrollLineChart } from './charts/ScrollLineChart/ScrollLineChart'
+export type {
+  ScrollLineChartProps,
+  ScrollLinePoint,
+  ScrollMilestone,
+} from './charts/ScrollLineChart/ScrollLineChart'
+
+export { ScrollyStackedColumns } from './charts/ScrollyStackedColumns/ScrollyStackedColumns'
+export type {
+  ScrollyStackedColumnsProps,
+  ScrollyStackedSeries,
+  ScrollyStackedStep,
+} from './charts/ScrollyStackedColumns/ScrollyStackedColumns'
+
+export { ScatterPlot } from './charts/ScatterPlot/ScatterPlot'
+export type {
+  ScatterPlotProps,
+  ScatterPoint,
+} from './charts/ScatterPlot/ScatterPlot'
+
 export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
 export type { CsvColumn } from './utils/csv'
 
