@@ -138,6 +138,26 @@ export type {
   LikertRow,
 } from './charts/LikertBars/LikertBars'
 
+export { ScrollLineChart } from './charts/ScrollLineChart/ScrollLineChart'
+export type {
+  ScrollLineChartProps,
+  ScrollLinePoint,
+  ScrollMilestone,
+} from './charts/ScrollLineChart/ScrollLineChart'
+
+export { ScrollyStackedColumns } from './charts/ScrollyStackedColumns/ScrollyStackedColumns'
+export type {
+  ScrollyStackedColumnsProps,
+  ScrollyStackedSeries,
+  ScrollyStackedStep,
+} from './charts/ScrollyStackedColumns/ScrollyStackedColumns'
+
+export { ScatterPlot } from './charts/ScatterPlot/ScatterPlot'
+export type {
+  ScatterPlotProps,
+  ScatterPoint,
+} from './charts/ScatterPlot/ScatterPlot'
+
 export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
 export type { CsvColumn } from './utils/csv'
 
