@@ -29,6 +29,18 @@ export type {
   SpreadProps,
 } from './components/Layout/Layout'
 
+export { Button } from './components/Button/Button'
+export type { ButtonProps } from './components/Button/Button'
+
+export { Segmented } from './components/Segmented/Segmented'
+export type {
+  SegmentedOption,
+  SegmentedProps,
+} from './components/Segmented/Segmented'
+
+export { TextInput } from './components/TextInput/TextInput'
+export type { TextInputProps } from './components/TextInput/TextInput'
+
 export { useReveal } from './hooks/useReveal'
 export type { RevealState, UseRevealOptions } from './hooks/useReveal'
 
