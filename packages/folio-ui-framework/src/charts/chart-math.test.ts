@@ -66,6 +66,20 @@ describe('extent', () => {
     expect(extent([-5, -2])).toEqual([-5, -2])
     expect(extent([4])).toEqual([4, 4])
   })
+
+  it('ignores non-finite values and falls back to [0, 0] when none are finite', () => {
+    expect(extent([Number.NaN, 1, 2])).toEqual([1, 2])
+    expect(extent([3, Number.NaN, -1, Number.POSITIVE_INFINITY])).toEqual([
+      -1, 3,
+    ])
+    expect(
+      extent([
+        Number.NaN,
+        Number.POSITIVE_INFINITY,
+        Number.NEGATIVE_INFINITY,
+      ]),
+    ).toEqual([0, 0])
+  })
 })
 
 describe('linePoints', () => {
@@ -122,6 +136,55 @@ describe('linePoints', () => {
       true,
     )
   })
+
+  it('skips non-finite values so coordinates are always finite', () => {
+    const raw = linePoints(
+      [Number.NaN, 1, Number.POSITIVE_INFINITY, 2],
+      100,
+      50,
+    )
+    expect(raw).not.toMatch(/NaN|Infinity/)
+    const points = parsePoints(raw)
+    expect(points).toHaveLength(2)
+    expect(points.map(([x]) => x)).toEqual([2, 98])
+    for (const [x, y] of points) {
+      expect(Number.isFinite(x)).toBe(true)
+      expect(Number.isFinite(y)).toBe(true)
+    }
+    expect(
+      linePoints([Number.NaN, Number.POSITIVE_INFINITY], 100, 50),
+    ).toBe('')
+  })
+
+  it('stays finite when width, height, or padding are non-finite', () => {
+    const raw = linePoints(
+      [0, 10],
+      Number.NaN,
+      50,
+      Number.POSITIVE_INFINITY,
+    )
+    expect(raw).not.toMatch(/NaN|Infinity/)
+    const points = parsePoints(raw)
+    expect(points).toHaveLength(2)
+    for (const [x, y] of points) {
+      expect(Number.isFinite(x)).toBe(true)
+      expect(Number.isFinite(y)).toBe(true)
+    }
+  })
+
+  it('clamps padding so coordinates stay inside the box', () => {
+    const points = parsePoints(linePoints([0, 10, 5], 4, 100, 10))
+    expect(points).toHaveLength(3)
+    expect(points.map(([x]) => x)).toEqual([2, 2, 2])
+    for (const [x, y] of points) {
+      expect(Number.isFinite(x)).toBe(true)
+      expect(Number.isFinite(y)).toBe(true)
+      expect(x).toBeGreaterThanOrEqual(0)
+      expect(x).toBeLessThanOrEqual(4)
+      expect(y).toBeGreaterThanOrEqual(0)
+      expect(y).toBeLessThanOrEqual(100)
+    }
+  })
 })
 
 describe('olsRegression', () => {
@@ -143,6 +206,23 @@ describe('olsRegression', () => {
         { x: 1, y: 3 },
         { x: 2, y: 3 },
         { x: 8, y: 3 },
+      ]),
+    ).toBeNull()
+  })
+
+  it('returns null for repeated decimal x or y values with rounding noise', () => {
+    expect(
+      olsRegression([
+        { x: 0.1, y: 1 },
+        { x: 0.1, y: 2 },
+        { x: 0.1, y: 3 },
+      ]),
+    ).toBeNull()
+    expect(
+      olsRegression([
+        { x: 1, y: 0.1 },
+        { x: 2, y: 0.1 },
+        { x: 3, y: 0.1 },
       ]),
     ).toBeNull()
   })

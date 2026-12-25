@@ -17,19 +17,23 @@ export function scaleLinear(
 }
 
 export function extent(values: readonly number[]): [number, number] {
-  if (values.length === 0) return [0, 0]
-  let min = values[0]
-  let max = values[0]
-  for (let index = 1; index < values.length; index += 1) {
-    const value = values[index]
+  let min = Number.POSITIVE_INFINITY
+  let max = Number.NEGATIVE_INFINITY
+  for (const value of values) {
+    if (!Number.isFinite(value)) continue
     if (value < min) min = value
     if (value > max) max = value
   }
+  if (min === Number.POSITIVE_INFINITY) return [0, 0]
   return [min, max]
 }
 
 function fixed(value: number): string {
-  return value.toFixed(2)
+  return Number.isFinite(value) ? value.toFixed(2) : '0'
+}
+
+function nonNegativeFinite(value: number): number {
+  return Number.isFinite(value) ? Math.max(value, 0) : 0
 }
 
 export function linePoints(
@@ -38,18 +42,24 @@ export function linePoints(
   height: number,
   padding = 2,
 ): string {
-  if (values.length === 0) return ''
-  const [min, max] = extent(values)
-  const innerWidth = Math.max(width - padding * 2, 0)
-  const innerHeight = Math.max(height - padding * 2, 0)
-  const step = values.length === 1 ? 0 : innerWidth / (values.length - 1)
+  const finiteValues = values.filter((value) => Number.isFinite(value))
+  if (finiteValues.length === 0) return ''
+  const safeWidth = nonNegativeFinite(width)
+  const safeHeight = nonNegativeFinite(height)
+  const safePadding = nonNegativeFinite(padding)
+  const pad = Math.min(safePadding, safeWidth / 2, safeHeight / 2)
+  const [min, max] = extent(finiteValues)
+  const innerWidth = safeWidth - pad * 2
+  const innerHeight = safeHeight - pad * 2
+  const step =
+    finiteValues.length === 1 ? 0 : innerWidth / (finiteValues.length - 1)
   const flat = min === max
-  return values
+  return finiteValues
     .map((value, index) => {
-      const x = values.length === 1 ? padding : padding + step * index
+      const x = finiteValues.length === 1 ? pad : pad + step * index
       const y = flat
-        ? height / 2
-        : height - padding - ((value - min) / (max - min)) * innerHeight
+        ? safeHeight / 2
+        : safeHeight - pad - ((value - min) / (max - min)) * innerHeight
       return `${fixed(x)},${fixed(y)}`
     })
     .join(' ')
@@ -59,12 +69,24 @@ export function olsRegression(
   points: readonly { x: number; y: number }[],
 ): { slope: number; intercept: number; r2: number } | null {
   if (points.length < 2) return null
+  const first = points[0]
+  if (
+    points.every((point) => point.x === first.x) ||
+    points.every((point) => point.y === first.y)
+  ) {
+    return null
+  }
+
   const count = points.length
   let sumX = 0
   let sumY = 0
+  let scaleX = 0
+  let scaleY = 0
   for (const point of points) {
     sumX += point.x
     sumY += point.y
+    scaleX = Math.max(scaleX, Math.abs(point.x))
+    scaleY = Math.max(scaleY, Math.abs(point.y))
   }
   const meanX = sumX / count
   const meanY = sumY / count
@@ -79,7 +101,16 @@ export function olsRegression(
     syy += dy * dy
     sxy += dx * dy
   }
-  if (sxx === 0 || syy === 0) return null
+
+  const floatTolerance = Number.EPSILON * Number.EPSILON * count
+  if (
+    sxx === 0 ||
+    syy === 0 ||
+    sxx <= floatTolerance * scaleX * scaleX ||
+    syy <= floatTolerance * scaleY * scaleY
+  ) {
+    return null
+  }
 
   const slope = sxy / sxx
   const intercept = meanY - slope * meanX
