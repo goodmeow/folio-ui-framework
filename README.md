@@ -119,14 +119,26 @@ Use `ThemeProvider` with `useTheme()` (`{ theme, setTheme, themes }`), render
 Run from the repository root:
 
 ```bash
-npm test             # Vitest + Testing Library suite
-npm run typecheck    # strict TypeScript check
-npm run build        # Vite ESM library + CSS composition + declarations
-npm run verify:build # exports map, CSS contents, and runtime import checks
-npm run docs:build   # production build of the Vite docs/playground app
+npm test               # Vitest + Testing Library suite
+npm run typecheck      # strict TypeScript check
+npm run build          # Vite ESM library + CSS composition + declarations
+npm run verify:build   # exports map, CSS contents, and runtime import checks
+npm run docs:build     # production build of the Vite docs/playground app
+npm run docs:dev       # build library then start the docs dev server
+npm run sanitize       # scan tracked files for local paths/secrets
+npm run version:check  # verify VERSION, manifests, lockfile, and CHANGELOG
+npm run version:bump -- 0.2.0
 ```
 
 Run `npm run build` before `npm run verify:build`.
+
+## Versioning
+
+`VERSION` is the source of truth (`MAJOR.MINOR.PATCH`, SemVer). Root,
+library, and docs package manifests plus `package-lock.json` workspace entries
+stay in sync, and each release gets a `## [<version>]` entry in
+[`CHANGELOG.md`](./CHANGELOG.md). Use `npm run version:bump -- <semver>`,
+update the changelog, then run `npm run version:check`.
 
 ## Attribution & license
 

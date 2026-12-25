@@ -24,7 +24,7 @@ This is **Plan 1 of 7** covering Milestone 1 (Foundation) of the spec. Later pla
 - `styles.css` = tokens + `.folio-` scoped components (no global page restyling); `base.css` = opt-in global typography/focus/reduced-motion.
 - No runtime UI dependencies; React/ReactDOM are peer dependencies only.
 - All UI copy, docs, logs, tests, and comments are English.
-- Working package name `folio-ui-framework`; workspace layout under `/mnt/data/folio`.
+- Working package name `folio-ui-framework`; workspace layout under the repository root.
 - Commit after every task (task-level commits only, by explicit paths).
 
 ## Review Focus
@@ -40,17 +40,17 @@ This is **Plan 1 of 7** covering Milestone 1 (Foundation) of the spec. Later pla
 ### Task 1: Workspace Scaffold, Contrast Math, and Tokens
 
 **Files:**
-- Create: `/mnt/data/folio/package.json`
-- Create: `/mnt/data/folio/.gitignore`
-- Create: `/mnt/data/folio/tsconfig.base.json`
-- Create: `/mnt/data/folio/packages/folio-ui-framework/package.json`
-- Create: `/mnt/data/folio/packages/folio-ui-framework/tsconfig.json`
-- Create: `/mnt/data/folio/packages/folio-ui-framework/vitest.config.ts`
-- Create: `/mnt/data/folio/packages/folio-ui-framework/tests/setup.ts`
-- Create: `/mnt/data/folio/packages/folio-ui-framework/src/utils/contrast.ts`
-- Create: `/mnt/data/folio/packages/folio-ui-framework/src/styles/tokens.css`
-- Test: `/mnt/data/folio/packages/folio-ui-framework/src/utils/contrast.test.ts`
-- Test: `/mnt/data/folio/packages/folio-ui-framework/tests/tokens-contrast.test.ts`
+- Create: `package.json`
+- Create: `.gitignore`
+- Create: `tsconfig.base.json`
+- Create: `packages/folio-ui-framework/package.json`
+- Create: `packages/folio-ui-framework/tsconfig.json`
+- Create: `packages/folio-ui-framework/vitest.config.ts`
+- Create: `packages/folio-ui-framework/tests/setup.ts`
+- Create: `packages/folio-ui-framework/src/utils/contrast.ts`
+- Create: `packages/folio-ui-framework/src/styles/tokens.css`
+- Test: `packages/folio-ui-framework/src/utils/contrast.test.ts`
+- Test: `packages/folio-ui-framework/tests/tokens-contrast.test.ts`
 
 **Interfaces:**
 - Produces: workspace scripts `npm test -w folio-ui-framework`, `npm run typecheck -w folio-ui-framework`.
@@ -59,9 +59,9 @@ This is **Plan 1 of 7** covering Milestone 1 (Foundation) of the spec. Later pla
 
 - [ ] **Step 1: Initialize repo baseline if needed and scaffold workspace files**
 
-If `/mnt/data/folio` is not a git repo yet, run `git init -b main` and commit the existing design docs and OpenCode config first (by explicit paths).
+If the repository root is not a git repo yet, run `git init -b main` and commit the existing design docs and OpenCode config first (by explicit paths).
 
-Create `/mnt/data/folio/package.json`:
+Create `package.json`:
 
 ```json
 {
@@ -76,9 +76,9 @@ Create `/mnt/data/folio/package.json`:
 }
 ```
 
-Create `/mnt/data/folio/.gitignore` with `node_modules/`, `dist/`, `coverage/`, `.DS_Store`, `*.swp`.
+Create `.gitignore` with `node_modules/`, `dist/`, `coverage/`, `.DS_Store`, `*.swp`.
 
-Create `/mnt/data/folio/tsconfig.base.json`:
+Create `tsconfig.base.json`:
 
 ```json
 {
@@ -98,7 +98,7 @@ Create `/mnt/data/folio/tsconfig.base.json`:
 }
 ```
 
-Create `/mnt/data/folio/packages/folio-ui-framework/package.json`:
+Create `packages/folio-ui-framework/package.json`:
 
 ```json
 {
@@ -142,13 +142,13 @@ Create `/mnt/data/folio/packages/folio-ui-framework/package.json`:
 }
 ```
 
-Create `/mnt/data/folio/packages/folio-ui-framework/tsconfig.json` extending `../../tsconfig.base.json` with `"include": ["src", "tests", "vitest.config.ts"]` and `"types": ["vitest/globals", "@testing-library/jest-dom"]`.
+Create `packages/folio-ui-framework/tsconfig.json` extending `../../tsconfig.base.json` with `"include": ["src", "tests", "vitest.config.ts"]` and `"types": ["vitest/globals", "@testing-library/jest-dom"]`.
 
 Create `vitest.config.ts` using `defineConfig` from `vitest/config`, plugin `react()` from `@vitejs/plugin-react`, `test: { environment: 'jsdom', globals: true, setupFiles: ['./tests/setup.ts'] }`.
 
 Create `tests/setup.ts` containing `import '@testing-library/jest-dom/vitest'`.
 
-Run: `npm install` from `/mnt/data/folio`. Expected: dependencies install, `package-lock.json` created.
+Run: `npm install` from the repository root. Expected: dependencies install, `package-lock.json` created.
 
 - [ ] **Step 2: Write failing contrast math test**
 

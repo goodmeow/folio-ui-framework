@@ -10,7 +10,7 @@
 
 **Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** [`Design.md`](../../../Design.md)
 
-Builds on Plans 1–2 in `/mnt/data/folio`.
+Builds on Plans 1–2 in the repository root.
 
 ## Global Constraints
 

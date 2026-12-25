@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make `folio-ui-framework` a built, verified, publish-ready package (ESM + type declarations + `styles.css`/`tokens.css`/`base.css`), add the Vite docs/playground app with live 7-theme switcher and component pages, ship attribution notices, and smoke-test consumption from `/home/ubuntu/landing`.
+**Goal:** Make `folio-ui-framework` a built, verified, publish-ready package (ESM + type declarations + `styles.css`/`tokens.css`/`base.css`), add the Vite docs/playground app with live 7-theme switcher and component pages, ship attribution notices, and smoke-test consumption from the landing repository.
 
 **Architecture:** Vite library mode builds ESM from `src/index.ts` with React external; a small Node script composes CSS exports; `tsc -p tsconfig.build.json` emits declarations. `scripts/verify-build.mjs` asserts export-map targets, CSS contents, and runtime imports. `apps/docs` is a Vite React TS workspace app dogfooding Folio components. Landing smoke happens on an isolated git branch/worktree.
 
@@ -10,7 +10,7 @@
 
 **Spec:** [`docs/superpowers/specs/2026-12-25-folio-react-framework-design.md`](../specs/2026-12-25-folio-react-framework-design.md) · **Design authority:** [`Design.md`](../../../Design.md)
 
-Builds on Plans 1–4 in `/mnt/data/folio`.
+Builds on Plans 1–4 in the repository root.
 
 ## Global Constraints
 
@@ -40,10 +40,10 @@ Builds on Plans 1–4 in `/mnt/data/folio`.
 - Create: `packages/folio-ui-framework/scripts/build-css.mjs`
 - Create: `packages/folio-ui-framework/scripts/verify-build.mjs`
 - Modify: `packages/folio-ui-framework/package.json` (scripts `build`, `verify:build`, `prepack`)
-- Modify: `/mnt/data/folio/package.json` (root scripts `build`, `verify:build`, `docs:build` reserved)
+- Modify: `package.json` (root scripts `build`, `verify:build`, `docs:build` reserved)
 - Test: `packages/folio-ui-framework/tests/package-config.test.ts`
-- Create: `/mnt/data/folio/README.md`
-- Create: `/mnt/data/folio/THIRD_PARTY_NOTICES.md`
+- Create: `README.md`
+- Create: `THIRD_PARTY_NOTICES.md`
 
 **Interfaces:**
 - `vite.config.ts`: `defineConfig({ plugins: [react()], build: { lib: { entry: resolve(__dirname, 'src/index.ts'), formats: ['es'], fileName: 'index' }, rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] }, emptyOutDir: true } })`; use `fileURLToPath(new URL('.', import.meta.url))` (ESM config).
@@ -70,7 +70,7 @@ git commit -m "chore(packaging): build ESM library with CSS exports and verifica
 **Files:**
 - Create: `apps/docs/package.json`, `apps/docs/vite.config.ts`, `apps/docs/tsconfig.json`, `apps/docs/index.html`
 - Create: `apps/docs/src/main.tsx`, `apps/docs/src/App.tsx`, `apps/docs/src/pages.tsx`, `apps/docs/src/demos.tsx`, `apps/docs/src/docs.css`
-- Modify: `/mnt/data/folio/package.json` (`"docs:build": "npm run build && npm run build -w folio-ui-framework-docs"`, `"docs:dev": "npm run build && npm run dev -w folio-ui-framework-docs"`)
+- Modify: `package.json` (`"docs:build": "npm run build && npm run build -w folio-ui-framework-docs"`, `"docs:dev": "npm run build && npm run dev -w folio-ui-framework-docs"`)
 - Test: `packages/folio-ui-framework/tests/docs-config.test.ts`
 
 **Interfaces:**
@@ -94,20 +94,20 @@ git commit -m "docs(app): add Vite Folio docs and playground"
 
 ---
 
-### Task 3: Landing Repo Consumption Smoke (`/home/ubuntu/landing`)
+### Task 3: Landing Repo Consumption Smoke
 
-**Files (in `/home/ubuntu/landing`, isolated branch/worktree; do not touch existing uncommitted deploy files):**
+**Files (in the landing repository, isolated branch/worktree; do not touch existing uncommitted deploy files):**
 - Create: `src/pages/folio-demo.tsx` (or equivalent demo route/component using real imports)
 - Modify: `package.json` + lockfile to add local `folio-ui-framework` dependency
 - Modify: `src/App.tsx` (add route) and/or a low-risk existing component to render `ThemeProvider` + Folio components
 - Maybe create: `src/pages/folio-demo.test.tsx` if feasible (or rely on build)
 
 **Interfaces:**
-- Consumes package built from `/mnt/data/folio`: install via `npm install --save file:/mnt/data/folio/packages/folio-ui-framework` (or `npm pack` tarball) on an isolated branch/worktree created from landing HEAD (preserving dirty deploy changes in original checkout).
+- Consumes package built from the repository root: install via `npm install --save file:<path-to-folio>/packages/folio-ui-framework` (or `npm pack` tarball) on an isolated branch/worktree created from landing HEAD (preserving dirty deploy changes in original checkout).
 - Demo page uses `ThemeProvider`, `Button`, `Segmented`, `Badge`, `KpiStrip`, `DataTable`, `ThemePanel`/theme switcher, imports `folio-ui-framework/styles.css` and `base.css`; wraps in landing's router; no HeroUI needed for this page (existing app deps may remain).
 - Verify: `npm run build` (tsc + vite) and existing `npm test` pass on the isolated branch/worktree; commit only Folio integration files with message `feat: try folio-ui-framework demo route`; report branch/worktree path so user can inspect/merge.
 
-- [ ] **Step 1: Create isolated landing worktree/branch** (e.g., `git -C /home/ubuntu/landing worktree add /tmp/landing-folio-try -b folio-ui-framework-try HEAD`) without touching dirty working tree.
+- [ ] **Step 1: Create isolated landing worktree/branch** (e.g., `git -C ../landing worktree add ../landing-folio-try -b folio-ui-framework-try HEAD`, outside the checkout) without touching dirty working tree.
 - [ ] **Step 2: Install local package and implement demo route/page with zero-FOUC or ThemeProvider + Folio components.** Note landing uses Tailwind v4 globals; ensure Folio CSS imported in demo entry/module and does not break existing routes; route `/folio-demo` in `App.tsx`.
 - [ ] **Step 3: Run `npm run build` and `npm test` in worktree; fix TS/import issues.** Expected: build and tests pass; demo route code compiles against `folio-ui-framework` types.
 - [ ] **Step 4: Commit in landing worktree** and report commit SHA/branch/path.

@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const root = resolve(process.cwd(), '../..')
+const read = (path: string) => readFileSync(resolve(root, path), 'utf8')
+
+describe('repository hygiene and versioning', () => {
+  it('keeps VERSION, manifests, lockfile, and changelog in sync', () => {
+    const version = read('VERSION').trim()
+    expect(version).toMatch(/^\d+\.\d+\.\d+/)
+    expect(JSON.parse(read('package.json')).version).toBe(version)
+    expect(JSON.parse(read('packages/folio-ui-framework/package.json')).version).toBe(version)
+    expect(JSON.parse(read('apps/docs/package.json')).version).toBe(version)
+    const lock = JSON.parse(read('package-lock.json'))
+    expect(lock.packages[''].version).toBe(version)
+    expect(lock.packages['packages/folio-ui-framework'].version).toBe(version)
+    expect(lock.packages['apps/docs'].version).toBe(version)
+    expect(read('CHANGELOG.md')).toContain(`## [${version}]`)
+  })
+
+  it('ignores build output, dependencies, env files, and local scratch', () => {
+    const ignore = read('.gitignore')
+    for (const pattern of ['node_modules/', 'dist/', 'coverage/', '.superpowers/', '.env', '*.log', '*.tgz']) {
+      expect(ignore).toContain(pattern)
+    }
+  })
+
+  it('ships repo guidance and hygiene scripts', () => {
+    const agents = read('AGENTS.md')
+    expect(agents).toContain('npm run verify:build')
+    expect(agents).toContain('npm run sanitize')
+    expect(agents).toContain('npm run version:check')
+    expect(read('scripts/sanitize.mjs')).toContain('sanitize check')
+    expect(read('scripts/check-version.mjs')).toContain('version check')
+    expect(read('scripts/bump-version.mjs')).toContain('Bumped versions')
+    expect(read('package.json')).toContain('"sanitize"')
+    expect(read('package.json')).toContain('"version:check"')
+  })
+})

@@ -13,7 +13,7 @@ Vite applications, with the ergonomics and finish expected from a library
 like Ant Design or HeroUI: typed components, a documented public API, a
 live docs/playground, and a publishable package.
 
-The gateway project (`/mnt/data/multi-stream-rtmp-gateway`) already contains
+The gateway project (the sibling gateway repository) already contains
 a working Folio implementation in React 18 + Vite (primitives, charts, 7
 themes, WCAG tests). That code is **reference material only**: this project
 starts greenfield in TypeScript with clean public APIs, following the full
@@ -116,7 +116,7 @@ Chosen: **B**.
 ## 6. Repository & Package Architecture
 
 ```text
-/mnt/data/folio/
+
 ├── Design.md
 ├── opencode.jsonc
 ├── package.json                  # private workspace root; scripts
