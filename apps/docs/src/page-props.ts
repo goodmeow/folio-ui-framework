@@ -3,24 +3,24 @@ import type { PageId, PageProp } from './pages'
 export const PAGE_PROPS = {
   overview: [
     {
-      name: 'folio-ui-prj',
+      name: '@goodmeow-prj/folio-ui-prj',
       type: 'ESM package',
       description:
         'React components, theme helpers, chart archetypes, hooks, and utilities.',
     },
     {
-      name: 'folio-ui-prj/styles.css',
+      name: '@goodmeow-prj/folio-ui-prj/styles.css',
       type: 'CSS export',
       description:
         'Tokens, component styles, and chart styles; `.folio-` scoped with no global body rules.',
     },
     {
-      name: 'folio-ui-prj/tokens.css',
+      name: '@goodmeow-prj/folio-ui-prj/tokens.css',
       type: 'CSS export',
       description: 'Design tokens and the seven theme definitions only.',
     },
     {
-      name: 'folio-ui-prj/base.css',
+      name: '@goodmeow-prj/folio-ui-prj/base.css',
       type: 'CSS export',
       description:
         'Opt-in global page typography, focus ring, and reduced-motion rules.',

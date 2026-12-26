@@ -1,6 +1,6 @@
 # Contributing to Folio UI Framework
 
-Thanks for helping improve `folio-ui-prj`. This repository is a small
+Thanks for helping improve `@goodmeow-prj/folio-ui-prj`. This repository is a small
 npm-workspace monorepo: the library lives in `packages/ui` and the public
 docs/playground app lives in `apps/docs`.
 
@@ -34,7 +34,7 @@ Run from the repository root:
 | `npm run docs:dev` | Build the library then start the Vite docs/playground dev server |
 | `npm run docs:build` | Production build of the docs app |
 | `npm run sanitize` | Scan tracked files for local absolute paths/secrets |
-| `npm run version:check` | Verify `VERSION`, package manifests (including the docs dependency on `folio-ui-prj`), lockfile, and `CHANGELOG.md` stay in sync |
+| `npm run version:check` | Verify `VERSION`, package manifests (including the docs dependency on `@goodmeow-prj/folio-ui-prj`), lockfile, and `CHANGELOG.md` stay in sync |
 
 Before opening a PR, run:
 
@@ -45,7 +45,7 @@ npm test && npm run typecheck && npm run build && npm run verify:build && npm ru
 ## Repository layout
 
 ```text
-packages/ui/                 # Library package (npm name: folio-ui-prj)
+packages/ui/                 # Library package (npm name: @goodmeow-prj/folio-ui-prj)
   src/components/            # Layout, primitives, overlays, tables, shell
   src/charts/                # chart-math, ChartFigure, 10 SVG/HTML chart archetypes
   src/theme/                 # Theme runtime, ThemeProvider, zero-FOUC init
@@ -105,7 +105,7 @@ scripts/                     # Repo hygiene: sanitize and version check/bump
 
 - Folio CSS is unlayered. When changing CSS constants or theme tokens, keep the
   README guidance in sync: Tailwind v4 users can import
-  `folio-ui-prj/styles.css` with `layer(folio)` before `utilities`, and
+  `@goodmeow-prj/folio-ui-prj/styles.css` with `layer(folio)` before `utilities`, and
   unprefixed `--font-sans`, `--font-mono`, `--ease-out`, and `--ease-in-out`
   can collide with Tailwind v4 theme variables. Do not suggest importing
   `base.css` when the host owns global typography.

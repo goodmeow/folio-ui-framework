@@ -12,10 +12,10 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "npm run test -w folio-ui-prj",
-    "typecheck": "npm run typecheck -w folio-ui-prj",
-    "build": "npm run build -w folio-ui-prj",
-    "verify:build": "npm run verify:build -w folio-ui-prj",
+    "test": "npm run test -w @goodmeow-prj/folio-ui-prj",
+    "typecheck": "npm run typecheck -w @goodmeow-prj/folio-ui-prj",
+    "build": "npm run build -w @goodmeow-prj/folio-ui-prj",
+    "verify:build": "npm run verify:build -w @goodmeow-prj/folio-ui-prj",
     "docs:build": "npm run build && npm run build -w folio-ui-prj-docs",
     "docs:dev": "npm run build && npm run dev -w folio-ui-prj-docs",
     "sanitize": "node scripts/sanitize.mjs",

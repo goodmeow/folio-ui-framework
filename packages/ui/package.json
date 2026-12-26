@@ -1,5 +1,5 @@
 {
-  "name": "folio-ui-prj",
+  "name": "@goodmeow-prj/folio-ui-prj",
   "version": "0.1.0",
   "description": "Editorial data & dashboard React component framework with 7 WCAG 2.2 AA themes, accessible SVG charts, and zero-FOUC theming.",
   "keywords": [

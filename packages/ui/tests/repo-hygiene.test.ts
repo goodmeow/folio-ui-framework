@@ -14,7 +14,7 @@ describe('repository hygiene and versioning', () => {
     expect(JSON.parse(read('apps/docs/package.json')).version).toBe(version)
     expect(
       JSON.parse(read('apps/docs/package.json')).dependencies?.[
-        'folio-ui-prj'
+        '@goodmeow-prj/folio-ui-prj'
       ],
     ).toBe(version)
     const lock = JSON.parse(read('package-lock.json'))
@@ -22,7 +22,7 @@ describe('repository hygiene and versioning', () => {
     expect(lock.packages['packages/ui'].version).toBe(version)
     expect(lock.packages['apps/docs'].version).toBe(version)
     expect(
-      lock.packages['apps/docs'].dependencies?.['folio-ui-prj'],
+      lock.packages['apps/docs'].dependencies?.['@goodmeow-prj/folio-ui-prj'],
     ).toBe(version)
     expect(read('CHANGELOG.md')).toContain(`## [${version}]`)
   })

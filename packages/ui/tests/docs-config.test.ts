@@ -199,7 +199,7 @@ describe('docs app configuration', () => {
     expect(pkg.scripts?.build).toContain('tsc --noEmit')
     expect(pkg.scripts?.build).toContain('vite build')
     expect(pkg.scripts?.preview).toBe('vite preview')
-    expect(pkg.dependencies?.['folio-ui-prj']).toBe(
+    expect(pkg.dependencies?.['@goodmeow-prj/folio-ui-prj']).toBe(
       read('VERSION').trim(),
     )
     expect(pkg.dependencies?.react).toBe('^18.3.1')

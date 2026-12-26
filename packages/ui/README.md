@@ -14,7 +14,7 @@ dependencies, and uses React/ReactDOM as peers.
 ## Install
 
 ```bash
-npm install folio-ui-prj
+npm install @goodmeow-prj/folio-ui-prj
 ```
 
 ### Local or landing-style consumption
@@ -25,9 +25,9 @@ a local tarball:
 
 ```bash
 npm run build
-npm pack -w folio-ui-prj
+npm pack -w @goodmeow-prj/folio-ui-prj
 # In the consuming app:
-npm install ../folio/folio-ui-prj-<version>.tgz
+npm install ../folio/goodmeow-prj-folio-ui-prj-<version>.tgz
 # Or install the built workspace package directly:
 npm install file:../folio/packages/ui
 ```
@@ -38,10 +38,10 @@ Keep the consuming app's React and ReactDOM within the peer range
 ## Quickstart
 
 ```tsx
-import { Button, Page, Spread, ThemeProvider } from 'folio-ui-prj'
-import 'folio-ui-prj/styles.css'
+import { Button, Page, Spread, ThemeProvider } from '@goodmeow-prj/folio-ui-prj'
+import '@goodmeow-prj/folio-ui-prj/styles.css'
 // Optional: opt-in global page typography, focus ring, and reduced-motion rules
-import 'folio-ui-prj/base.css'
+import '@goodmeow-prj/folio-ui-prj/base.css'
 
 export function App() {
   return (
@@ -58,10 +58,10 @@ export function App() {
 
 CSS exports:
 
-- `folio-ui-prj/styles.css` — tokens, component styles, and chart styles
+- `@goodmeow-prj/folio-ui-prj/styles.css` — tokens, component styles, and chart styles
   (`.folio-` scoped; never restyles global `body` or headings)
-- `folio-ui-prj/tokens.css` — design tokens and themes only
-- `folio-ui-prj/base.css` — opt-in global page typography, focus ring,
+- `@goodmeow-prj/folio-ui-prj/tokens.css` — design tokens and themes only
+- `@goodmeow-prj/folio-ui-prj/base.css` — opt-in global page typography, focus ring,
   and reduced-motion rules
 
 ### Zero-FOUC theme initialization
@@ -73,7 +73,7 @@ with a Vite plugin:
 ```ts
 // vite.config.ts
 import react from '@vitejs/plugin-react'
-import { getThemeInitScript } from 'folio-ui-prj'
+import { getThemeInitScript } from '@goodmeow-prj/folio-ui-prj'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -142,13 +142,13 @@ override Folio component styles, import Folio into a cascade layer before
 ```css
 @layer theme, base, components, folio, utilities;
 @import 'tailwindcss';
-@import 'folio-ui-prj/styles.css' layer(folio);
+@import '@goodmeow-prj/folio-ui-prj/styles.css' layer(folio);
 ```
 
 Both systems define unprefixed `--font-sans`, `--font-mono`, `--ease-out`, and
 `--ease-in-out`, so those variables can collide; set the values you want after
 both imports or theme one side explicitly. Do not import
-`folio-ui-prj/base.css` if the host owns global typography — `styles.css`
+`@goodmeow-prj/folio-ui-prj/base.css` if the host owns global typography — `styles.css`
 is `.folio-` scoped and leaves `body` and headings alone.
 
 ### Theme ownership
@@ -160,7 +160,7 @@ a `.dark` class. If the host needs class-based dark mode, bridge to it from
 
 ```tsx
 import { useEffect } from 'react'
-import { FOLIO_THEMES, useTheme } from 'folio-ui-prj'
+import { FOLIO_THEMES, useTheme } from '@goodmeow-prj/folio-ui-prj'
 
 export function DarkModeBridge() {
   const { theme } = useTheme()
