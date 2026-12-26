@@ -119,8 +119,21 @@ describe('escapeCsvCell', () => {
     ['\t=1', "'\t=1"],
     ['\r=1', `"'\r=1"`],
     ['=1,2', `"'=1,2"`],
+    [' =1+1', "' =1+1"],
+    ['  @SUM(A1)', "'  @SUM(A1)"],
+    ['\n=1', `"'\n=1"`],
+    ['\u00a0=1', "'\u00a0=1"],
+    ['\tplain', "'\tplain"],
+    ['\rplain', `"'\rplain"`],
+    ['\nplain', `"'\nplain"`],
+    ['\x01plain', "'\x01plain"],
   ])('neutralizes formula-leading cell %j', (value, expected) => {
     expect(escapeCsvCell(value)).toBe(expected)
+  })
+
+  it('leaves whitespace-prefixed plain text and non-leading triggers unchanged', () => {
+    expect(escapeCsvCell('  hello')).toBe('  hello')
+    expect(escapeCsvCell('a=b')).toBe('a=b')
   })
 })
 

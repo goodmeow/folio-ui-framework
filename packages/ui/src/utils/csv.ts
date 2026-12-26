@@ -7,7 +7,8 @@ export interface CsvColumn<T> {
 export function escapeCsvCell(value: unknown): string {
   if (value == null) return ''
   let text = String(value)
-  if (/^[=+\-@\t\r]/.test(text)) {
+  // Spreadsheets may trim leading whitespace/control characters before detecting a formula.
+  if (/^[\u0000-\u001f\u007f-\u009f]|^\s*[=+\-@]/.test(text)) {
     text = `'${text}`
   }
   if (/[",\n\r]/.test(text)) {
