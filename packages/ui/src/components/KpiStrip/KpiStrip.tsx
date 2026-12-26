@@ -16,8 +16,15 @@ export const KpiStrip = forwardRef<HTMLDivElement, KpiStripProps>(function KpiSt
   { items, className, ...rest },
   ref,
 ) {
+  const columns = Math.min(Math.max(items.length, 1), 4)
+
   return (
-    <div ref={ref} {...rest} className={cx('folio-kpi-strip', className)}>
+    <div
+      ref={ref}
+      {...rest}
+      data-columns={columns}
+      className={cx('folio-kpi-strip', className)}
+    >
       {items.map((item, index) => (
         <div key={index} className="folio-kpi-cell">
           <span className="folio-kpi-value folio-num">{item.value}</span>

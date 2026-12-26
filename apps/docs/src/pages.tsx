@@ -253,7 +253,7 @@ const [open, setOpen] = useState(false)
     title: 'KpiStrip',
     group: 'overlays',
     description:
-      'A bordered four-column key figure strip with large tabular numerals, captions, deltas, and notes.',
+      'A bordered key figure strip that lays out one to four equal columns with large tabular numerals, captions, deltas, and notes.',
     snippet: `import { KpiStrip } from '@goodmeow-prj/folio-ui-prj'
 
 <KpiStrip

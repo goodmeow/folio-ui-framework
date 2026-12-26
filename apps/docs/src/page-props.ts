@@ -373,7 +373,7 @@ export const PAGE_PROPS = {
     {
       name: 'items',
       type: 'readonly { label: string; value: ReactNode; delta?: ReactNode; note?: ReactNode }[]',
-      description: 'Key figure cells rendered in a four-column strip.',
+      description: 'Key figure cells rendered in an equal-width strip of up to four columns.',
     },
     {
       name: '...rest',

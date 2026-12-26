@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-26
+
+### Fixed
+
+- `KpiStrip` now sizes its grid to the number of items (up to four equal
+  columns) instead of leaving empty tracks for two- or three-item strips.
+- The mobile `KpiStrip` two-column layout now cascades after the base styles,
+  so it actually applies under 768px; odd trailing cells span the full row.
+
 ## [0.1.1] - 2026-12-26
 
 ### Security

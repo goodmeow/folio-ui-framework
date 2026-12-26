@@ -1,6 +1,6 @@
 {
   "name": "folio-ui-prj-docs",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "GPL-3.0-only",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@goodmeow-prj/folio-ui-prj": "0.1.1",
+    "@goodmeow-prj/folio-ui-prj": "0.1.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

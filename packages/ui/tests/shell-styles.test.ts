@@ -99,9 +99,21 @@ describe('shell styles', () => {
     expect(dropdown).toMatch(/grid-template-columns:\s*repeat\(2/)
 
     const strip = declarationsFor(shellCss, '.folio-kpi-strip')
-    expect(strip).toMatch(/grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/)
+    expect(strip).toMatch(
+      /grid-template-columns:\s*repeat\(var\(--folio-kpi-columns,\s*4\),\s*minmax\(0,\s*1fr\)\)/,
+    )
     expect(strip).toMatch(/border-top:\s*1px solid var\(--ink\)/)
     expect(strip).toMatch(/border-bottom:\s*1px solid var\(--rule\)/)
+    for (const columns of ['1', '2', '3']) {
+      const rule = shellCss.match(
+        new RegExp(
+          `\\.folio-kpi-strip\\[data-columns=['"]${columns}['"]\\]\\s*\\{([^}]*)\\}`,
+        ),
+      )
+      expect(rule?.[1]).toMatch(
+        new RegExp(`--folio-kpi-columns:\\s*${columns}`),
+      )
+    }
     expect(declarationsFor(shellCss, '.folio-kpi-cell + .folio-kpi-cell')).toMatch(
       /border-left:\s*1px solid var\(--rule\)/,
     )
@@ -109,11 +121,23 @@ describe('shell styles', () => {
       /color:\s*var\(--violet-ink\)/,
     )
 
-    const mobile = shellCss.match(
-      /@media\s*\(max-width:\s*767px\)\s*\{([\s\S]*?)\n\}/,
-    )
-    expect(mobile?.[1] ?? '').toMatch(
+    const baseIndex = shellCss.indexOf('.folio-kpi-strip {')
+    expect(baseIndex).toBeGreaterThan(-1)
+    const mobile = shellCss
+      .slice(baseIndex)
+      .match(/@media\s*\(max-width:\s*767px\)\s*\{([\s\S]*?)\n\}/)
+    const mobileBlock = mobile?.[1] ?? ''
+    expect(mobileBlock).toMatch(
       /\.folio-kpi-strip\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/,
+    )
+    expect(mobileBlock).toMatch(
+      /\.folio-kpi-cell\s*\+\s*\.folio-kpi-cell\s*\{[^}]*border-left:\s*0/,
+    )
+    expect(mobileBlock).toMatch(
+      /\.folio-kpi-cell:nth-child\(n \+ 3\)\s*\{[^}]*border-top:\s*1px solid var\(--rule\)/,
+    )
+    expect(mobileBlock).toMatch(
+      /\.folio-kpi-cell:last-child:nth-child\(odd\)\s*\{[^}]*grid-column:\s*1 \/ -1/,
     )
 
     const overlay = declarationsFor(shellCss, '.folio-grid-overlay')
