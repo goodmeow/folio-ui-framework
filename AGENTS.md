@@ -4,14 +4,14 @@ Guidance for AI agents working in the Folio UI Framework repository.
 
 ## What this is
 
-`folio-ui-framework` is a standalone, reusable React 18 + Vite + TypeScript
+`folio-ui-prj` is a standalone, reusable React 18 + Vite + TypeScript
 component framework implementing the **Folio** editorial design system. It ships 7 WCAG 2.2 AA themes, layout primitives, overlays,
 data tables, 10 accessible SVG/HTML chart archetypes, a docs/playground app,
 and a publish-ready ESM package.
 
 ```
 folio/
-├── packages/ui/   # Library package (name: folio-ui-framework)
+├── packages/ui/   # Library package (name: folio-ui-prj)
 │   ├── src/
 │   │   ├── theme/                 # tokens runtime, ThemeProvider, zero-FOUC init
 │   │   ├── components/            # layout, primitives, overlays, tables, shell
@@ -47,7 +47,7 @@ npm run version:bump -- 0.2.0
 ```
 
 `verify:build` requires `npm run build` first. `npm pack --dry-run -w
-folio-ui-framework` verifies tarball contents (dist, README, notices).
+folio-ui-prj` verifies tarball contents (dist, README, notices).
 
 ## Conventions
 
@@ -81,7 +81,7 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   contrast, chart contrast, CSS token/radius/shadow checks, exports, package
   config, docs config, repo hygiene). TDD for behavior changes. Keep test
   output pristine.
-- **Docs app:** dogfoods the built package via workspace (`folio-ui-framework`);
+- **Docs app:** dogfoods the built package via workspace (`folio-ui-prj`);
   zero-FOUC inline script in `index.html` must match `getThemeInitScript()`.
   Every page includes live demo, usage snippet, props summary, accessibility
   note.
@@ -102,13 +102,13 @@ folio-ui-framework` verifies tarball contents (dist, README, notices).
   attribution in `THIRD_PARTY_NOTICES.md`.
 - `VERSION` is the source of truth (`MAJOR.MINOR.PATCH`, SemVer). Root,
   library, and docs `package.json` versions, the docs dependency
-  `folio-ui-framework`, and `package-lock.json` workspace entries stay in sync.
+  `folio-ui-prj`, and `package-lock.json` workspace entries stay in sync.
 - `npm run version:bump -- <semver>` updates all version fields; add the
   matching `## [<version>]` section to `CHANGELOG.md`, then run
   `npm run version:check`.
 - Before publishing: `npm test && npm run typecheck && npm run build &&
   npm run verify:build && npm run docs:build && npm run sanitize &&
-  npm run version:check`, then `npm pack --dry-run -w folio-ui-framework`.
+  npm run version:check`, then `npm pack --dry-run -w folio-ui-prj`.
 - Package `files` must include `dist`, `README.md`, and
   `THIRD_PARTY_NOTICES.md` (attribution for the Google AI Studio "Interactive
   Data Dashboard" template).

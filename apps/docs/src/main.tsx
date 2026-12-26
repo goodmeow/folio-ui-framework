@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import 'folio-ui-framework/styles.css'
-import 'folio-ui-framework/base.css'
+import 'folio-ui-prj/styles.css'
+import 'folio-ui-prj/base.css'
 import './docs.css'
 import { App } from './App'
 

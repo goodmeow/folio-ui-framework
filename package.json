@@ -1,5 +1,5 @@
 {
-  "name": "folio-ui-framework-workspace",
+  "name": "folio-ui-prj-workspace",
   "private": true,
   "version": "0.1.0",
   "license": "GPL-3.0-only",
@@ -12,12 +12,12 @@
     "apps/*"
   ],
   "scripts": {
-    "test": "npm run test -w folio-ui-framework",
-    "typecheck": "npm run typecheck -w folio-ui-framework",
-    "build": "npm run build -w folio-ui-framework",
-    "verify:build": "npm run verify:build -w folio-ui-framework",
-    "docs:build": "npm run build && npm run build -w folio-ui-framework-docs",
-    "docs:dev": "npm run build && npm run dev -w folio-ui-framework-docs",
+    "test": "npm run test -w folio-ui-prj",
+    "typecheck": "npm run typecheck -w folio-ui-prj",
+    "build": "npm run build -w folio-ui-prj",
+    "verify:build": "npm run verify:build -w folio-ui-prj",
+    "docs:build": "npm run build && npm run build -w folio-ui-prj-docs",
+    "docs:dev": "npm run build && npm run dev -w folio-ui-prj-docs",
     "sanitize": "node scripts/sanitize.mjs",
     "version:check": "node scripts/check-version.mjs",
     "version:bump": "node scripts/bump-version.mjs"

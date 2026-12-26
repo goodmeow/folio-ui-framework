@@ -29,16 +29,16 @@ for (const [label, value] of Object.entries(manifests)) {
   if (value !== version) errors.push(`${label} version ${value ?? '<missing>'} != VERSION ${version}`)
 }
 
-const docsDependency = docsPackage.dependencies?.['folio-ui-framework']
+const docsDependency = docsPackage.dependencies?.['folio-ui-prj']
 if (docsDependency !== version) {
   errors.push(
-    `apps/docs/package.json dependency folio-ui-framework ${docsDependency ?? '<missing>'} != VERSION ${version}`,
+    `apps/docs/package.json dependency folio-ui-prj ${docsDependency ?? '<missing>'} != VERSION ${version}`,
   )
 }
-const lockDocsDependency = lock.packages?.['apps/docs']?.dependencies?.['folio-ui-framework']
+const lockDocsDependency = lock.packages?.['apps/docs']?.dependencies?.['folio-ui-prj']
 if (lockDocsDependency !== version) {
   errors.push(
-    `package-lock.json packages["apps/docs"] dependency folio-ui-framework ${lockDocsDependency ?? '<missing>'} != VERSION ${version}`,
+    `package-lock.json packages["apps/docs"] dependency folio-ui-prj ${lockDocsDependency ?? '<missing>'} != VERSION ${version}`,
   )
 }
 

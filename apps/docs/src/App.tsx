@@ -7,7 +7,7 @@ import {
   Spread,
   ThemePanel,
   ThemeProvider,
-} from 'folio-ui-framework'
+} from 'folio-ui-prj'
 import { DEMOS } from './demos'
 import {
   PAGES,
@@ -190,15 +190,15 @@ function DocsApp() {
               <p className="folio-docs-prose">
                 Every example imports from{' '}
                 <code className="folio-docs-inline-code">
-                  folio-ui-framework
+                  folio-ui-prj
                 </code>{' '}
                 and uses only Folio components and tokens. Styles come from{' '}
                 <code className="folio-docs-inline-code">
-                  folio-ui-framework/styles.css
+                  folio-ui-prj/styles.css
                 </code>{' '}
                 with opt-in page rules from{' '}
                 <code className="folio-docs-inline-code">
-                  folio-ui-framework/base.css
+                  folio-ui-prj/base.css
                 </code>
                 .
               </p>

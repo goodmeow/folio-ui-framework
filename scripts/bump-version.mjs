@@ -29,7 +29,7 @@ for (const path of [
   const pkg = readJson(path)
   pkg.version = next
   if (path === 'apps/docs/package.json') {
-    pkg.dependencies = { ...pkg.dependencies, 'folio-ui-framework': next }
+    pkg.dependencies = { ...pkg.dependencies, 'folio-ui-prj': next }
   }
   writeJson(path, pkg)
 }
@@ -43,8 +43,8 @@ if (lock.packages['packages/ui']) {
 }
 if (lock.packages['apps/docs']) {
   lock.packages['apps/docs'].version = next
-  if (lock.packages['apps/docs'].dependencies?.['folio-ui-framework']) {
-    lock.packages['apps/docs'].dependencies['folio-ui-framework'] = next
+  if (lock.packages['apps/docs'].dependencies?.['folio-ui-prj']) {
+    lock.packages['apps/docs'].dependencies['folio-ui-prj'] = next
   }
 }
 writeJson('package-lock.json', lock)

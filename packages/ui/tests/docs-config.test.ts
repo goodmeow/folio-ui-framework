@@ -192,14 +192,14 @@ describe('docs app configuration', () => {
       devDependencies?: Record<string, string>
     }
 
-    expect(pkg.name).toBe('folio-ui-framework-docs')
+    expect(pkg.name).toBe('folio-ui-prj-docs')
     expect(pkg.private).toBe(true)
     expect(pkg.type).toBe('module')
     expect(pkg.scripts?.dev).toBe('vite')
     expect(pkg.scripts?.build).toContain('tsc --noEmit')
     expect(pkg.scripts?.build).toContain('vite build')
     expect(pkg.scripts?.preview).toBe('vite preview')
-    expect(pkg.dependencies?.['folio-ui-framework']).toBe(
+    expect(pkg.dependencies?.['folio-ui-prj']).toBe(
       read('VERSION').trim(),
     )
     expect(pkg.dependencies?.react).toBe('^18.3.1')
@@ -247,10 +247,10 @@ describe('docs app configuration', () => {
       scripts?: Record<string, string>
     }
     expect(rootPkg.scripts?.['docs:build']).toBe(
-      'npm run build && npm run build -w folio-ui-framework-docs',
+      'npm run build && npm run build -w folio-ui-prj-docs',
     )
     expect(rootPkg.scripts?.['docs:dev']).toBe(
-      'npm run build && npm run dev -w folio-ui-framework-docs',
+      'npm run build && npm run dev -w folio-ui-prj-docs',
     )
   })
 

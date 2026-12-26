@@ -46,9 +46,9 @@ describe('package configuration', () => {
 
   it('defines root build and verify:build scripts', () => {
     const scripts = rootPackageJson.scripts ?? {}
-    expect(scripts.build).toBe('npm run build -w folio-ui-framework')
+    expect(scripts.build).toBe('npm run build -w folio-ui-prj')
     expect(scripts['verify:build']).toBe(
-      'npm run verify:build -w folio-ui-framework',
+      'npm run verify:build -w folio-ui-prj',
     )
   })
 
@@ -73,7 +73,7 @@ describe('package configuration', () => {
     }
 
     const readme = readFileSync(resolve(packageRoot, 'README.md'), 'utf-8')
-    expect(readme).toContain('npm install folio-ui-framework')
+    expect(readme).toContain('npm install folio-ui-prj')
     expect(readme).toContain('getThemeInitScript')
     expect(readme).toContain('THIRD_PARTY_NOTICES.md')
 

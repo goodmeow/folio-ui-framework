@@ -40,7 +40,7 @@ import {
   type ScrollyStackedStep,
   type SegmentedOption,
   type UnitMatrixItem,
-} from 'folio-ui-framework'
+} from 'folio-ui-prj'
 import type { PageId } from './pages'
 
 type FigureTable = {
