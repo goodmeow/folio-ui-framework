@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+
+### Security
+
+- `escapeCsvCell` now neutralizes cells whose first non-whitespace character is
+  `=`, `+`, `-`, or `@`, and cells starting with control characters, so
+  spreadsheet formula triggers hidden behind leading whitespace are quoted with
+  a leading apostrophe.
+- Pinned GitHub Actions in CI (`actions/checkout`, `actions/setup-node`) to
+  immutable commit SHAs.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added
