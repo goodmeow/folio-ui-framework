@@ -104,6 +104,10 @@ describe('ChartFigure', () => {
 
     await user.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(button).toHaveTextContent('Hide data table')
+    expect(
+      screen.getByRole('button', { name: 'Hide data table' }),
+    ).toBe(button)
     const tableId = button.getAttribute('aria-controls')
     expect(tableId).toBeTruthy()
     const wrap = document.getElementById(tableId ?? '')
@@ -142,6 +146,10 @@ describe('ChartFigure', () => {
 
     await user.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).toHaveTextContent('Show data table')
+    expect(
+      screen.getByRole('button', { name: 'Show data table' }),
+    ).toBe(button)
     expect(button).not.toHaveAttribute('aria-controls')
     expect(document.getElementById(tableId ?? '')).toBeNull()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
@@ -149,6 +157,7 @@ describe('ChartFigure', () => {
 
     await user.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(button).toHaveTextContent('Hide data table')
     expect(button).toHaveAttribute('aria-controls', tableId)
     expect(screen.getAllByRole('table')).toHaveLength(1)
   })

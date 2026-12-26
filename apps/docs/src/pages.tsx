@@ -359,7 +359,7 @@ const filters: readonly DataIndexFilter<IndexRow>[] = [
   />
 </ChartFigure>`,
     accessibility:
-      'The last-child caption, source credit, and Show data table toggle expose the same values in an expandable, captioned semantic table.',
+      'The last-child caption, source credit, and Show/Hide data table toggle expose the same values in an expandable, captioned semantic table.',
   },
   {
     id: 'unit-matrix',

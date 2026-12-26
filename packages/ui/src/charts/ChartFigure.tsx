@@ -78,7 +78,7 @@ export function ChartFigure({
           aria-controls={open ? tableId : undefined}
           onClick={() => setOpen(!open)}
         >
-          Show data table
+          {open ? 'Hide data table' : 'Show data table'}
         </button>
       </figcaption>
     </figure>

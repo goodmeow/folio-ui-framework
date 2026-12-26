@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   columns) instead of leaving empty tracks for two- or three-item strips.
 - The mobile `KpiStrip` two-column layout now cascades after the base styles,
   so it actually applies under 768px; odd trailing cells span the full row.
+- `ChartFigure`'s data-table toggle now switches its label to "Hide data table"
+  while the table is open, then back to "Show data table" when closed.
 
 ## [0.1.1] - 2026-12-26
 
