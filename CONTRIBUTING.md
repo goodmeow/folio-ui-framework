@@ -15,8 +15,8 @@ No other global tooling is required.
 ## Setup
 
 ```bash
-git clone git@github.com:goodmeow/folio-ui-framework.git
-cd folio-ui-framework
+git clone git@github.com:goodmeow/folio-ui.git
+cd folio-ui
 npm ci
 npm test
 ```

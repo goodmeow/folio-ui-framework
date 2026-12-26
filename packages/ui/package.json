@@ -1,7 +1,32 @@
 {
   "name": "folio-ui-framework",
   "version": "0.1.0",
+  "description": "Editorial data & dashboard React component framework with 7 WCAG 2.2 AA themes, accessible SVG charts, and zero-FOUC theming.",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "dashboard",
+    "charts",
+    "data-visualization",
+    "themes",
+    "accessibility",
+    "wcag",
+    "typescript",
+    "esm"
+  ],
   "license": "GPL-3.0-only",
+  "author": "goodmeow",
+  "homepage": "https://folio.goodmeow.my.id/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goodmeow/folio-ui.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/goodmeow/folio-ui/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -31,6 +56,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "peerDependencies": {
     "react": ">=18.3.0 <20",
