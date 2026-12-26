@@ -212,10 +212,12 @@ viewport instead of the page. Override `--folio-index-table-max-height`
 - **Primitives:** `Button`, `Segmented`, `TextInput`, `Badge`, `Tooltip`
 - **Overlays & chrome:** `Dialog`, `Drawer`, `ThemePanel`, `MastheadBand`,
   `GridOverlay`, `useEditorialShortcuts`, `useModalDialog`
-- **Data display:** `DataTable`, `DataIndexTable`, `KpiStrip`
+- **Data display:** `DataTable`, `DataIndexTable`, `KpiStrip`, `RatingScale`,
+  `StatusCell`, `TrendCell`, `VarianceTable`, `BulletChart`
 - **Charts:** `ChartFigure`, `UnitMatrix`, `StackedBarChart`, `DumbbellChart`,
   `RotatedBarsStage`, `Heatmap`, `WaffleLattice`, `LikertBars`,
-  `ScrollLineChart`, `ScrollyStackedColumns`, `ScatterPlot`
+  `ScrollLineChart`, `ScrollyStackedColumns`, `ScatterPlot`, `WaterfallChart`,
+  `LineChart`, `GroupedBarChart`, `RiskMatrix`
 - **Theme & utilities:** `FOLIO_THEMES`, `FOLIO_THEME_IDS`,
   `FOLIO_THEME_STORAGE_KEY`, `DEFAULT_FOLIO_THEME`, `DARK_FOLIO_THEME`,
   `isFolioThemeId`, `applyTheme`, `resolveInitialTheme`, `getThemeInitScript`,

@@ -1152,3 +1152,212 @@
     transition: none;
   }
 }
+
+/* Waterfall, line, grouped bar, and risk matrix charts */
+
+.folio-waterfall-chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.folio-waterfall {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.folio-waterfall-baseline {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.folio-waterfall-connector {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.folio-waterfall-bar {
+  cursor: default;
+}
+
+.folio-waterfall-bar--total {
+  fill: var(--ink);
+}
+
+.folio-waterfall-bar--positive {
+  fill: var(--violet);
+}
+
+.folio-waterfall-bar--negative {
+  fill: var(--vermilion);
+}
+
+.folio-waterfall-bar:hover,
+.folio-waterfall-bar:focus-visible {
+  opacity: 0.78;
+}
+
+.folio-waterfall-bar:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.folio-waterfall-label {
+  fill: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+}
+
+.folio-waterfall-value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-line-chart,
+.folio-grouped-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  width: 100%;
+  min-width: 0;
+}
+
+.folio-line,
+.folio-grouped {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+.folio-line-grid,
+.folio-grouped-grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.folio-line-axis,
+.folio-grouped-axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.folio-line-tick,
+.folio-grouped-tick {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-line-series {
+  stroke: var(--series-color, var(--violet));
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.folio-line-point {
+  cursor: default;
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+
+.folio-line-point:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.folio-grouped-bar {
+  transition: opacity var(--d-1) var(--ease-std);
+}
+
+.folio-grouped-bar:hover,
+.folio-grouped-bar:focus-visible {
+  opacity: 0.78;
+}
+
+.folio-grouped-bar:focus-visible {
+  outline: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.folio-risk-matrix {
+  width: 100%;
+  min-width: 0;
+}
+
+.folio-risk {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.folio-risk-grid {
+  stroke: var(--rule);
+  stroke-width: 0.5;
+}
+
+.folio-risk-divider {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.folio-risk-axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.folio-risk-tick,
+.folio-risk-axis-label {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+}
+
+.folio-risk-axis-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.folio-risk-mark {
+  cursor: default;
+}
+
+.folio-risk-mark circle {
+  fill: var(--series-color, var(--violet));
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+
+.folio-risk-mark:hover circle,
+.folio-risk-mark:focus-visible circle {
+  opacity: 0.78;
+}
+
+.folio-risk-mark:focus-visible {
+  outline: none;
+}
+
+.folio-risk-mark:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.folio-risk-label {
+  fill: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+}

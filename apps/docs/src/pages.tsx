@@ -578,6 +578,159 @@ const rows: readonly LikertRow[] = [
     accessibility:
       'Points and category chips are keyboard reachable with 2D navigation, and OLS statistics and point values are announced.',
   },
+  {
+    id: 'rating-scale',
+    title: 'RatingScale',
+    group: 'data',
+    description:
+      'A four-quarter Harvey-ball rating scale with whole, quarter, half, and three-quarter marks, clamping, and a text alternative.',
+    snippet: `import { RatingScale } from '@goodmeow-prj/folio-ui-prj'
+
+<RatingScale value={3.5} label="Control maturity" showValue />
+<RatingScale value={2} max={5} label="Evidence quality" />`,
+    accessibility:
+      'The scale exposes one role="img" name such as "Control maturity: 3.5 of 4"; marks are decorative and every level differs by filled quarter, not only by color.',
+  },
+  {
+    id: 'status-cell',
+    title: 'StatusCell & TrendCell',
+    group: 'data',
+    description:
+      'Compact table-cell helpers for qualitative status marks and numeric trend deltas, with shape and arrow cues in addition to tone.',
+    snippet: `import { StatusCell, TrendCell } from '@goodmeow-prj/folio-ui-prj'
+
+<StatusCell tone="positive">Approved</StatusCell>
+<StatusCell tone="negative">Exception noted</StatusCell>
+<TrendCell value={8.2} />
+<TrendCell value={4} invert />
+<TrendCell value={-3.1} format={(value) => value + ' pts'} />`,
+    accessibility:
+      'StatusCell keeps its visible label beside a decorative mark; TrendCell announces direction and whether the movement is favorable or unfavorable, including inverted metrics.',
+  },
+  {
+    id: 'variance-table',
+    title: 'VarianceTable',
+    group: 'data',
+    description:
+      'A statement-style table that computes variance and variance percent against a comparison column, with indentation, totals, notes, and favorable/unfavorable tones.',
+    snippet: `import { VarianceTable, type VarianceTableRow } from '@goodmeow-prj/folio-ui-prj'
+
+const rows: readonly VarianceTableRow[] = [
+  { id: 'revenue', label: 'Revenue', actual: 1200, comparison: 1000, note: 'Higher volume' },
+  { id: 'costs', label: 'Operating costs', actual: 420, comparison: 400, higherIsBetter: false },
+  { id: 'profit', label: 'Gross profit', actual: 780, comparison: 600, total: true },
+]
+
+<VarianceTable
+  caption="Budget vs actual"
+  rows={rows}
+  actualLabel="Actual"
+  comparisonLabel="Budget"
+  format={(value) => value === null ? '—' : '$' + value.toLocaleString('en-US')}
+/>`,
+    accessibility:
+      'Row labels are scoped row headers, numeric cells align right with tabular numerals, and each delta includes hidden favorable/unfavorable text so color is never the only signal.',
+  },
+  {
+    id: 'bullet-chart',
+    title: 'BulletChart',
+    group: 'data',
+    description:
+      'A horizontal KPI bullet chart with qualitative ranges, an actual value bar, and a target marker, scaled per item or to an explicit maximum.',
+    snippet: `import { BulletChart } from '@goodmeow-prj/folio-ui-prj'
+
+<BulletChart
+  title="KPI performance"
+  items={[
+    { id: 'revenue', label: 'Revenue', value: 120, target: 100, max: 200,
+      ranges: [{ to: 80, tone: 'low' }, { to: 160, tone: 'mid' }, { to: 200, tone: 'high' }] },
+    { id: 'margin', label: 'Margin', value: 0.32, target: 0.4,
+      ranges: [{ to: 0.5 }] },
+  ]}
+  format={(value) => value <= 1 ? Math.round(value * 100) + '%' : String(value)}
+/>`,
+    accessibility:
+      'Each row is an image with an accessible name containing the label, actual value, and target; the visual bar, target line, and ranges are hidden from assistive tech.',
+  },
+  {
+    id: 'waterfall-chart',
+    title: 'WaterfallChart',
+    group: 'charts',
+    description:
+      'A bridge chart for cumulative deltas and totals with connectors, formatted labels, and keyboard-navigable bars.',
+    snippet: `import { WaterfallChart } from '@goodmeow-prj/folio-ui-prj'
+
+<WaterfallChart
+  title="Profit bridge"
+  format={(value) => '$' + value + 'M'}
+  items={[
+    { id: 'revenue', label: 'Revenue', value: 120 },
+    { id: 'costs', label: 'Costs', value: -40 },
+    { id: 'other', label: 'Other income', value: 20 },
+    { id: 'profit', label: 'Profit', value: 100, kind: 'total' },
+  ]}
+/>`,
+    accessibility: 'Bars are keyboard focusable with Arrow, Home, and End navigation, announce their label and value, and each bar carries an aria-label.',
+  },
+  {
+    id: 'line-chart',
+    title: 'LineChart',
+    group: 'charts',
+    description:
+      'A responsive multi-series line chart with null-value gaps, a legend, y-axis ticks, and keyboard-navigable point markers.',
+    snippet: `import { LineChart } from '@goodmeow-prj/folio-ui-prj'
+
+<LineChart
+  title="Revenue mix"
+  labels={['2022', '2023', '2024', '2025']}
+  format={(value) => value + '%'}
+  series={[
+    { id: 'print', label: 'Print', values: [60, 58, 54, 50] },
+    { id: 'digital', label: 'Digital', values: [20, 28, null, 44], tone: 'b' },
+  ]}
+/>`,
+    accessibility: 'Every data point is a focusable image with series, label, and value in its name; Arrow, Home, and End move between points and Enter announces the value.',
+  },
+  {
+    id: 'grouped-bar-chart',
+    title: 'GroupedBarChart',
+    group: 'charts',
+    description:
+      'A grouped vertical bar chart for comparing multiple series across categories, with negative values, legend chips, and keyboard-navigable bars.',
+    snippet: `import { GroupedBarChart } from '@goodmeow-prj/folio-ui-prj'
+
+<GroupedBarChart
+  title="Actual vs budget"
+  labels={['2024', '2025']}
+  format={(value) => '$' + value + 'k'}
+  series={[
+    { id: 'actual', label: 'Actual', values: [80, 110] },
+    { id: 'budget', label: 'Budget', values: [100, 90], tone: 'b' },
+  ]}
+/>`,
+    accessibility: 'Each bar carries a series/category/value aria-label; Arrow, Home, and End navigate bars and Enter announces the focused value.',
+  },
+  {
+    id: 'risk-matrix',
+    title: 'RiskMatrix',
+    group: 'charts',
+    description:
+      'A likelihood-by-impact risk matrix with configurable axes and maximum, labelled bubbles, and 2D keyboard navigation.',
+    snippet: `import { RiskMatrix } from '@goodmeow-prj/folio-ui-prj'
+
+<RiskMatrix
+  title="Audit risk matrix"
+  likelihoodLabel="Likelihood"
+  impactLabel="Impact"
+  max={5}
+  items={[
+    { id: 'vendor', label: 'Vendor concentration', likelihood: 4, impact: 5 },
+    { id: 'legacy', label: 'Legacy access', likelihood: 2, impact: 4, tone: 'b' },
+    { id: 'reporting', label: 'Reporting lag', likelihood: 5, impact: 1, tone: 'c' },
+  ]}
+/>`,
+    accessibility: 'Marks are focusable images named with likelihood and impact values; arrow keys move in 2D between nearest marks and Home/End jump to the first or last.',
+  },
 ] as const
 
 export type PageId = (typeof PAGE_LIST)[number]['id']

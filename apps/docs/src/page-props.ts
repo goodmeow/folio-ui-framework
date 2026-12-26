@@ -748,4 +748,201 @@ export const PAGE_PROPS = {
       description: 'Shows the OLS regression trend line and statistics.',
     },
   ],
+  'rating-scale': [
+    {
+      name: 'value',
+      type: 'number',
+      description: 'Numeric rating, rounded to the nearest quarter and clamped to 0–max.',
+    },
+    {
+      name: 'max',
+      type: 'number',
+      defaultValue: '4',
+      description: 'Number of rating marks (integer 1–10).',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description: 'Optional label prefix used in the accessible name.',
+    },
+    {
+      name: 'showValue',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Shows the numeric value beside the marks.',
+    },
+  ],
+  'status-cell': [
+    {
+      name: 'StatusCell: tone',
+      type: "'positive' | 'warning' | 'negative' | 'neutral'",
+      defaultValue: "'neutral'",
+      description: 'Selects the status mark shape and tone.',
+    },
+    {
+      name: 'StatusCell: children',
+      type: 'ReactNode',
+      description: 'Visible text label for the status.',
+    },
+    {
+      name: 'TrendCell: value',
+      type: 'number',
+      description: 'Delta value; non-finite values render an em dash.',
+    },
+    {
+      name: 'TrendCell: format',
+      type: '(value: number) => string',
+      defaultValue: '(value) => `${value > 0 ? "+" : ""}${value}%`',
+      description: 'Formats the displayed delta.',
+    },
+    {
+      name: 'TrendCell: invert',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Treats a decrease as favorable for cost-like metrics.',
+    },
+  ],
+  'variance-table': [
+    {
+      name: 'rows',
+      type: 'readonly VarianceTableRow[]',
+      description: 'Rows with id, label, actual, comparison, optional level, total, higherIsBetter, and note.',
+    },
+    {
+      name: 'actualLabel',
+      type: 'string',
+      defaultValue: "'Actual'",
+      description: 'Header for the actual column.',
+    },
+    {
+      name: 'comparisonLabel',
+      type: 'string',
+      defaultValue: "'Comparison'",
+      description: 'Header for the comparison column.',
+    },
+    {
+      name: 'format',
+      type: '(value: number | null) => string',
+      defaultValue: 'en-US number formatter',
+      description: 'Formats numeric values in the actual, comparison, and variance columns.',
+    },
+    {
+      name: 'percentDigits',
+      type: 'number',
+      defaultValue: '1',
+      description: 'Decimal places for variance percent.',
+    },
+  ],
+  'bullet-chart': [
+    {
+      name: 'items',
+      type: 'readonly BulletItem[]',
+      description: 'Rows `{ id, label, value, target?, max?, ranges? }`.',
+    },
+    {
+      name: 'format',
+      type: '(value: number) => string',
+      defaultValue: 'String',
+      description: 'Formats actual and target values.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      description: 'Accessible name for the chart group.',
+    },
+  ],
+  'waterfall-chart': [
+    {
+      name: 'items',
+      type: 'readonly WaterfallItem[]',
+      description: 'Steps `{ id, label, value, kind?: "delta" | "total" }`.',
+    },
+    {
+      name: 'format',
+      type: '(value: number) => string',
+      defaultValue: 'String',
+      description: 'Formats bar values and labels.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      description: 'Chart title and accessible name.',
+    },
+  ],
+  'line-chart': [
+    {
+      name: 'labels',
+      type: 'readonly string[]',
+      description: 'Category labels for the x-axis.',
+    },
+    {
+      name: 'series',
+      type: 'readonly LineChartSeries[]',
+      description: 'Series `{ id, label, values, tone? }`; null values break the line.',
+    },
+    {
+      name: 'format',
+      type: '(value: number) => string',
+      defaultValue: 'String',
+      description: 'Formats point and axis values.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      description: 'Chart title and accessible name.',
+    },
+  ],
+  'grouped-bar-chart': [
+    {
+      name: 'labels',
+      type: 'readonly string[]',
+      description: 'Category labels for each bar group.',
+    },
+    {
+      name: 'series',
+      type: 'readonly GroupedBarSeries[]',
+      description: 'Series `{ id, label, values, tone? }`; null values are skipped.',
+    },
+    {
+      name: 'format',
+      type: '(value: number) => string',
+      defaultValue: 'String',
+      description: 'Formats axis and bar values.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      description: 'Chart title and accessible name.',
+    },
+  ],
+  'risk-matrix': [
+    {
+      name: 'items',
+      type: 'readonly RiskMatrixItem[]',
+      description: 'Markers `{ id, label, likelihood, impact, tone? }`.',
+    },
+    {
+      name: 'max',
+      type: 'number',
+      defaultValue: '5',
+      description: 'Upper bound for both likelihood and impact axes.',
+    },
+    {
+      name: 'likelihoodLabel',
+      type: 'string',
+      defaultValue: "'Likelihood'",
+      description: 'X-axis label.',
+    },
+    {
+      name: 'impactLabel',
+      type: 'string',
+      defaultValue: "'Impact'",
+      description: 'Y-axis label.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      description: 'Chart title and accessible name.',
+    },
+  ],
 } satisfies Record<PageId, readonly PageProp[]>

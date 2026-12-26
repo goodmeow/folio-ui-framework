@@ -70,6 +70,31 @@ export type {
 export { KpiStrip } from './components/KpiStrip/KpiStrip'
 export type { KpiItem, KpiStripProps } from './components/KpiStrip/KpiStrip'
 
+export { RatingScale } from './components/RatingScale/RatingScale'
+export type { RatingScaleProps } from './components/RatingScale/RatingScale'
+
+export { StatusCell } from './components/StatusCell/StatusCell'
+export type {
+  StatusCellProps,
+  StatusTone,
+} from './components/StatusCell/StatusCell'
+
+export { TrendCell } from './components/TrendCell/TrendCell'
+export type { TrendCellProps } from './components/TrendCell/TrendCell'
+
+export { VarianceTable } from './components/VarianceTable/VarianceTable'
+export type {
+  VarianceTableProps,
+  VarianceTableRow,
+} from './components/VarianceTable/VarianceTable'
+
+export { BulletChart } from './components/BulletChart/BulletChart'
+export type {
+  BulletChartProps,
+  BulletItem,
+  BulletRange,
+} from './components/BulletChart/BulletChart'
+
 export { GridOverlay } from './components/GridOverlay/GridOverlay'
 export type { GridOverlayProps } from './components/GridOverlay/GridOverlay'
 
@@ -160,6 +185,33 @@ export type {
   ScatterPlotProps,
   ScatterPoint,
 } from './charts/ScatterPlot/ScatterPlot'
+
+export { WaterfallChart } from './charts/WaterfallChart/WaterfallChart'
+export type {
+  WaterfallChartProps,
+  WaterfallItem,
+} from './charts/WaterfallChart/WaterfallChart'
+
+export { LineChart } from './charts/LineChart/LineChart'
+export type {
+  LineChartProps,
+  LineChartSeries,
+  LineTone,
+} from './charts/LineChart/LineChart'
+
+export { GroupedBarChart } from './charts/GroupedBarChart/GroupedBarChart'
+export type {
+  GroupedBarChartProps,
+  GroupedBarSeries,
+  GroupedBarTone,
+} from './charts/GroupedBarChart/GroupedBarChart'
+
+export { RiskMatrix } from './charts/RiskMatrix/RiskMatrix'
+export type {
+  RiskMatrixItem,
+  RiskMatrixProps,
+  RiskMatrixTone,
+} from './charts/RiskMatrix/RiskMatrix'
 
 export { downloadCsv, escapeCsvCell, toCsv } from './utils/csv'
 export type { CsvColumn } from './utils/csv'

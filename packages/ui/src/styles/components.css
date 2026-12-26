@@ -1428,3 +1428,238 @@
     transition: none;
   }
 }
+
+/* Data display additions */
+
+.folio-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  color: var(--ink);
+  font-size: var(--t-label);
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.folio-rating-mark {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  overflow: visible;
+  vertical-align: middle;
+}
+
+.folio-rating-mark-ring {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.folio-rating-mark-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.folio-rating-value {
+  margin-left: 0.2em;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.folio-status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.folio-status-mark {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  box-sizing: border-box;
+}
+
+.folio-status-mark--positive {
+  border-color: var(--violet);
+  background: var(--violet);
+}
+
+.folio-status-mark--warning {
+  border-color: var(--magenta);
+  background: linear-gradient(90deg, var(--magenta) 50%, transparent 50%);
+}
+
+.folio-status-mark--negative {
+  border-color: var(--vermilion);
+  background: transparent;
+}
+
+.folio-status-mark--neutral {
+  border-color: var(--ink-2);
+  border-style: dotted;
+  background: transparent;
+}
+
+.folio-trend-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.folio-trend-glyph {
+  font-size: 0.78em;
+  line-height: 1;
+}
+
+.folio-trend-cell--positive .folio-trend-glyph {
+  color: var(--violet-ink);
+}
+
+.folio-trend-cell--negative .folio-trend-glyph {
+  color: var(--vermilion-ink);
+}
+
+.folio-trend-cell--neutral .folio-trend-glyph {
+  color: var(--ink-3);
+}
+
+.folio-trend-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.folio-data-table tbody th.folio-variance-label {
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.folio-variance-row--level-1 .folio-variance-label {
+  padding-left: var(--s-5);
+}
+
+.folio-variance-row--level-2 .folio-variance-label {
+  padding-left: var(--s-6);
+}
+
+.folio-variance-row--total td,
+.folio-variance-row--total th {
+  border-top: 1px solid var(--ink);
+  font-weight: 600;
+}
+
+.folio-variance-delta {
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.folio-variance-delta--favorable {
+  color: var(--violet-ink);
+}
+
+.folio-variance-delta--unfavorable {
+  color: var(--vermilion-ink);
+}
+
+.folio-variance-delta--neutral {
+  color: var(--ink-2);
+}
+
+.folio-bullet-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.folio-bullet-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.folio-bullet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-3);
+  font-size: var(--t-label);
+  line-height: 1.35;
+}
+
+.folio-bullet-label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.folio-bullet-value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.folio-bullet-target-text {
+  color: var(--ink-2);
+  font-size: var(--t-micro);
+}
+
+.folio-bullet-track {
+  position: relative;
+  height: 22px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.folio-bullet-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid var(--rule);
+  box-sizing: border-box;
+}
+
+.folio-bullet-range--low {
+  background: var(--paper);
+}
+
+.folio-bullet-range--mid {
+  background: var(--violet-100);
+}
+
+.folio-bullet-range--high {
+  background: var(--neutral-data);
+}
+
+.folio-bullet-fill {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  background: var(--ink);
+}
+
+.folio-bullet-target {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--vermilion);
+}

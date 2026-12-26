@@ -5,6 +5,7 @@ import {
 } from 'react'
 import {
   Badge,
+  BulletChart,
   Button,
   ChartFigure,
   DataIndexTable,
@@ -13,33 +14,47 @@ import {
   Drawer,
   DumbbellChart,
   GridOverlay,
+  GroupedBarChart,
   Heatmap,
   KpiStrip,
   LikertBars,
+  LineChart,
   MastheadBand,
+  RatingScale,
+  RiskMatrix,
   RotatedBarsStage,
   ScatterPlot,
   ScrollLineChart,
   ScrollyStackedColumns,
   Segmented,
   StackedBarChart,
+  StatusCell,
   TextInput,
   ThemePanel,
   Tooltip,
+  TrendCell,
   UnitMatrix,
+  VarianceTable,
   WaffleLattice,
+  WaterfallChart,
   useTheme,
+  type BulletItem,
   type ChartFigureColumn,
   type DataIndexColumn,
   type DataIndexFilter,
   type DataTableColumn,
+  type GroupedBarSeries,
   type LikertRow,
+  type LineChartSeries,
   type MastheadSection,
+  type RiskMatrixItem,
   type ScatterPoint,
   type ScrollyStackedSeries,
   type ScrollyStackedStep,
   type SegmentedOption,
   type UnitMatrixItem,
+  type VarianceTableRow,
+  type WaterfallItem,
 } from '@goodmeow-prj/folio-ui-prj'
 import type { PageId } from './pages'
 
@@ -1078,6 +1093,312 @@ function ScatterPlotDemo() {
   )
 }
 
+/* Data display additions */
+
+function RatingScaleDemo() {
+  return (
+    <div className="folio-docs-stack">
+      <div className="folio-docs-row">
+        <RatingScale value={0} label="Not started" />
+        <RatingScale value={1.25} label="Early" />
+        <RatingScale value={2.5} label="Developing" />
+        <RatingScale value={3.75} label="Managed" />
+        <RatingScale value={4} label="Optimized" />
+      </div>
+      <div className="folio-docs-row">
+        <RatingScale value={3.5} label="Control maturity" showValue />
+        <RatingScale value={2} max={5} label="Evidence quality" showValue />
+      </div>
+    </div>
+  )
+}
+
+function StatusCellDemo() {
+  return (
+    <div className="folio-docs-stack">
+      <div className="folio-docs-row">
+        <StatusCell tone="positive">Approved</StatusCell>
+        <StatusCell tone="warning">Needs follow-up</StatusCell>
+        <StatusCell tone="negative">Exception noted</StatusCell>
+        <StatusCell tone="neutral">Pending</StatusCell>
+      </div>
+      <div className="folio-docs-row">
+        <TrendCell value={8.2} />
+        <TrendCell value={4} invert />
+        <TrendCell value={-3.1} invert />
+        <TrendCell value={0} format={(value) => `${value} pts`} />
+        <TrendCell value={Number.NaN} />
+      </div>
+    </div>
+  )
+}
+
+const VARIANCE_ROWS: readonly VarianceTableRow[] = [
+  {
+    id: 'revenue',
+    label: 'Revenue',
+    actual: 1200,
+    comparison: 1000,
+    note: 'Higher volume',
+  },
+  {
+    id: 'costs',
+    label: 'Operating costs',
+    actual: 420,
+    comparison: 400,
+    level: 1,
+    higherIsBetter: false,
+  },
+  {
+    id: 'profit',
+    label: 'Gross profit',
+    actual: 780,
+    comparison: 600,
+    total: true,
+  },
+]
+
+function VarianceTableDemo() {
+  return (
+    <VarianceTable
+      caption="Budget vs actual"
+      rows={VARIANCE_ROWS}
+      actualLabel="Actual"
+      comparisonLabel="Budget"
+      format={(value) =>
+        value === null ? '—' : `$${value.toLocaleString('en-US')}`
+      }
+    />
+  )
+}
+
+const BULLET_ITEMS: readonly BulletItem[] = [
+  {
+    id: 'revenue',
+    label: 'Revenue',
+    value: 120,
+    target: 100,
+    max: 200,
+    ranges: [
+      { to: 80, tone: 'low' },
+      { to: 160, tone: 'mid' },
+      { to: 200, tone: 'high' },
+    ],
+  },
+  {
+    id: 'margin',
+    label: 'Margin',
+    value: 0.32,
+    target: 0.4,
+    ranges: [{ to: 0.5 }],
+  },
+  {
+    id: 'delivery',
+    label: 'On-time delivery',
+    value: 0.92,
+    target: 0.95,
+    ranges: [
+      { to: 0.7, tone: 'low' },
+      { to: 0.9, tone: 'mid' },
+      { to: 1, tone: 'high' },
+    ],
+  },
+]
+
+const BULLET_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'metric', header: 'Metric' },
+    { key: 'actual', header: 'Actual', align: 'num' },
+    { key: 'target', header: 'Target', align: 'num' },
+  ],
+  rows: [
+    { metric: 'Revenue', actual: '120', target: '100' },
+    { metric: 'Margin', actual: '32%', target: '40%' },
+    { metric: 'On-time delivery', actual: '92%', target: '95%' },
+  ],
+}
+
+function BulletChartDemo() {
+  return (
+    <ChartFigure
+      fig="Fig. 12"
+      caption="KPI performance against target"
+      source="Source: Folio sample data"
+      table={BULLET_FIGURE_TABLE}
+    >
+      <BulletChart
+        title="KPI performance against target"
+        items={BULLET_ITEMS}
+        format={(value) =>
+          value <= 1 ? `${Math.round(value * 100)}%` : String(value)
+        }
+      />
+    </ChartFigure>
+  )
+}
+
+/* Charts additions */
+
+const WATERFALL_ITEMS: readonly WaterfallItem[] = [
+  { id: 'revenue', label: 'Revenue', value: 120 },
+  { id: 'print', label: 'Print', value: -40 },
+  { id: 'digital', label: 'Digital', value: 20 },
+  { id: 'other', label: 'Other', value: 5 },
+  { id: 'profit', label: 'Profit', value: 105, kind: 'total' },
+]
+
+const WATERFALL_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'step', header: 'Step' },
+    { key: 'value', header: 'Value', align: 'num' },
+    { key: 'kind', header: 'Kind' },
+  ],
+  rows: WATERFALL_ITEMS.map((item) => ({
+    step: item.label,
+    value: item.value > 0 && item.kind !== 'total' ? `+${item.value}` : String(item.value),
+    kind: item.kind ?? 'delta',
+  })),
+}
+
+function WaterfallChartDemo() {
+  return (
+    <ChartFigure
+      fig="Fig. 13"
+      caption="Profit bridge from revenue to operating profit"
+      source="Source: Folio sample data"
+      table={WATERFALL_FIGURE_TABLE}
+    >
+      <WaterfallChart
+        title="Profit bridge"
+        items={WATERFALL_ITEMS}
+        format={(value) => `$${value}M`}
+      />
+    </ChartFigure>
+  )
+}
+
+const LINE_LABELS = ['2022', '2023', '2024', '2025'] as const
+
+const LINE_SERIES: readonly LineChartSeries[] = [
+  { id: 'print', label: 'Print', values: [60, 58, 54, 50] },
+  { id: 'digital', label: 'Digital', values: [20, 28, null, 44], tone: 'b' },
+  { id: 'audio', label: 'Audio', values: [8, 10, 12, 14], tone: 'c' },
+]
+
+const LINE_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'year', header: 'Year' },
+    { key: 'print', header: 'Print', align: 'num' },
+    { key: 'digital', header: 'Digital', align: 'num' },
+    { key: 'audio', header: 'Audio', align: 'num' },
+  ],
+  rows: LINE_LABELS.map((year, index) => ({
+    year,
+    print: `${LINE_SERIES[0].values[index]}%`,
+    digital:
+      LINE_SERIES[1].values[index] === null
+        ? '—'
+        : `${LINE_SERIES[1].values[index]}%`,
+    audio: `${LINE_SERIES[2].values[index]}%`,
+  })),
+}
+
+function LineChartDemo() {
+  return (
+    <ChartFigure
+      fig="Fig. 14"
+      caption="Revenue mix over four years"
+      source="Source: Folio sample data"
+      table={LINE_FIGURE_TABLE}
+    >
+      <LineChart
+        title="Revenue mix over four years"
+        labels={LINE_LABELS}
+        series={LINE_SERIES}
+        format={(value) => `${value}%`}
+      />
+    </ChartFigure>
+  )
+}
+
+const GROUPED_LABELS = ['2024', '2025'] as const
+
+const GROUPED_SERIES: readonly GroupedBarSeries[] = [
+  { id: 'actual', label: 'Actual', values: [80, 110] },
+  { id: 'budget', label: 'Budget', values: [100, 90], tone: 'b' },
+]
+
+const GROUPED_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'year', header: 'Year' },
+    { key: 'actual', header: 'Actual', align: 'num' },
+    { key: 'budget', header: 'Budget', align: 'num' },
+  ],
+  rows: GROUPED_LABELS.map((year, index) => ({
+    year,
+    actual: `$${GROUPED_SERIES[0].values[index]}k`,
+    budget: `$${GROUPED_SERIES[1].values[index]}k`,
+  })),
+}
+
+function GroupedBarChartDemo() {
+  return (
+    <ChartFigure
+      fig="Fig. 15"
+      caption="Actual vs budget by year"
+      source="Source: Folio sample data"
+      table={GROUPED_FIGURE_TABLE}
+    >
+      <GroupedBarChart
+        title="Actual vs budget"
+        labels={GROUPED_LABELS}
+        series={GROUPED_SERIES}
+        format={(value) => `$${value}k`}
+      />
+    </ChartFigure>
+  )
+}
+
+const RISK_ITEMS: readonly RiskMatrixItem[] = [
+  { id: 'vendor', label: 'Vendor concentration', likelihood: 4, impact: 5 },
+  { id: 'legacy', label: 'Legacy access', likelihood: 2, impact: 4, tone: 'b' },
+  { id: 'reporting', label: 'Reporting lag', likelihood: 5, impact: 1, tone: 'c' },
+  { id: 'third', label: 'Third-party endpoint', likelihood: 3, impact: 3 },
+  { id: 'change', label: 'Change management', likelihood: 3, impact: 4, tone: 'b' },
+]
+
+const RISK_FIGURE_TABLE: FigureTable = {
+  columns: [
+    { key: 'risk', header: 'Risk' },
+    { key: 'likelihood', header: 'Likelihood', align: 'num' },
+    { key: 'impact', header: 'Impact', align: 'num' },
+  ],
+  rows: RISK_ITEMS.map((item) => ({
+    risk: item.label,
+    likelihood: item.likelihood,
+    impact: item.impact,
+  })),
+}
+
+function RiskMatrixDemo() {
+  return (
+    <ChartFigure
+      fig="Fig. 16"
+      caption="Audit risk register plotted by likelihood and impact"
+      source="Source: Folio sample data"
+      table={RISK_FIGURE_TABLE}
+    >
+      <RiskMatrix
+        title="Audit risk matrix"
+        items={RISK_ITEMS}
+        likelihoodLabel="Likelihood"
+        impactLabel="Impact"
+        max={5}
+      />
+    </ChartFigure>
+  )
+}
+
 const DEMO_ENTRIES = {
   overview: OverviewDemo,
   theme: ThemeDemo,
@@ -1105,6 +1426,14 @@ const DEMO_ENTRIES = {
   'scroll-line-chart': ScrollLineChartDemo,
   'scrolly-stacked-columns': ScrollyStackedColumnsDemo,
   'scatter-plot': ScatterPlotDemo,
+  'rating-scale': RatingScaleDemo,
+  'status-cell': StatusCellDemo,
+  'variance-table': VarianceTableDemo,
+  'bullet-chart': BulletChartDemo,
+  'waterfall-chart': WaterfallChartDemo,
+  'line-chart': LineChartDemo,
+  'grouped-bar-chart': GroupedBarChartDemo,
+  'risk-matrix': RiskMatrixDemo,
 } satisfies Record<PageId, ComponentType>
 
 export const DEMOS: Record<PageId, ComponentType> = DEMO_ENTRIES

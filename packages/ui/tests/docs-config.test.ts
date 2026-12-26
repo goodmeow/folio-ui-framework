@@ -48,6 +48,14 @@ const PAGE_IDS = [
   'scroll-line-chart',
   'scrolly-stacked-columns',
   'scatter-plot',
+  'rating-scale',
+  'status-cell',
+  'variance-table',
+  'bullet-chart',
+  'waterfall-chart',
+  'line-chart',
+  'grouped-bar-chart',
+  'risk-matrix',
 ] as const
 
 function read(relativePath: string): string {
@@ -148,6 +156,11 @@ describe('docs app configuration', () => {
       'ScrollLineChartDemo',
       'ScrollyStackedColumnsDemo',
       'ScatterPlotDemo',
+      'BulletChartDemo',
+      'WaterfallChartDemo',
+      'LineChartDemo',
+      'GroupedBarChartDemo',
+      'RiskMatrixDemo',
     ]
     for (const name of chartDemos) {
       const block =
